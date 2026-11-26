@@ -1,0 +1,11 @@
+{
+  "@@locale": "ar",
+  "appName": "حتة",
+  "@appName": {
+    "description": "The app's display name."
+  },
+  "somethingWentWrong": "حدث خطأ ما، يرجى المحاولة مرة أخرى.",
+  "@somethingWentWrong": {
+    "description": "Generic error message shown when a request fails."
+  }
+}

@@ -1,0 +1,6 @@
+# Arabic is the template and the fallback locale; `flutter gen-l10n` writes
+# app_localizations*.dart next to the ARB files.
+arb-dir: lib/core/l10n
+template-arb-file: app_ar.arb
+preferred-supported-locales: ar
+nullable-getter: false
