@@ -90,5 +90,163 @@
   "navCategories": "الأقسام",
   "navOrders": "طلباتي",
   "navProfile": "حسابي",
-  "comingSoon": "قريباً"
+  "comingSoon": "قريباً",
+  "addressesTitle": "العناوين",
+  "@addressesTitle": {
+    "description": "addressesTitle"
+  },
+  "addressesHeroTitle": "عناوينك",
+  "@addressesHeroTitle": {
+    "description": "addressesHeroTitle"
+  },
+  "addressesHeroSubtitle": "اتحكم في عناوين التوصيل بتاعتك",
+  "@addressesHeroSubtitle": {
+    "description": "addressesHeroSubtitle"
+  },
+  "addressesDefault": "الأساسي",
+  "@addressesDefault": {
+    "description": "addressesDefault"
+  },
+  "addressesAddNew": "أضف عنوان جديد",
+  "@addressesAddNew": {
+    "description": "addressesAddNew"
+  },
+  "addressesEmpty": "لسه مضفتش أي عنوان. ضيف عنوانك علشان نوصلك.",
+  "@addressesEmpty": {
+    "description": "addressesEmpty"
+  },
+  "paymentTitle": "الدفع",
+  "@paymentTitle": {
+    "description": "paymentTitle"
+  },
+  "paymentHeroTitle": "اختار طريقة الدفع",
+  "@paymentHeroTitle": {
+    "description": "paymentHeroTitle"
+  },
+  "paymentHeroSubtitle": "آمن، مضمون وسهل",
+  "@paymentHeroSubtitle": {
+    "description": "paymentHeroSubtitle"
+  },
+  "paymentCashTitle": "كاش عند الاستلام",
+  "@paymentCashTitle": {
+    "description": "paymentCashTitle"
+  },
+  "paymentCashSubtitle": "ادفع لما طلبك يوصل",
+  "@paymentCashSubtitle": {
+    "description": "paymentCashSubtitle"
+  },
+  "paymentCardTitle": "فيزا / ماستركارد",
+  "@paymentCardTitle": {
+    "description": "paymentCardTitle"
+  },
+  "paymentCardSubtitle": "ادفع أونلاين بأمان",
+  "@paymentCardSubtitle": {
+    "description": "paymentCardSubtitle"
+  },
+  "paymentWalletTitle": "محفظة حتة",
+  "@paymentWalletTitle": {
+    "description": "paymentWalletTitle"
+  },
+  "paymentWalletSubtitle": "ادفع من محفظتك (انستاباي)",
+  "@paymentWalletSubtitle": {
+    "description": "paymentWalletSubtitle"
+  },
+  "paymentAddCardTitle": "أضف كارت جديد",
+  "@paymentAddCardTitle": {
+    "description": "paymentAddCardTitle"
+  },
+  "paymentAddCardSubtitle": "احفظ بيانات الكارت بتاعك",
+  "@paymentAddCardSubtitle": {
+    "description": "paymentAddCardSubtitle"
+  },
+  "paymentSecurityNote": "بيانات الدفع بتاعتك في أمان مع حتة",
+  "@paymentSecurityNote": {
+    "description": "paymentSecurityNote"
+  },
+  "paymentConfirm": "تأكيد الدفع",
+  "@paymentConfirm": {
+    "description": "paymentConfirm"
+  },
+  "paymentEmpty": "مفيش طرق دفع متاحة دلوقتي. أضف كارت جديد.",
+  "@paymentEmpty": {
+    "description": "paymentEmpty"
+  },
+  "trackingTitle": "تتبع الطلب",
+  "@trackingTitle": {
+    "description": "trackingTitle"
+  },
+  "trackingStepPreparing": "بيتجهز",
+  "@trackingStepPreparing": {
+    "description": "trackingStepPreparing"
+  },
+  "trackingStepOnTheWay": "في الطريق",
+  "@trackingStepOnTheWay": {
+    "description": "trackingStepOnTheWay"
+  },
+  "trackingStepDelivered": "اتسلّم",
+  "@trackingStepDelivered": {
+    "description": "trackingStepDelivered"
+  },
+  "trackingEtaLabel": "الوقت المتوقع للتوصيل",
+  "@trackingEtaLabel": {
+    "description": "trackingEtaLabel"
+  },
+  "trackingDelivered": "طلبك وصل! بالهنا والشفا",
+  "@trackingDelivered": {
+    "description": "trackingDelivered"
+  },
+  "trackingYourRider": "الطيار بتاعك",
+  "@trackingYourRider": {
+    "description": "trackingYourRider"
+  },
+  "trackingCallRider": "كلّم الطيار",
+  "@trackingCallRider": {
+    "description": "trackingCallRider"
+  },
+  "trackingOrderDetails": "تفاصيل الطلب",
+  "@trackingOrderDetails": {
+    "description": "trackingOrderDetails"
+  },
+  "searchCancel": "إلغاء",
+  "@searchCancel": {
+    "description": "searchCancel"
+  },
+  "searchRecent": "آخر عمليات البحث",
+  "@searchRecent": {
+    "description": "searchRecent"
+  },
+  "searchClearAll": "امسح الكل",
+  "@searchClearAll": {
+    "description": "searchClearAll"
+  },
+  "searchPopular": "الأكثر بحثاً",
+  "@searchPopular": {
+    "description": "searchPopular"
+  },
+  "searchResults": "نتائج البحث",
+  "@searchResults": {
+    "description": "searchResults"
+  },
+  "searchFilter": "فلترة النتائج",
+  "@searchFilter": {
+    "description": "searchFilter"
+  },
+  "trackingEtaMinutes": "{minutes} دقيقة",
+  "@trackingEtaMinutes": {
+    "description": "Estimated minutes until delivery.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNoResults": "مفيش نتائج لـ \"{query}\". جرّب كلمة تانية.",
+  "@searchNoResults": {
+    "description": "Empty search results.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  }
 }

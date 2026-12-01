@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
@@ -134,12 +136,13 @@ class _MemberCard extends StatelessWidget {
 class _ProfileMenu extends StatelessWidget {
   const _ProfileMenu();
 
-  static const List<(IconData, String)> _items = [
-    (Icons.location_on_outlined, 'My Addresses'),
-    (Icons.credit_card_rounded, 'Payment Methods'),
-    (Icons.notifications_none_rounded, 'Notifications'),
-    (Icons.headset_mic_outlined, 'Help & Support'),
-    (Icons.info_outline_rounded, 'About HETTA'),
+  /// Icon, label and, when the screen exists, its route name.
+  static const List<(IconData, String, String?)> _items = [
+    (Icons.location_on_outlined, 'My Addresses', RouteNames.addresses),
+    (Icons.credit_card_rounded, 'Payment Methods', RouteNames.payment),
+    (Icons.notifications_none_rounded, 'Notifications', null),
+    (Icons.headset_mic_outlined, 'Help & Support', null),
+    (Icons.info_outline_rounded, 'About HETTA', null),
   ];
 
   @override
@@ -151,8 +154,12 @@ class _ProfileMenu extends StatelessWidget {
     clipBehavior: Clip.antiAlias,
     child: Column(
       children: [
-        for (final (IconData icon, String label) in _items)
-          _MenuRow(icon: icon, label: label),
+        for (final (IconData icon, String label, String? route) in _items)
+          _MenuRow(
+            icon: icon,
+            label: label,
+            onTap: route == null ? null : () => context.pushNamed(route),
+          ),
         const _MenuRow(
           icon: Icons.logout_rounded,
           label: 'Log Out',
@@ -168,36 +175,41 @@ class _MenuRow extends StatelessWidget {
     required this.icon,
     required this.label,
     this.danger = false,
+    this.onTap,
   });
   final IconData icon;
   final String label;
   final bool danger;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: Color(0x1A111111))),
-    ),
-    child: Row(
-      children: [
-        Icon(
-          icon,
-          size: 21,
-          color: danger ? AppColors.error : AppColors.onPrimary,
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            label,
-            style: AppTextStyles.body.copyWith(
-              color: danger ? AppColors.error : AppColors.onPrimary,
-              fontWeight: danger ? FontWeight.w700 : FontWeight.w500,
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Color(0x1A111111))),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            icon,
+            size: 21,
+            color: danger ? AppColors.error : AppColors.onPrimary,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              label,
+              style: AppTextStyles.body.copyWith(
+                color: danger ? AppColors.error : AppColors.onPrimary,
+                fontWeight: danger ? FontWeight.w700 : FontWeight.w500,
+              ),
             ),
           ),
-        ),
-        const Icon(AppIcons.arrowForward, size: 17),
-      ],
+          const Icon(AppIcons.arrowForward, size: 17),
+        ],
+      ),
     ),
   );
 }

@@ -21,6 +21,33 @@ import 'package:hetta/features/home/data/repositories/home_repository_impl.dart'
 import 'package:hetta/features/home/domain/repositories/home_repository.dart';
 import 'package:hetta/features/home/domain/usecases/get_home_usecase.dart';
 import 'package:hetta/features/home/presentation/cubit/home_cubit.dart';
+import 'package:hetta/features/addresses/data/datasources/address_mock_datasource.dart';
+import 'package:hetta/features/addresses/data/datasources/address_remote_datasource.dart';
+import 'package:hetta/features/addresses/data/repositories/address_repository_impl.dart';
+import 'package:hetta/features/addresses/domain/repositories/address_repository.dart';
+import 'package:hetta/features/addresses/domain/usecases/get_addresses_usecase.dart';
+import 'package:hetta/features/addresses/presentation/addresses/cubit/addresses_cubit.dart';
+import 'package:hetta/features/orders/data/datasources/order_tracking_mock_datasource.dart';
+import 'package:hetta/features/orders/data/datasources/order_tracking_remote_datasource.dart';
+import 'package:hetta/features/orders/data/repositories/order_tracking_repository_impl.dart';
+import 'package:hetta/features/orders/domain/repositories/order_tracking_repository.dart';
+import 'package:hetta/features/orders/domain/usecases/get_order_tracking_usecase.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/cubit/order_tracking_cubit.dart';
+import 'package:hetta/features/payment/data/datasources/payment_mock_datasource.dart';
+import 'package:hetta/features/payment/data/datasources/payment_remote_datasource.dart';
+import 'package:hetta/features/payment/data/repositories/payment_repository_impl.dart';
+import 'package:hetta/features/payment/domain/repositories/payment_repository.dart';
+import 'package:hetta/features/payment/domain/usecases/confirm_payment_usecase.dart';
+import 'package:hetta/features/payment/domain/usecases/get_payment_methods_usecase.dart';
+import 'package:hetta/features/payment/presentation/payment/cubit/payment_cubit.dart';
+import 'package:hetta/features/search/data/datasources/search_mock_datasource.dart';
+import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
+import 'package:hetta/features/search/data/repositories/search_repository_impl.dart';
+import 'package:hetta/features/search/domain/repositories/search_repository.dart';
+import 'package:hetta/features/search/domain/usecases/get_popular_searches_usecase.dart';
+import 'package:hetta/features/search/domain/usecases/recent_searches_usecase.dart';
+import 'package:hetta/features/search/domain/usecases/search_products_usecase.dart';
+import 'package:hetta/features/search/presentation/search/cubit/search_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The app's service locator.
@@ -93,6 +120,83 @@ Future<void> configureDependencies({
     () => GetHomeUseCase(getIt<HomeRepository>()),
   );
   getIt.registerFactory<HomeCubit>(() => HomeCubit(getIt<GetHomeUseCase>()));
+
+  // Swap the mock data sources below for their *RemoteDataSourceImpl when the
+  // backend is ready.
+  // Addresses
+  getIt.registerLazySingleton<AddressRemoteDataSource>(
+    () => const AddressMockDataSource(),
+  );
+  getIt.registerLazySingleton<AddressRepository>(
+    () => AddressRepositoryImpl(getIt<AddressRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<GetAddressesUseCase>(
+    () => GetAddressesUseCase(getIt<AddressRepository>()),
+  );
+  getIt.registerFactory<AddressesCubit>(
+    () => AddressesCubit(getIt<GetAddressesUseCase>()),
+  );
+
+  // Payment
+  getIt.registerLazySingleton<PaymentRemoteDataSource>(
+    () => const PaymentMockDataSource(),
+  );
+  getIt.registerLazySingleton<PaymentRepository>(
+    () => PaymentRepositoryImpl(getIt<PaymentRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<GetPaymentMethodsUseCase>(
+    () => GetPaymentMethodsUseCase(getIt<PaymentRepository>()),
+  );
+  getIt.registerLazySingleton<ConfirmPaymentUseCase>(
+    () => ConfirmPaymentUseCase(getIt<PaymentRepository>()),
+  );
+  getIt.registerFactory<PaymentCubit>(
+    () => PaymentCubit(
+      getIt<GetPaymentMethodsUseCase>(),
+      getIt<ConfirmPaymentUseCase>(),
+    ),
+  );
+
+  // Order tracking
+  getIt.registerLazySingleton<OrderTrackingRemoteDataSource>(
+    () => const OrderTrackingMockDataSource(),
+  );
+  getIt.registerLazySingleton<OrderTrackingRepository>(
+    () => OrderTrackingRepositoryImpl(getIt<OrderTrackingRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<GetOrderTrackingUseCase>(
+    () => GetOrderTrackingUseCase(getIt<OrderTrackingRepository>()),
+  );
+  getIt.registerFactory<OrderTrackingCubit>(
+    () => OrderTrackingCubit(getIt<GetOrderTrackingUseCase>()),
+  );
+
+  // Search
+  getIt.registerLazySingleton<SearchRemoteDataSource>(
+    () => const SearchMockDataSource(),
+  );
+  getIt.registerLazySingleton<SearchRepository>(
+    () => SearchRepositoryImpl(
+      getIt<SearchRemoteDataSource>(),
+      getIt<LocalStorage>(),
+    ),
+  );
+  getIt.registerLazySingleton<GetPopularSearchesUseCase>(
+    () => GetPopularSearchesUseCase(getIt<SearchRepository>()),
+  );
+  getIt.registerLazySingleton<SearchProductsUseCase>(
+    () => SearchProductsUseCase(getIt<SearchRepository>()),
+  );
+  getIt.registerLazySingleton<RecentSearchesUseCase>(
+    () => RecentSearchesUseCase(getIt<SearchRepository>()),
+  );
+  getIt.registerFactory<SearchCubit>(
+    () => SearchCubit(
+      getIt<GetPopularSearchesUseCase>(),
+      getIt<SearchProductsUseCase>(),
+      getIt<RecentSearchesUseCase>(),
+    ),
+  );
   // Menu: MenuRemoteDataSource, MenuRepository, GetMenuUseCase, MenuCubit.
   // Cart: CartLocalDataSource, CartRepository, cart use cases, CartCubit.
   // Orders: OrdersRemoteDataSource, OrdersRepository, order use cases,

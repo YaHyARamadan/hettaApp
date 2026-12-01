@@ -6,8 +6,11 @@ import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_gradients.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
-import 'package:hetta/core/utils/formatters.dart';
-import 'package:hetta/core/widgets/app_button.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hetta/core/routing/route_names.dart';
+import 'package:hetta/core/widgets/app_error_view.dart';
+import 'package:hetta/core/widgets/app_product_card.dart';
+import 'package:hetta/core/widgets/app_search_field.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
 import 'package:hetta/core/widgets/skeleton_box.dart';
@@ -367,50 +370,14 @@ class _SearchBar extends StatelessWidget {
   const _SearchBar();
 
   @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 2, 18, 12),
-      child: Semantics(
-        button: true,
-        label: l10n.homeSearchHint,
-        child: InkWell(
-          onTap: () {},
-          borderRadius: BorderRadius.circular(28),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceCream,
-              borderRadius: BorderRadius.circular(28),
-              boxShadow: const [
-                BoxShadow(
-                  color: AppColors.shadow,
-                  blurRadius: 8,
-                  offset: Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                const Icon(AppIcons.search, size: 22),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    l10n.homeSearchHint,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.body.copyWith(
-                      color: AppColors.onPrimary.withValues(alpha: 0.58),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+    child: AppSearchField(
+      hint: AppLocalizations.of(context).homeSearchHint,
+      readOnly: true,
+      onTap: () => context.pushNamed(RouteNames.search),
+    ),
+  );
 }
 
 class _CategoriesSection extends StatelessWidget {
@@ -691,78 +658,13 @@ class _ProductCard extends StatelessWidget {
   final Product product;
 
   @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final String languageCode = Localizations.localeOf(context).languageCode;
-    return Material(
-      color: AppColors.surfaceCream,
-      borderRadius: BorderRadius.circular(18),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Stack(
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: AppNetworkImage(
-                    source: product.imageUrl,
-                    fit: BoxFit.contain,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  product.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.caption.copyWith(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  Formatters.formatCurrency(
-                    product.priceInPiasters / 100,
-                    languageCode,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.caption.copyWith(
-                    fontSize: 11,
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ],
-            ),
-            PositionedDirectional(
-              top: 0,
-              end: 0,
-              child: Semantics(
-                button: true,
-                label: l10n.homeAddToCartLabel,
-                child: InkWell(
-                  onTap: () {},
-                  borderRadius: BorderRadius.circular(14),
-                  child: Container(
-                    width: 24,
-                    height: 24,
-                    decoration: const BoxDecoration(
-                      color: AppColors.primary,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(AppIcons.add, size: 17),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AppProductCard(
+    name: product.name,
+    priceInPiasters: product.priceInPiasters,
+    imageUrl: product.imageUrl,
+    addLabel: AppLocalizations.of(context).homeAddToCartLabel,
+    onAdd: () {},
+  );
 }
 
 class _HomeErrorView extends StatelessWidget {
@@ -772,24 +674,11 @@ class _HomeErrorView extends StatelessWidget {
   final String retryLabel;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(AppIcons.cloudOff, size: 48),
-          const SizedBox(height: 12),
-          Text(message, textAlign: TextAlign.center),
-          const SizedBox(height: 16),
-          AppButton(
-            label: retryLabel,
-            onPressed: () => context.read<HomeCubit>().loadHome(
-              Localizations.localeOf(context).languageCode,
-            ),
-          ),
-        ],
-      ),
+  Widget build(BuildContext context) => AppErrorView(
+    message: message,
+    retryLabel: retryLabel,
+    onRetry: () => context.read<HomeCubit>().loadHome(
+      Localizations.localeOf(context).languageCode,
     ),
   );
 }

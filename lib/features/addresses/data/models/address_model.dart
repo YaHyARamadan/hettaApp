@@ -1,0 +1,37 @@
+import 'package:hetta/features/addresses/domain/entities/address.dart';
+
+final class AddressModel {
+  const AddressModel({
+    required this.id,
+    required this.type,
+    required this.label,
+    required this.street,
+    required this.city,
+    required this.isDefault,
+  });
+
+  final String id;
+  final String type;
+  final String label;
+  final String street;
+  final String city;
+  final bool isDefault;
+
+  factory AddressModel.fromJson(Map<String, dynamic> json) => AddressModel(
+    id: '${json['id'] ?? ''}',
+    type: '${json['type'] ?? ''}',
+    label: '${json['label'] ?? ''}',
+    street: '${json['street'] ?? ''}',
+    city: '${json['city'] ?? ''}',
+    isDefault: json['isDefault'] == true,
+  );
+
+  Address toEntity() => Address(
+    id: id,
+    type: AddressType.values.asNameMap()[type] ?? AddressType.other,
+    label: label,
+    street: street,
+    city: city,
+    isDefault: isDefault,
+  );
+}

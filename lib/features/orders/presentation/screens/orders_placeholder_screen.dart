@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
@@ -213,7 +215,10 @@ class _OrderCard extends StatelessWidget {
             ),
             const SizedBox(height: 11),
             OutlinedButton(
-              onPressed: () {},
+              onPressed: () => context.pushNamed(
+                RouteNames.orderTracking,
+                pathParameters: {'orderId': id.replaceFirst('#', '')},
+              ),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,

@@ -19,4 +19,13 @@ class LocalStorage {
   Future<void> setOnboardingSeen(bool seen) =>
       _prefs.setBool(_onboardingSeenKey, seen);
   Future<void> removeOnboardingSeen() => _prefs.remove(_onboardingSeenKey);
+
+  static const String _recentSearchesKey = 'recent_searches';
+
+  /// The user's recent search queries, newest first.
+  List<String> getRecentSearches() =>
+      _prefs.getStringList(_recentSearchesKey) ?? const [];
+  Future<void> setRecentSearches(List<String> queries) =>
+      _prefs.setStringList(_recentSearchesKey, queries);
+  Future<void> removeRecentSearches() => _prefs.remove(_recentSearchesKey);
 }

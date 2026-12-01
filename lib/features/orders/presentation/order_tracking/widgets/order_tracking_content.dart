@@ -1,0 +1,47 @@
+import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/features/orders/domain/entities/order_tracking.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/delivery_estimate_card.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/order_details_card.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/rider_card.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/tracking_hero.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/tracking_timeline.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// The loaded tracking screen: timeline, rider illustration, ETA, rider and
+/// order details.
+class OrderTrackingContent extends StatelessWidget {
+  const OrderTrackingContent({super.key, required this.tracking});
+
+  final OrderTracking tracking;
+
+  void _showComingSoon(BuildContext context) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    physics: const AlwaysScrollableScrollPhysics(),
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+    children: [
+      TrackingTimeline(status: tracking.status),
+      const SizedBox(height: 8),
+      const TrackingHero(),
+      DeliveryEstimateCard(
+        etaMinutes: tracking.etaMinutes,
+        delivered: tracking.status == OrderStatus.delivered,
+      ),
+      if (tracking.rider case final rider?) ...[
+        const SizedBox(height: 12),
+        RiderCard(rider: rider, onCall: () => _showComingSoon(context)),
+      ],
+      if (tracking.items.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        OrderDetailsCard(orderId: tracking.orderId, items: tracking.items),
+      ],
+    ],
+  );
+}
