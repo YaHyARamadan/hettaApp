@@ -248,5 +248,125 @@
         "type": "String"
       }
     }
+  },
+  "commonAll": "الكل",
+  "@commonAll": {
+    "description": "commonAll"
+  },
+  "commonDefaultCity": "الإسكندرية",
+  "@commonDefaultCity": {
+    "description": "commonDefaultCity"
+  },
+  "categoriesTitle": "الأقسام",
+  "@categoriesTitle": {
+    "description": "categoriesTitle"
+  },
+  "categoriesSubtitle": "لاقي اللي محتاجه",
+  "@categoriesSubtitle": {
+    "description": "categoriesSubtitle"
+  },
+  "categoryFood": "أكل",
+  "@categoryFood": {
+    "description": "categoryFood"
+  },
+  "categoryGroceries": "بقالة",
+  "@categoryGroceries": {
+    "description": "categoryGroceries"
+  },
+  "categoryDrinks": "مشروبات",
+  "@categoryDrinks": {
+    "description": "categoryDrinks"
+  },
+  "categoryEssentials": "مستلزمات",
+  "@categoryEssentials": {
+    "description": "categoryEssentials"
+  },
+  "categoryPizza": "بيتزا",
+  "@categoryPizza": {
+    "description": "categoryPizza"
+  },
+  "categoryChicken": "فراخ",
+  "@categoryChicken": {
+    "description": "categoryChicken"
+  },
+  "categorySweets": "حلويات",
+  "@categorySweets": {
+    "description": "categorySweets"
+  },
+  "categoryFruits": "فاكهة",
+  "@categoryFruits": {
+    "description": "categoryFruits"
+  },
+  "categorySnacks": "سناكس",
+  "@categorySnacks": {
+    "description": "categorySnacks"
+  },
+  "categoriesOfferTitle": "عروض خاصة",
+  "@categoriesOfferTitle": {
+    "description": "categoriesOfferTitle"
+  },
+  "categoriesOfferSubtitle": "خصم لحد 50%",
+  "@categoriesOfferSubtitle": {
+    "description": "categoriesOfferSubtitle"
+  },
+  "ordersTitle": "طلباتي",
+  "@ordersTitle": {
+    "description": "ordersTitle"
+  },
+  "ordersSubtitle": "تابع طلباتك بسهولة",
+  "@ordersSubtitle": {
+    "description": "ordersSubtitle"
+  },
+  "orderStatusPending": "قيد الانتظار",
+  "@orderStatusPending": {
+    "description": "orderStatusPending"
+  },
+  "orderStatusOnTheWay": "في الطريق",
+  "@orderStatusOnTheWay": {
+    "description": "orderStatusOnTheWay"
+  },
+  "orderStatusDelivered": "اتسلّم",
+  "@orderStatusDelivered": {
+    "description": "orderStatusDelivered"
+  },
+  "orderStatusCancelled": "اتلغى",
+  "@orderStatusCancelled": {
+    "description": "orderStatusCancelled"
+  },
+  "profileEditProfile": "تعديل الحساب",
+  "@profileEditProfile": {
+    "description": "profileEditProfile"
+  },
+  "profileMemberTitle": "عضو حتة بلس",
+  "@profileMemberTitle": {
+    "description": "profileMemberTitle"
+  },
+  "profileMemberSubtitle": "استمتع بمزايا حصرية!",
+  "@profileMemberSubtitle": {
+    "description": "profileMemberSubtitle"
+  },
+  "profileMyAddresses": "عناويني",
+  "@profileMyAddresses": {
+    "description": "profileMyAddresses"
+  },
+  "profilePaymentMethods": "طرق الدفع",
+  "@profilePaymentMethods": {
+    "description": "profilePaymentMethods"
+  },
+  "profileNotifications": "الإشعارات",
+  "@profileNotifications": {
+    "description": "profileNotifications"
+  },
+  "profileHelp": "المساعدة والدعم",
+  "@profileHelp": {
+    "description": "profileHelp"
+  },
+  "profileAbout": "عن حتة",
+  "@profileAbout": {
+    "description": "profileAbout"
+  },
+  "profileLogOut": "تسجيل الخروج",
+  "@profileLogOut": {
+    "description": "profileLogOut"
   }
 }

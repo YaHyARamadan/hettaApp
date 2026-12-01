@@ -8,21 +8,22 @@ import 'package:material_ui/material_ui.dart';
 class CategoriesPlaceholderScreen extends StatelessWidget {
   const CategoriesPlaceholderScreen({super.key});
 
-  static const List<(String, IconData)> _categories = [
-    ('Food', Icons.fastfood_rounded),
-    ('Groceries', Icons.shopping_basket_rounded),
-    ('Drinks', Icons.local_drink_rounded),
-    ('Essentials', Icons.local_grocery_store_rounded),
-    ('Pizza', Icons.local_pizza_rounded),
-    ('Chicken', Icons.restaurant_rounded),
-    ('Sweets', Icons.cake_rounded),
-    ('Fruits', Icons.apple_rounded),
-    ('Snacks', Icons.lunch_dining_rounded),
+  static List<(String, IconData)> _categories(AppLocalizations l10n) => [
+    (l10n.categoryFood, Icons.fastfood_rounded),
+    (l10n.categoryGroceries, Icons.shopping_basket_rounded),
+    (l10n.categoryDrinks, Icons.local_drink_rounded),
+    (l10n.categoryEssentials, Icons.local_grocery_store_rounded),
+    (l10n.categoryPizza, Icons.local_pizza_rounded),
+    (l10n.categoryChicken, Icons.restaurant_rounded),
+    (l10n.categorySweets, Icons.cake_rounded),
+    (l10n.categoryFruits, Icons.apple_rounded),
+    (l10n.categorySnacks, Icons.lunch_dining_rounded),
   ];
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final List<(String, IconData)> categories = _categories(l10n);
     return Scaffold(
       backgroundColor: AppColors.primary,
       body: SafeArea(
@@ -31,14 +32,14 @@ class CategoriesPlaceholderScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _TopBar(location: l10n.homeLocationLabel),
+              _TopBar(location: l10n.commonDefaultCity),
               const SizedBox(height: 12),
               Text(
-                'Categories',
+                l10n.categoriesTitle,
                 style: AppTextStyles.display.copyWith(fontSize: 27),
               ),
               Text(
-                'Find what you need',
+                l10n.categoriesSubtitle,
                 style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 14),
@@ -47,7 +48,7 @@ class CategoriesPlaceholderScreen extends StatelessWidget {
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: _categories.length,
+                itemCount: categories.length,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
                   crossAxisSpacing: 8,
@@ -55,7 +56,7 @@ class CategoriesPlaceholderScreen extends StatelessWidget {
                   childAspectRatio: 0.94,
                 ),
                 itemBuilder: (BuildContext context, int index) {
-                  final (String label, IconData icon) = _categories[index];
+                  final (String label, IconData icon) = categories[index];
                   return _CategoryTile(label: label, icon: icon);
                 },
               ),
@@ -90,7 +91,7 @@ class _TopBar extends StatelessWidget {
             const Icon(AppIcons.location, size: 16),
             const SizedBox(width: 3),
             Text(
-              location == 'Choose delivery location' ? 'Alexandria' : location,
+              location,
               style: AppTextStyles.caption.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -109,18 +110,21 @@ class _FilterPills extends StatelessWidget {
   const _FilterPills();
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: Row(
-      children: [
-        _Pill(label: 'All', selected: true),
-        _Pill(label: 'Food'),
-        _Pill(label: 'Groceries'),
-        _Pill(label: 'Drinks'),
-        _Pill(label: 'Essentials'),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _Pill(label: l10n.commonAll, selected: true),
+          _Pill(label: l10n.categoryFood),
+          _Pill(label: l10n.categoryGroceries),
+          _Pill(label: l10n.categoryDrinks),
+          _Pill(label: l10n.categoryEssentials),
+        ],
+      ),
+    );
+  }
 }
 
 class _Pill extends StatelessWidget {
@@ -177,48 +181,51 @@ class _CategoryOfferCard extends StatelessWidget {
   const _CategoryOfferCard();
 
   @override
-  Widget build(BuildContext context) => Container(
-    height: 104,
-    decoration: BoxDecoration(
-      color: AppColors.primaryDeep,
-      borderRadius: BorderRadius.circular(18),
-    ),
-    clipBehavior: Clip.antiAlias,
-    child: Stack(
-      children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 150, 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Special Offers',
-                style: AppTextStyles.title.copyWith(
-                  color: AppColors.onSecondary,
-                  fontWeight: FontWeight.w900,
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Container(
+      height: 104,
+      decoration: BoxDecoration(
+        color: AppColors.primaryDeep,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 150, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.categoriesOfferTitle,
+                  style: AppTextStyles.title.copyWith(
+                    color: AppColors.onSecondary,
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
-              ),
-              Text(
-                'Up to 50% OFF',
-                style: AppTextStyles.caption.copyWith(
-                  color: AppColors.onSecondary,
-                  fontWeight: FontWeight.w700,
+                Text(
+                  l10n.categoriesOfferSubtitle,
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.onSecondary,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        PositionedDirectional(
-          end: -28,
-          top: -10,
-          bottom: -18,
-          child: Image.asset(
-            'assets/images/home/offer_pizza.png',
-            width: 180,
-            fit: BoxFit.contain,
+          PositionedDirectional(
+            end: -28,
+            top: -10,
+            bottom: -18,
+            child: Image.asset(
+              'assets/images/home/offer_pizza.png',
+              width: 180,
+              fit: BoxFit.contain,
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }

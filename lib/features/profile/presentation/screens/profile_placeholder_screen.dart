@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
@@ -77,7 +78,7 @@ class _ProfileCard extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () {},
                 icon: const Icon(Icons.edit_rounded, size: 14),
-                label: const Text('Edit Profile'),
+                label: Text(AppLocalizations.of(context).profileEditProfile),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: AppColors.onPrimary,
@@ -120,10 +121,13 @@ class _MemberCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'HETTA Plus Member',
+                AppLocalizations.of(context).profileMemberTitle,
                 style: TextStyle(fontWeight: FontWeight.w800),
               ),
-              Text('Enjoy exclusive benefits!', style: TextStyle(fontSize: 12)),
+              Text(
+                AppLocalizations.of(context).profileMemberSubtitle,
+                style: const TextStyle(fontSize: 12),
+              ),
             ],
           ),
         ),
@@ -137,37 +141,42 @@ class _ProfileMenu extends StatelessWidget {
   const _ProfileMenu();
 
   /// Icon, label and, when the screen exists, its route name.
-  static const List<(IconData, String, String?)> _items = [
-    (Icons.location_on_outlined, 'My Addresses', RouteNames.addresses),
-    (Icons.credit_card_rounded, 'Payment Methods', RouteNames.payment),
-    (Icons.notifications_none_rounded, 'Notifications', null),
-    (Icons.headset_mic_outlined, 'Help & Support', null),
-    (Icons.info_outline_rounded, 'About HETTA', null),
+  static List<(IconData, String, String?)> _items(AppLocalizations l10n) => [
+    (Icons.location_on_outlined, l10n.profileMyAddresses, RouteNames.addresses),
+    (Icons.credit_card_rounded, l10n.profilePaymentMethods, RouteNames.payment),
+    (Icons.notifications_none_rounded, l10n.profileNotifications, null),
+    (Icons.headset_mic_outlined, l10n.profileHelp, null),
+    (Icons.info_outline_rounded, l10n.profileAbout, null),
   ];
 
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color: AppColors.surfaceCream,
-      borderRadius: BorderRadius.circular(17),
-    ),
-    clipBehavior: Clip.antiAlias,
-    child: Column(
-      children: [
-        for (final (IconData icon, String label, String? route) in _items)
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceCream,
+        borderRadius: BorderRadius.circular(17),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (final (IconData icon, String label, String? route) in _items(
+            l10n,
+          ))
+            _MenuRow(
+              icon: icon,
+              label: label,
+              onTap: route == null ? null : () => context.pushNamed(route),
+            ),
           _MenuRow(
-            icon: icon,
-            label: label,
-            onTap: route == null ? null : () => context.pushNamed(route),
+            icon: Icons.logout_rounded,
+            label: l10n.profileLogOut,
+            danger: true,
           ),
-        const _MenuRow(
-          icon: Icons.logout_rounded,
-          label: 'Log Out',
-          danger: true,
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class _MenuRow extends StatelessWidget {

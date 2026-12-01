@@ -52,7 +52,7 @@ void main() {
     expect(find.text('EGP 15'), findsOneWidget);
   });
 
-  testWidgets('bottom navigation switches to the placeholder tab', (
+  testWidgets('bottom navigation switches to the categories tab', (
     tester,
   ) async {
     await pumpHome(tester);
@@ -60,8 +60,8 @@ void main() {
     await tester.tap(find.text('Categories').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Coming soon'), findsOneWidget);
-    expect(find.text('Categories'), findsOneWidget);
+    expect(find.text('Find what you need'), findsOneWidget);
+    expect(find.text('Special Offers'), findsOneWidget);
   });
 
   testWidgets('error state shows the retry action', (tester) async {

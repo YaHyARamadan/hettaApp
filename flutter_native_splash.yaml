@@ -2,10 +2,10 @@
 # any change here.
 flutter_native_splash:
   # Keep in sync with AppColors.primary; a Dart constant cannot be read here.
-  color: "#FCC50A"
+  color: "#FFC107"
   image: assets/images/hetta_logo.png
 
   # Android 12+ shows its own system splash screen.
   android_12:
-    color: "#FCC50A"
+    color: "#FFC107"
     image: assets/images/hetta_logo.png
