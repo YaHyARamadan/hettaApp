@@ -1,40 +1,47 @@
 import 'package:flutter/painting.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// App typography. Colors are left out on purpose: pass a color from the
 /// current theme so text stays readable in every theme.
 abstract final class AppTextStyles {
-  /// The app-wide font family. Bundled fonts must be registered under
-  /// `flutter > fonts` in pubspec.yaml. `null` keeps the platform default.
-  static const String? fontFamily = null;
+  /// Poppins for Latin text, with Cairo as the Arabic fallback.
+  static const String fontFamily = 'Poppins';
 
-  static const TextStyle display = TextStyle(
-    fontFamily: fontFamily,
+  static final String arabicFontFamily =
+      GoogleFonts.cairo().fontFamily ?? 'Cairo';
+
+  /// The brand wordmark, set in Poppins Black with Cairo for Arabic glyphs.
+  static final TextStyle wordmark = _poppins(
+    fontSize: 96,
+    fontWeight: FontWeight.w900,
+    height: 1,
+  );
+
+  static final TextStyle display = _poppins(
     fontSize: 32,
     fontWeight: FontWeight.w700,
     height: 1.2,
   );
-  static const TextStyle headline = TextStyle(
-    fontFamily: fontFamily,
+  static final TextStyle headline = _poppins(
     fontSize: 24,
     fontWeight: FontWeight.w700,
     height: 1.3,
   );
-  static const TextStyle title = TextStyle(
-    fontFamily: fontFamily,
+  static final TextStyle title = _poppins(
     fontSize: 18,
     fontWeight: FontWeight.w600,
     height: 1.4,
   );
-  static const TextStyle body = TextStyle(
-    fontFamily: fontFamily,
-    fontSize: 14,
-    fontWeight: FontWeight.w400,
-    height: 1.5,
-  );
-  static const TextStyle caption = TextStyle(
-    fontFamily: fontFamily,
-    fontSize: 12,
-    fontWeight: FontWeight.w400,
-    height: 1.4,
-  );
+  static final TextStyle body = _poppins(fontSize: 14, height: 1.5);
+  static final TextStyle caption = _poppins(fontSize: 12, height: 1.4);
+
+  static TextStyle _poppins({
+    required double fontSize,
+    FontWeight fontWeight = FontWeight.w400,
+    double? height,
+  }) => GoogleFonts.poppins(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    height: height,
+  ).copyWith(fontFamilyFallback: [arabicFontFamily]);
 }

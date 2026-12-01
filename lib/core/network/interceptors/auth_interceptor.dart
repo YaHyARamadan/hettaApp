@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:hatta/core/storage/secure_storage.dart';
+import 'package:hetta/core/storage/secure_storage.dart';
 
 /// Adds the bearer token to outgoing requests.
 ///

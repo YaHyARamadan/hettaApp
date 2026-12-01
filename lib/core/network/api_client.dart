@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:hatta/core/errors/exceptions.dart';
-import 'package:hatta/core/network/interceptors/auth_interceptor.dart';
-import 'package:hatta/core/network/interceptors/logging_interceptor.dart';
-import 'package:hatta/core/storage/secure_storage.dart';
+import 'package:hetta/core/errors/exceptions.dart';
+import 'package:hetta/core/network/interceptors/auth_interceptor.dart';
+import 'package:hetta/core/network/interceptors/logging_interceptor.dart';
+import 'package:hetta/core/storage/secure_storage.dart';
 
 /// The app's HTTP client. Data sources call this instead of Dio directly, so
 /// a failed request surfaces as an [AppException] rather than a
@@ -32,6 +32,10 @@ class ApiClient {
   static const Duration connectTimeout = Duration(seconds: 15);
   static const Duration sendTimeout = Duration(seconds: 15);
   static const Duration receiveTimeout = Duration(seconds: 15);
+
+  static Options languageOptions(String languageCode) => Options(
+    headers: {'Accept-Language': languageCode.startsWith('ar') ? 'ar' : 'en'},
+  );
 
   final Dio _dio;
 

@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
-import 'package:hatta/core/di/injection_container.dart';
-import 'package:hatta/core/l10n/app_localizations.dart';
-import 'package:hatta/core/storage/local_storage.dart';
-import 'package:hatta/core/theme/app_theme.dart';
+import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/storage/local_storage.dart';
+import 'package:hetta/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HettaApp extends StatelessWidget {
@@ -17,6 +17,7 @@ class HettaApp extends StatelessWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: AppTheme.light,
+
       routerConfig: getIt<GoRouter>(),
       locale: savedLocale == null ? null : Locale(savedLocale),
       supportedLocales: AppLocalizations.supportedLocales,

@@ -1,15 +1,15 @@
-import 'package:hatta/core/theme/app_colors.dart';
-import 'package:hatta/core/theme/app_text_styles.dart';
+import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_text_styles.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppTheme {
   /// Light theme only for now.
   static ThemeData get light => ThemeData(
     useMaterial3: true,
-    // Roles not listed here (containers, outline, ...) are derived from the
-    // seed so they stay Material 3 compliant.
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
+    // Roles not listed here (containers, outline, ...) keep the ColorScheme
+    // defaults until the palette defines them.
+    colorScheme: const ColorScheme(
       brightness: Brightness.light,
       primary: AppColors.primary,
       onPrimary: AppColors.onPrimary,
@@ -20,6 +20,38 @@ abstract final class AppTheme {
       surface: AppColors.surface,
       onSurface: AppColors.onSurface,
     ),
+    // Poppins for Latin text and Cairo for Arabic glyphs.
+    textTheme: GoogleFonts.poppinsTextTheme().apply(
+      fontFamilyFallback: [AppTextStyles.arabicFontFamily],
+    ),
     fontFamily: AppTextStyles.fontFamily,
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.surface.withValues(alpha: 0.9),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppColors.onPrimary, width: 1.5),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppColors.error),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+      ),
+      prefixIconColor: AppColors.onSurface,
+      suffixIconColor: AppColors.onSurface,
+      hintStyle: AppTextStyles.body.copyWith(color: AppColors.secondary),
+    ),
   );
 }

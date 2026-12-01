@@ -1,14 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hatta/app.dart';
-import 'package:hatta/core/di/injection_container.dart';
-import 'package:hatta/core/storage/local_storage.dart';
+import 'package:hetta/app.dart';
+import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/storage/local_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
-    await configureDependencies();
+    // The app opens on home only once the onboarding has been seen.
+    SharedPreferences.setMockInitialValues({'onboarding_seen': true});
+    await configureDependencies(hasAccessToken: false);
   });
 
   tearDown(getIt.reset);
@@ -18,10 +19,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('starts on the home placeholder in English', (tester) async {
+  testWidgets('starts on login in English after onboarding', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('Hetta'), findsOneWidget);
+    expect(find.text('Welcome to Hetta'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.byType(Scaffold))),
       TextDirection.ltr,
@@ -33,7 +34,7 @@ void main() {
 
     await pumpApp(tester);
 
-    expect(find.text('حتة'), findsOneWidget);
+    expect(find.text('أهلاً بيك في حتة'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.byType(Scaffold))),
       TextDirection.rtl,
@@ -48,7 +49,7 @@ void main() {
 
     await pumpApp(tester);
 
-    expect(find.text('حتة'), findsOneWidget);
+    expect(find.text('أهلاً بيك في حتة'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.byType(Scaffold))),
       TextDirection.rtl,

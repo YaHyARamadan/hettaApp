@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hatta/core/errors/exceptions.dart';
+import 'package:hetta/core/errors/exceptions.dart';
 
 /// The error type the domain and presentation layers work with. It extends
 /// [Equatable] so Cubit states that hold a failure compare by value.

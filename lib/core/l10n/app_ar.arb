@@ -7,5 +7,88 @@
   "somethingWentWrong": "حدث خطأ ما، يرجى المحاولة مرة أخرى.",
   "@somethingWentWrong": {
     "description": "Generic error message shown when a request fails."
-  }
+  },
+  "onboardingTagline": "كل اللي بتحبه، في حتة.",
+  "@onboardingTagline": {
+    "description": "Onboarding page 1 tagline, shown under the wordmark."
+  },
+  "onboardingPage2Title": "توصيل أسرع لحد باب بيتك",
+  "@onboardingPage2Title": {
+    "description": "Onboarding page 2 title."
+  },
+  "onboardingPage2Subtitle": "اطلب وإحنا نوصلك في أقل وقت.",
+  "@onboardingPage2Subtitle": {
+    "description": "Onboarding page 2 subtitle."
+  },
+  "onboardingPage3Title": "كل احتياجاتك في مكان واحد",
+  "@onboardingPage3Title": {
+    "description": "Onboarding page 3 title."
+  },
+  "onboardingPage3Subtitle": "بقالة، مشروبات، سناكس ومستلزمات... وكله بضغطة واحدة.",
+  "@onboardingPage3Subtitle": {
+    "description": "Onboarding page 3 subtitle."
+  },
+  "onboardingNext": "التالي",
+  "@onboardingNext": {
+    "description": "Onboarding button that moves to the next page."
+  },
+  "onboardingGetStarted": "ابدأ الآن",
+  "@onboardingGetStarted": {
+    "description": "Onboarding button on the last page."
+  },
+  "onboardingSkip": "تخطي",
+  "@onboardingSkip": {
+    "description": "Onboarding button that skips the remaining pages."
+  },
+  "loginTitle": "أهلاً بيك في حتة",
+  "loginSubtitle": "سجّل دخولك عشان تبدأ تطلب.",
+  "emailLabel": "الإيميل",
+  "emailHint": "example@email.com",
+  "passwordLabel": "كلمة المرور",
+  "passwordHint": "اكتب كلمة المرور",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "loginButton": "تسجيل الدخول",
+  "noAccount": "معندكش حساب؟",
+  "createAccount": "إنشاء حساب",
+  "emailRequired": "اكتب الإيميل",
+  "emailInvalid": "الإيميل مش صحيح",
+  "passwordRequired": "اكتب كلمة المرور",
+  "invalidCredentials": "الإيميل أو كلمة المرور غير صحيحة",
+  "commonNetworkError": "مفيش اتصال بالإنترنت، تأكد من النت وحاول تاني",
+  "commonServerError": "حصلت مشكلة من عندنا، حاول تاني بعد شوية",
+  "loginOr": "أو",
+  "continueWithGoogle": "المتابعة باستخدام Google",
+  "signupTitle": "إنشاء حساب",
+  "signupSubtitle": "انضم لحتة وابدأ تطلب.",
+  "fullNameLabel": "الاسم بالكامل",
+  "fullNameHint": "اكتب اسمك",
+  "confirmPasswordLabel": "تأكيد كلمة المرور",
+  "confirmPasswordHint": "اكتب كلمة المرور مرة أخرى",
+  "signupButton": "إنشاء حساب",
+  "alreadyHaveAccount": "عندك حساب؟",
+  "loginLink": "تسجيل الدخول",
+  "nameRequired": "اكتب اسمك",
+  "confirmPasswordRequired": "أكد كلمة المرور",
+  "passwordMismatch": "كلمتا المرور غير متطابقتين",
+  "otpTitle": "أدخل كود التحقق",
+  "otpSubtitle": "بعتنالك كود من 4 أرقام على الإيميل",
+  "otpButton": "تأكيد",
+  "otpInvalid": "الكود غير صحيح",
+  "resendOtp": "إعادة إرسال الكود",
+  "homeHeroLine1": "كل اللي محتاجه،",
+  "homeHeroLine2": "يوصلك بسرعة!",
+  "homeSearchHint": "دوّر على أكل، بقالة، وأكتر...",
+  "homeShopNow": "اطلب دلوقتي",
+  "homePopularNow": "الأكثر طلباً",
+  "homeSeeAll": "عرض الكل",
+  "homeLocationLabel": "اختار مكان التوصيل",
+  "homeNotificationsLabel": "الإشعارات",
+  "homeAddToCartLabel": "أضف للسلة",
+  "homeLoadError": "مقدرناش نحمّل الصفحة، حاول تاني.",
+  "homeRetry": "حاول تاني",
+  "navHome": "الرئيسية",
+  "navCategories": "الأقسام",
+  "navOrders": "طلباتي",
+  "navProfile": "حسابي",
+  "comingSoon": "قريباً"
 }
