@@ -16,4 +16,7 @@ abstract interface class AuthRemoteDataSource {
     required String email,
     required String code,
   });
+
+  /// POST /auth/resend-otp with {email}; an empty success response.
+  Future<void> resendOtp({required String email});
 }

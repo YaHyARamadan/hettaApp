@@ -18,4 +18,10 @@ abstract interface class AuthRepository {
     required String email,
     required String code,
   });
+
+  /// Sends a new verification code to [email].
+  Future<Either<Failure, Unit>> resendOtp({required String email});
+
+  /// Ends the session and clears the stored tokens.
+  Future<void> logout();
 }

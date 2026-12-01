@@ -368,5 +368,18 @@
   "profileLogOut": "تسجيل الخروج",
   "@profileLogOut": {
     "description": "profileLogOut"
+  },
+  "otpResendIn": "ابعت كود تاني بعد {seconds} ث",
+  "otpResent": "بعتنالك كود جديد",
+  "@otpResendIn": {
+    "description": "Resend button during the cooldown.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@otpResent": {
+    "description": "Shown after a new OTP was sent."
   }
 }

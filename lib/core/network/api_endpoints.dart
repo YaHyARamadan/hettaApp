@@ -4,6 +4,8 @@ abstract final class ApiEndpoints {
   static const String login = '/auth/login';
   static const String register = '/auth/register';
   static const String verifyOtp = '/auth/verify-otp';
+  static const String refreshToken = '/auth/refresh';
+  static const String resendOtp = '/auth/resend-otp';
   static const String home = '/home';
   static const String addresses = '/addresses';
   static const String paymentMethods = '/payment-methods';

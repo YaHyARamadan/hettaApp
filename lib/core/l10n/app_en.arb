@@ -127,5 +127,7 @@
   "profileNotifications": "Notifications",
   "profileHelp": "Help & Support",
   "profileAbout": "About HETTA",
-  "profileLogOut": "Log Out"
+  "profileLogOut": "Log Out",
+  "otpResendIn": "Resend code in {seconds}s",
+  "otpResent": "We sent you a new code"
 }

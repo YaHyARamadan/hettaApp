@@ -51,4 +51,12 @@ final class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     }
     return LoginResponseModel.fromJson(Map<String, dynamic>.from(data));
   }
+
+  @override
+  Future<void> resendOtp({required String email}) async {
+    await _apiClient.post<Object?>(
+      ApiEndpoints.resendOtp,
+      data: {'email': email},
+    );
+  }
 }

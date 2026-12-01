@@ -68,4 +68,13 @@ final class AuthMockDataSource implements AuthRemoteDataSource {
       user: UserModel(id: 'mock-user-id', name: 'Hetta User', email: email),
     );
   }
+
+  @override
+  Future<void> resendOtp({required String email}) async {
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+
+    if (email == 'offline@hetta.com') {
+      throw const NetworkException('Mock network error.');
+    }
+  }
 }

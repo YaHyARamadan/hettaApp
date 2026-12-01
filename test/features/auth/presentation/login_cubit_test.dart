@@ -30,6 +30,13 @@ final class _FakeRepository implements AuthRepository {
     required String email,
     required String code,
   }) async => result;
+
+  @override
+  Future<Either<Failure, Unit>> resendOtp({required String email}) async =>
+      const Right(unit);
+
+  @override
+  Future<void> logout() async {}
 }
 
 void main() {

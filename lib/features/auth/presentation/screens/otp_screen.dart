@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
@@ -8,6 +9,8 @@ import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
 import 'package:hetta/features/auth/presentation/cubit/otp_cubit.dart';
+import 'package:hetta/features/auth/presentation/cubit/otp_resend_cubit.dart';
+import 'package:hetta/features/auth/presentation/cubit/otp_resend_state.dart';
 import 'package:hetta/features/auth/presentation/cubit/otp_state.dart';
 import 'package:hetta/features/auth/presentation/login_failure_message.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,8 +25,14 @@ class OtpScreen extends StatelessWidget {
   final String? email;
 
   @override
-  Widget build(BuildContext context) => BlocProvider<OtpCubit>(
-    create: (BuildContext context) => getIt<OtpCubit>(),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider<OtpCubit>(create: (_) => getIt<OtpCubit>()),
+      BlocProvider<OtpResendCubit>(
+        // A code was just sent, so the cooldown starts right away.
+        create: (_) => getIt<OtpResendCubit>()..startCooldown(),
+      ),
+    ],
     child: _OtpView(email: email),
   );
 }
@@ -163,10 +172,7 @@ class _OtpView extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: isLoading ? null : () {},
-                      child: Text(l10n.resendOtp),
-                    ),
+                    _ResendButton(email: email ?? '', disabled: isLoading),
                   ],
                 ),
               ),
@@ -174,6 +180,47 @@ class _OtpView extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// "Resend code", disabled with a countdown until the cooldown ends.
+class _ResendButton extends StatelessWidget {
+  const _ResendButton({required this.email, required this.disabled});
+
+  final String email;
+  final bool disabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return BlocConsumer<OtpResendCubit, OtpResendState>(
+      listenWhen: (OtpResendState previous, OtpResendState current) =>
+          current.resent || current.failure != null,
+      listener: (BuildContext context, OtpResendState state) {
+        final Failure? failure = state.failure;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                failure == null
+                    ? l10n.otpResent
+                    : loginFailureMessage(l10n, failure),
+              ),
+            ),
+          );
+      },
+      builder: (BuildContext context, OtpResendState state) => TextButton(
+        onPressed: disabled || !state.canResend
+            ? null
+            : () => context.read<OtpResendCubit>().resend(email),
+        child: Text(
+          state.secondsLeft > 0
+              ? l10n.otpResendIn(state.secondsLeft)
+              : l10n.resendOtp,
+        ),
+      ),
     );
   }
 }

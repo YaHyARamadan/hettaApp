@@ -9,23 +9,28 @@ import 'package:hetta/core/storage/secure_storage.dart';
 /// a failed request surfaces as an [AppException] rather than a
 /// [DioException].
 class ApiClient {
-  ApiClient({required SecureStorage secureStorage, Dio? dio})
-    : _dio =
-          dio ??
-          Dio(
-            BaseOptions(
-              baseUrl: baseUrl,
-              connectTimeout: connectTimeout,
-              sendTimeout: sendTimeout,
-              receiveTimeout: receiveTimeout,
-            ),
-          ) {
+  ApiClient({
+    required SecureStorage secureStorage,
+    required Future<void> Function() onSessionExpired,
+    Dio? dio,
+  }) : _dio = dio ?? Dio(_baseOptions) {
     // Logging goes last so it sees the final request.
     _dio.interceptors.addAll([
-      AuthInterceptor(secureStorage),
+      AuthInterceptor(
+        secureStorage,
+        refreshDio: Dio(_baseOptions),
+        onSessionExpired: onSessionExpired,
+      ),
       if (kDebugMode) LoggingInterceptor(),
     ]);
   }
+
+  static final BaseOptions _baseOptions = BaseOptions(
+    baseUrl: baseUrl,
+    connectTimeout: connectTimeout,
+    sendTimeout: sendTimeout,
+    receiveTimeout: receiveTimeout,
+  );
 
   // TODO: replace with the real API URL.
   static const String baseUrl = 'https://api.example.com/';

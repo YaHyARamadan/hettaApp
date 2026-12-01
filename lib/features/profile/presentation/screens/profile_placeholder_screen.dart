@@ -1,10 +1,12 @@
 import 'package:go_router/go_router.dart';
+import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
+import 'package:hetta/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfilePlaceholderScreen extends StatelessWidget {
@@ -172,6 +174,8 @@ class _ProfileMenu extends StatelessWidget {
             icon: Icons.logout_rounded,
             label: l10n.profileLogOut,
             danger: true,
+            // Signing out updates the session; the router then moves to login.
+            onTap: () => getIt<LogoutUseCase>()(),
           ),
         ],
       ),

@@ -1,4 +1,8 @@
 import 'package:get_it/get_it.dart';
+import 'package:hetta/core/auth/auth_session.dart';
+import 'package:hetta/features/auth/domain/usecases/logout_usecase.dart';
+import 'package:hetta/features/auth/domain/usecases/resend_otp_usecase.dart';
+import 'package:hetta/features/auth/presentation/cubit/otp_resend_cubit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/features/auth/data/datasources/auth_mock_datasource.dart';
 import 'package:hetta/features/auth/data/datasources/auth_remote_datasource.dart';
@@ -65,18 +69,17 @@ Future<void> configureDependencies({
   getIt.registerSingleton<SecureStorage>(storage);
   final bool accessTokenExists =
       hasAccessToken ?? (await storage.getAccessToken())?.isNotEmpty == true;
-  getIt.registerSingleton<bool>(
-    accessTokenExists,
-    instanceName: 'hasAccessToken',
+  getIt.registerSingleton<AuthSession>(
+    AuthSession(storage, signedIn: accessTokenExists),
   );
   getIt.registerLazySingleton<ApiClient>(
-    () => ApiClient(secureStorage: getIt<SecureStorage>()),
+    () => ApiClient(
+      secureStorage: getIt<SecureStorage>(),
+      onSessionExpired: getIt<AuthSession>().signOut,
+    ),
   );
   getIt.registerLazySingleton<GoRouter>(
-    () => createAppRouter(
-      getIt<LocalStorage>(),
-      hasAccessToken: getIt<bool>(instanceName: 'hasAccessToken'),
-    ),
+    () => createAppRouter(getIt<LocalStorage>(), getIt<AuthSession>()),
   );
 
   // ───────────────────────── Features ─────────────────────────
@@ -93,7 +96,11 @@ Future<void> configureDependencies({
     () => AuthRepositoryImpl(
       getIt<AuthRemoteDataSource>(),
       getIt<SecureStorage>(),
+      getIt<AuthSession>(),
     ),
+  );
+  getIt.registerLazySingleton<LogoutUseCase>(
+    () => LogoutUseCase(getIt<AuthRepository>()),
   );
   getIt.registerLazySingleton<LoginUseCase>(
     () => LoginUseCase(getIt<AuthRepository>()),
@@ -109,6 +116,12 @@ Future<void> configureDependencies({
     () => VerifyOtpUseCase(getIt<AuthRepository>()),
   );
   getIt.registerFactory<OtpCubit>(() => OtpCubit(getIt<VerifyOtpUseCase>()));
+  getIt.registerLazySingleton<ResendOtpUseCase>(
+    () => ResendOtpUseCase(getIt<AuthRepository>()),
+  );
+  getIt.registerFactory<OtpResendCubit>(
+    () => OtpResendCubit(getIt<ResendOtpUseCase>()),
+  );
   // Swap HomeMockDataSource for HomeRemoteDataSourceImpl when the backend is ready.
   getIt.registerLazySingleton<HomeRemoteDataSource>(
     () => const HomeMockDataSource(),
