@@ -225,7 +225,7 @@ declare
   subtotal int := 0;
   fee int;
   discount int := 0;
-  percent int;
+  promo_percent int;
   addr public.addresses;
   method_type text;
 begin
@@ -291,9 +291,9 @@ begin
   -- Free delivery from EGP 300; EGP 20 otherwise.
   fee := case when subtotal >= 30000 then 0 else 2000 end;
   if promo_code is not null then
-    select percent_off into percent from public.promo_codes
+    select percent_off into promo_percent from public.promo_codes
     where code = upper(promo_code) and active;
-    discount := coalesce(subtotal * percent / 100, 0);
+    discount := coalesce(subtotal * promo_percent / 100, 0);
   end if;
 
   update public.orders
