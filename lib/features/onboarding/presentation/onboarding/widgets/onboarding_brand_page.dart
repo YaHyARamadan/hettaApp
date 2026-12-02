@@ -1,7 +1,7 @@
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
-import 'package:hetta/features/onboarding/presentation/widgets/onboarding_underline.dart';
+import 'package:hetta/features/onboarding/presentation/onboarding/widgets/onboarding_underline.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The first onboarding page: the logo, the wordmark under it, the tagline.

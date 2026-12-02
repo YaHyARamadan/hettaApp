@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/features/auth/domain/usecases/login_usecase.dart';
-import 'package:hetta/features/auth/presentation/cubit/login_state.dart';
+import 'package:hetta/features/auth/presentation/login/cubit/login_state.dart';
 
 final class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this._loginUseCase) : super(const LoginInitial());

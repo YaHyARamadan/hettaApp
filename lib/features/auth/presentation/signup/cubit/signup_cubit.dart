@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/features/auth/domain/usecases/register_usecase.dart';
-import 'package:hetta/features/auth/presentation/cubit/signup_state.dart';
+import 'package:hetta/features/auth/presentation/signup/cubit/signup_state.dart';
 
 final class SignupCubit extends Cubit<SignupState> {
   SignupCubit(this._registerUseCase) : super(const SignupInitial());

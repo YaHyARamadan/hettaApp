@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/features/auth/domain/usecases/resend_otp_usecase.dart';
-import 'package:hetta/features/auth/presentation/cubit/otp_resend_state.dart';
+import 'package:hetta/features/auth/presentation/otp/cubit/otp_resend_state.dart';
 
 /// ViewModel for the OTP screen's "resend code" button, with a cooldown so
 /// codes can't be requested back to back.

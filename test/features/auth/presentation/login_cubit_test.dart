@@ -4,8 +4,8 @@ import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/auth/domain/entities/user.dart';
 import 'package:hetta/features/auth/domain/repositories/auth_repository.dart';
 import 'package:hetta/features/auth/domain/usecases/login_usecase.dart';
-import 'package:hetta/features/auth/presentation/cubit/login_cubit.dart';
-import 'package:hetta/features/auth/presentation/cubit/login_state.dart';
+import 'package:hetta/features/auth/presentation/login/cubit/login_cubit.dart';
+import 'package:hetta/features/auth/presentation/login/cubit/login_state.dart';
 
 final class _FakeRepository implements AuthRepository {
   _FakeRepository(this.result);

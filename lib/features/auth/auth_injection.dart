@@ -11,10 +11,10 @@ import 'package:hetta/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/register_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/resend_otp_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/verify_otp_usecase.dart';
-import 'package:hetta/features/auth/presentation/cubit/login_cubit.dart';
-import 'package:hetta/features/auth/presentation/cubit/otp_cubit.dart';
-import 'package:hetta/features/auth/presentation/cubit/otp_resend_cubit.dart';
-import 'package:hetta/features/auth/presentation/cubit/signup_cubit.dart';
+import 'package:hetta/features/auth/presentation/login/cubit/login_cubit.dart';
+import 'package:hetta/features/auth/presentation/otp/cubit/otp_cubit.dart';
+import 'package:hetta/features/auth/presentation/otp/cubit/otp_resend_cubit.dart';
+import 'package:hetta/features/auth/presentation/signup/cubit/signup_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 /// Auth: Supabase when configured, otherwise the REST repository on the dev

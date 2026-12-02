@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/features/auth/domain/usecases/verify_otp_usecase.dart';
-import 'package:hetta/features/auth/presentation/cubit/otp_state.dart';
+import 'package:hetta/features/auth/presentation/otp/cubit/otp_state.dart';
 
 final class OtpCubit extends Cubit<OtpState> {
   OtpCubit(this._verifyOtpUseCase) : super(const OtpInitial());

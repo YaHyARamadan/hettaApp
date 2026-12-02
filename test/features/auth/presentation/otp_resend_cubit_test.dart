@@ -4,7 +4,7 @@ import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/auth/domain/entities/user.dart';
 import 'package:hetta/features/auth/domain/repositories/auth_repository.dart';
 import 'package:hetta/features/auth/domain/usecases/resend_otp_usecase.dart';
-import 'package:hetta/features/auth/presentation/cubit/otp_resend_cubit.dart';
+import 'package:hetta/features/auth/presentation/otp/cubit/otp_resend_cubit.dart';
 
 final class _FakeAuthRepository implements AuthRepository {
   Either<Failure, Unit> resendResult = const Right(unit);
