@@ -262,7 +262,7 @@ class _HomeHeader extends StatelessWidget {
                 button: true,
                 label: l10n.homeNotificationsLabel,
                 child: InkWell(
-                  onTap: () {},
+                  onTap: () => context.pushNamed(RouteNames.notifications),
                   borderRadius: BorderRadius.circular(24),
                   child: Stack(
                     clipBehavior: Clip.none,
@@ -574,7 +574,7 @@ class _OfferCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 FilledButton.icon(
-                  onPressed: () {},
+                  onPressed: () => context.pushNamed(RouteNames.offers),
                   icon: const Icon(AppIcons.arrowForward, size: 16),
                   label: Text(l10n.homeShopNow),
                   style: FilledButton.styleFrom(
@@ -621,7 +621,7 @@ class _PopularSection extends StatelessWidget {
                 ),
               ),
               TextButton.icon(
-                onPressed: () {},
+                onPressed: () => context.goNamed(RouteNames.categories),
                 icon: const Icon(AppIcons.arrowForward, size: 18),
                 label: Text(l10n.homeSeeAll),
                 style: TextButton.styleFrom(

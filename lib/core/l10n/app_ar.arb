@@ -749,5 +749,104 @@
   "commonCancel": "إلغاء",
   "@commonCancel": {
     "description": "commonCancel"
+  },
+  "favoritesTitle": "المفضلة",
+  "@favoritesTitle": {
+    "description": "favoritesTitle"
+  },
+  "favoritesSubtitle": "كل اللي بتحبه في مكان واحد",
+  "@favoritesSubtitle": {
+    "description": "favoritesSubtitle"
+  },
+  "favoritesEmptyTitle": "مفيش مفضلة لسه",
+  "@favoritesEmptyTitle": {
+    "description": "favoritesEmptyTitle"
+  },
+  "favoritesEmpty": "احفظ الحاجات اللي بتحبها هنا وارجعلها بعدين.",
+  "@favoritesEmpty": {
+    "description": "favoritesEmpty"
+  },
+  "favoritesBrowse": "تصفّح المنتجات",
+  "@favoritesBrowse": {
+    "description": "favoritesBrowse"
+  },
+  "favoritesCravingTitle": "لسه جعان؟",
+  "@favoritesCravingTitle": {
+    "description": "favoritesCravingTitle"
+  },
+  "favoritesCravingSubtitle": "اكتشف أكل أحلى!",
+  "@favoritesCravingSubtitle": {
+    "description": "favoritesCravingSubtitle"
+  },
+  "favoritesBrowseNow": "تصفّح دلوقتي",
+  "@favoritesBrowseNow": {
+    "description": "favoritesBrowseNow"
+  },
+  "favoriteAdded": "اتضاف للمفضلة",
+  "@favoriteAdded": {
+    "description": "favoriteAdded"
+  },
+  "favoriteRemoved": "اتشال من المفضلة",
+  "@favoriteRemoved": {
+    "description": "favoriteRemoved"
+  },
+  "offersTitle": "العروض",
+  "@offersTitle": {
+    "description": "offersTitle"
+  },
+  "offersSubtitle": "ماتفوتش الفرصة!",
+  "@offersSubtitle": {
+    "description": "offersSubtitle"
+  },
+  "offersEmpty": "مفيش عروض دلوقتي. ارجع تاني قريب!",
+  "@offersEmpty": {
+    "description": "offersEmpty"
+  },
+  "offersOrderNow": "اطلب دلوقتي",
+  "@offersOrderNow": {
+    "description": "offersOrderNow"
+  },
+  "notificationsEmpty": "مفيش إشعارات لسه.",
+  "@notificationsEmpty": {
+    "description": "notificationsEmpty"
+  },
+  "timeAgoNow": "دلوقتي",
+  "@timeAgoNow": {
+    "description": "timeAgoNow"
+  },
+  "timeAgoMinutes": "من {count} د",
+  "@timeAgoMinutes": {
+    "description": "timeAgoMinutes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoHours": "من {count} س",
+  "@timeAgoHours": {
+    "description": "timeAgoHours",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgoDays": "من {count} يوم",
+  "@timeAgoDays": {
+    "description": "timeAgoDays",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileFavorites": "المفضلة",
+  "@profileFavorites": {
+    "description": "profileFavorites"
+  },
+  "profileOffers": "العروض",
+  "@profileOffers": {
+    "description": "profileOffers"
   }
 }

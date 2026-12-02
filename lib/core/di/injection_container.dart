@@ -10,8 +10,11 @@ import 'package:hetta/features/auth/auth_injection.dart';
 import 'package:hetta/features/cart/cart_injection.dart';
 import 'package:hetta/features/catalog/catalog_injection.dart';
 import 'package:hetta/features/checkout/checkout_injection.dart';
+import 'package:hetta/features/favorites/favorites_injection.dart';
 import 'package:hetta/features/home/home_injection.dart';
+import 'package:hetta/features/notifications/notifications_injection.dart';
 import 'package:hetta/features/onboarding/onboarding_injection.dart';
+import 'package:hetta/features/offers/offers_injection.dart';
 import 'package:hetta/features/orders/orders_injection.dart';
 import 'package:hetta/features/payment/payment_injection.dart';
 import 'package:hetta/features/profile/profile_injection.dart';
@@ -65,4 +68,7 @@ Future<void> configureDependencies({
   registerCartFeature(getIt, supabase: supabase);
   registerCheckoutFeature(getIt, supabase: supabase);
   registerProfileFeature(getIt, supabase: supabase);
+  registerFavoritesFeature(getIt, supabase: supabase);
+  registerOffersFeature(getIt, supabase: supabase);
+  registerNotificationsFeature(getIt, supabase: supabase);
 }

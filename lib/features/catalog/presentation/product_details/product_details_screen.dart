@@ -7,6 +7,8 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:hetta/features/favorites/presentation/cubit/favorites_cubit.dart';
+import 'package:hetta/features/favorites/presentation/widgets/favorite_button.dart';
 import 'package:hetta/features/catalog/presentation/product_details/cubit/product_details_cubit.dart';
 import 'package:hetta/features/catalog/presentation/product_details/cubit/product_details_state.dart';
 import 'package:hetta/features/catalog/presentation/product_details/widgets/add_to_cart_bar.dart';
@@ -24,9 +26,12 @@ class ProductDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final String lang = Localizations.localeOf(context).languageCode;
     return BlocProvider<ProductDetailsCubit>(
-      create: (_) =>
-          getIt<ProductDetailsCubit>()
-            ..load(productId: productId, languageCode: lang),
+      create: (BuildContext context) {
+        // The heart needs to know which products are already favorites.
+        context.read<FavoritesCubit>().ensureLoaded(lang);
+        return getIt<ProductDetailsCubit>()
+          ..load(productId: productId, languageCode: lang);
+      },
       child: _ProductDetailsView(productId: productId),
     );
   }
@@ -69,7 +74,12 @@ class _ProductDetailsView extends StatelessWidget {
         body: AppGradientBackground(
           child: Column(
             children: [
-              ProductTopBar(productId: productId),
+              ProductTopBar(
+                productId: productId,
+                trailing: state is ProductDetailsLoaded
+                    ? FavoriteButton(product: state.details.product)
+                    : null,
+              ),
               Expanded(
                 child: switch (state) {
                   ProductDetailsLoading() => const ProductDetailsSkeleton(),

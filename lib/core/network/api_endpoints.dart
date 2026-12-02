@@ -8,6 +8,10 @@ abstract final class ApiEndpoints {
   static const String resendOtp = '/auth/resend-otp';
   static const String home = '/home';
   static const String profile = '/profile';
+  static const String favorites = '/favorites';
+  static String favorite(String productId) => '/favorites/$productId';
+  static const String offers = '/offers';
+  static const String notifications = '/notifications';
   static const String addresses = '/addresses';
   static const String paymentMethods = '/payment-methods';
   static const String orders = '/orders';

@@ -5,6 +5,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/core/theme/app_theme.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:hetta/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HettaApp extends StatelessWidget {
@@ -16,9 +17,13 @@ class HettaApp extends StatelessWidget {
     // Arabic is the fallback because it is listed first.
     final String? savedLocale = getIt<LocalStorage>().getLocale();
 
-    // The cart is shared by every screen, so it is provided above the router.
-    return BlocProvider<CartCubit>.value(
-      value: getIt<CartCubit>(),
+    // The cart and the favorites are shared by every screen, so they are
+    // provided above the router.
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<CartCubit>.value(value: getIt<CartCubit>()),
+        BlocProvider<FavoritesCubit>.value(value: getIt<FavoritesCubit>()),
+      ],
       child: MaterialApp.router(
         onGenerateTitle: (context) => AppLocalizations.of(context).appName,
         theme: AppTheme.light,

@@ -60,10 +60,7 @@ class _CategoriesView extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               CategoryOfferCard(
-                onTap: () => context.pushNamed(
-                  RouteNames.categoryProducts,
-                  pathParameters: {'categoryId': 'food'},
-                ),
+                onTap: () => context.pushNamed(RouteNames.offers),
               ),
             ],
           ),

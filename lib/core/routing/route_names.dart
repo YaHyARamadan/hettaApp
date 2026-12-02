@@ -20,6 +20,11 @@ abstract final class RouteNames {
   static const String checkout = 'checkout';
   static const String orderPlaced = 'orderPlaced';
 
+  // Lists reached from the home header and the profile.
+  static const String favorites = 'favorites';
+  static const String offers = 'offers';
+  static const String notifications = 'notifications';
+
   // Orders and account.
   static const String orderDetails = 'orderDetails';
   static const String orderTracking = 'orderTracking';

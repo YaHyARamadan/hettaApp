@@ -13,7 +13,10 @@ import 'package:hetta/features/catalog/presentation/category_products/category_p
 import 'package:hetta/features/catalog/presentation/product_details/product_details_screen.dart';
 import 'package:hetta/features/checkout/presentation/checkout/checkout_screen.dart';
 import 'package:hetta/features/checkout/presentation/order_placed/order_placed_screen.dart';
+import 'package:hetta/features/favorites/presentation/favorites/favorites_screen.dart';
 import 'package:hetta/features/home/presentation/screens/home_screen.dart';
+import 'package:hetta/features/notifications/presentation/notifications/notifications_screen.dart';
+import 'package:hetta/features/offers/presentation/offers/offers_screen.dart';
 import 'package:hetta/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hetta/features/orders/presentation/order_details/order_details_screen.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/order_tracking_screen.dart';
@@ -81,6 +84,21 @@ GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
           builder: (context, state) => ProductDetailsScreen(
             productId: state.pathParameters['productId']!,
           ),
+        ),
+        GoRoute(
+          path: '/favorites',
+          name: RouteNames.favorites,
+          builder: (context, state) => const FavoritesScreen(),
+        ),
+        GoRoute(
+          path: '/offers',
+          name: RouteNames.offers,
+          builder: (context, state) => const OffersScreen(),
+        ),
+        GoRoute(
+          path: '/notifications',
+          name: RouteNames.notifications,
+          builder: (context, state) => const NotificationsScreen(),
         ),
         GoRoute(
           path: '/cart',

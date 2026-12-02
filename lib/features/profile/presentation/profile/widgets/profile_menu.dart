@@ -40,6 +40,21 @@ class ProfileMenu extends StatelessWidget {
             onTap: () => context.pushNamed(RouteNames.payment),
           ),
           ProfileMenuRow(
+            icon: AppIcons.favorite,
+            label: l10n.profileFavorites,
+            onTap: () => context.pushNamed(RouteNames.favorites),
+          ),
+          ProfileMenuRow(
+            icon: AppIcons.offer,
+            label: l10n.profileOffers,
+            onTap: () => context.pushNamed(RouteNames.offers),
+          ),
+          ProfileMenuRow(
+            icon: AppIcons.notification,
+            label: l10n.profileNotifications,
+            onTap: () => context.pushNamed(RouteNames.notifications),
+          ),
+          ProfileMenuRow(
             icon: AppIcons.support,
             label: l10n.profileHelp,
             onTap: () => _comingSoon(context),
