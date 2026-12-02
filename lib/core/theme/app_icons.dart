@@ -32,4 +32,26 @@ abstract final class AppIcons {
   static const IconData delivery = Icons.delivery_dining_rounded;
   static const IconData searchOff = Icons.search_off_rounded;
   static const IconData locationOff = Icons.location_off_rounded;
+  static const IconData cart = Icons.shopping_cart_outlined;
+  static const IconData delete = Icons.delete_outline_rounded;
+  static const IconData favorite = Icons.favorite_border_rounded;
+  static const IconData favoriteFilled = Icons.favorite_rounded;
+  static const IconData share = Icons.ios_share_rounded;
+  static const IconData promo = Icons.confirmation_number_outlined;
+  static const IconData lock = Icons.lock_rounded;
+  static const IconData successCheck = Icons.check_circle_rounded;
+  static const IconData receipt = Icons.receipt_long_outlined;
+  static const IconData support = Icons.headset_mic_outlined;
+  static const IconData reorder = Icons.replay_rounded;
+  static const IconData rate = Icons.star_outline_rounded;
+  static const IconData camera = Icons.photo_camera_rounded;
+  static const IconData person = Icons.person_outline_rounded;
+  static const IconData mail = Icons.mail_outline_rounded;
+  static const IconData phone = Icons.phone_outlined;
+  static const IconData offer = Icons.local_offer_outlined;
+  static const IconData gift = Icons.card_giftcard_rounded;
+  static const IconData storefront = Icons.storefront_rounded;
+  static const IconData wifiOff = Icons.wifi_off_rounded;
+  static const IconData warning = Icons.priority_high_rounded;
+  static const IconData close = Icons.close_rounded;
 }

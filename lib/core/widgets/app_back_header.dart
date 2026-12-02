@@ -8,9 +8,12 @@ import 'package:material_ui/material_ui.dart';
 /// A back arrow with a centered title, used at the top of pushed screens.
 /// Goes back when possible and falls back to home on a deep link.
 class AppBackHeader extends StatelessWidget {
-  const AppBackHeader({super.key, required this.title});
+  const AppBackHeader({super.key, required this.title, this.trailing});
 
   final String title;
+
+  /// An optional action on the end side, such as "clear cart".
+  final Widget? trailing;
 
   void _goBack(BuildContext context) {
     if (context.canPop()) {
@@ -46,6 +49,8 @@ class AppBackHeader extends StatelessWidget {
             ),
           ),
         ),
+        if (trailing != null)
+          Align(alignment: AlignmentDirectional.centerEnd, child: trailing),
       ],
     ),
   );

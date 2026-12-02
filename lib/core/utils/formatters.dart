@@ -10,4 +10,8 @@ abstract final class Formatters {
     ).format(amount);
     return isArabic ? '$amountText ج.م' : 'EGP $amountText';
   }
+
+  /// Prices are stored in piasters (1/100 EGP) to avoid floating point.
+  static String formatPiasters(int piasters, String languageCode) =>
+      formatCurrency(piasters / 100, languageCode);
 }

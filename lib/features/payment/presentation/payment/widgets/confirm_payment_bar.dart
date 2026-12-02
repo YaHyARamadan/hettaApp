@@ -5,13 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// The pinned "Confirm payment" CTA in the thumb zone, above the nav bar.
 class ConfirmPaymentBar extends StatelessWidget {
-  const ConfirmPaymentBar({
-    super.key,
-    required this.isLoading,
-    required this.onPressed,
-  });
+  const ConfirmPaymentBar({super.key, required this.onPressed});
 
-  final bool isLoading;
   final VoidCallback? onPressed;
 
   @override
@@ -20,7 +15,6 @@ class ConfirmPaymentBar extends StatelessWidget {
     child: AppButton(
       label: AppLocalizations.of(context).paymentConfirm,
       trailingIcon: AppIcons.arrowForward,
-      isLoading: isLoading,
       onPressed: onPressed,
     ),
   );

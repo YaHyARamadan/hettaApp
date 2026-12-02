@@ -5,20 +5,21 @@ import 'package:hetta/features/payment/presentation/payment/widgets/payment_meth
 import 'package:hetta/features/payment/presentation/payment/widgets/payment_method_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The selectable payment methods, followed by the "Add new card" row.
+/// The selectable payment methods, followed by the "Add new card" row
+/// when [onAddCard] is given.
 class PaymentMethodList extends StatelessWidget {
   const PaymentMethodList({
     super.key,
     required this.methods,
     required this.selectedMethodId,
     required this.onSelect,
-    required this.onAddCard,
+    this.onAddCard,
   });
 
   final List<PaymentMethod> methods;
   final String? selectedMethodId;
   final ValueChanged<String> onSelect;
-  final VoidCallback onAddCard;
+  final VoidCallback? onAddCard;
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +36,13 @@ class PaymentMethodList extends StatelessWidget {
           ),
           const SizedBox(height: 12),
         ],
-        PaymentMethodTile(
-          leading: const PaymentMethodIcon.action(icon: AppIcons.add),
-          title: l10n.paymentAddCardTitle,
-          subtitle: l10n.paymentAddCardSubtitle,
-          onTap: onAddCard,
-        ),
+        if (onAddCard case final VoidCallback addCard)
+          PaymentMethodTile(
+            leading: const PaymentMethodIcon.action(icon: AppIcons.add),
+            title: l10n.paymentAddCardTitle,
+            subtitle: l10n.paymentAddCardSubtitle,
+            onTap: addCard,
+          ),
       ],
     );
   }

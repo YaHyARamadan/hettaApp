@@ -1,18 +1,27 @@
 /// Named-route identifiers, used with `context.goNamed` and `context.pushNamed`.
 abstract final class RouteNames {
+  // Onboarding and auth.
   static const String onboarding = 'onboarding';
   static const String login = 'login';
   static const String signup = 'signup';
   static const String otp = 'otp';
+
+  // Tabs.
   static const String home = 'home';
   static const String categories = 'categories';
   static const String orders = 'orders';
   static const String profile = 'profile';
+
+  // Shopping.
   static const String search = 'search';
+  static const String categoryProducts = 'categoryProducts';
+  static const String product = 'product';
+  static const String cart = 'cart';
+  static const String checkout = 'checkout';
+  static const String orderPlaced = 'orderPlaced';
+
+  // Orders and account.
   static const String orderTracking = 'orderTracking';
   static const String addresses = 'addresses';
   static const String payment = 'payment';
-
-  // TODO: add a constant per route as features are built (auth, menu, cart,
-  // orders, checkout).
 }

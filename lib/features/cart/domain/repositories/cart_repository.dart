@@ -1,0 +1,13 @@
+import 'package:fpdart/fpdart.dart';
+import 'package:hetta/core/errors/failures.dart';
+import 'package:hetta/features/cart/domain/entities/cart_item.dart';
+
+/// The cart lives on the device until the order is placed.
+abstract interface class CartRepository {
+  Future<List<CartItem>> loadCart();
+
+  Future<void> saveCart(List<CartItem> items);
+
+  /// The discount percentage for [code], or a failure when it isn't valid.
+  Future<Either<Failure, int>> validatePromo(String code);
+}

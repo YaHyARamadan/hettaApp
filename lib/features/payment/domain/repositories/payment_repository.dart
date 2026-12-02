@@ -5,6 +5,8 @@ import 'package:hetta/features/payment/domain/entities/payment_method.dart';
 abstract interface class PaymentRepository {
   Future<Either<Failure, List<PaymentMethod>>> getPaymentMethods();
 
-  /// Confirms the order with [methodId] and returns the new order's id.
-  Future<Either<Failure, String>> confirmPayment({required String methodId});
+  /// The id of the user's default method, or null when none was saved.
+  String? preferredMethodId();
+
+  Future<void> setPreferredMethod(String methodId);
 }

@@ -16,6 +16,7 @@ class AppProductCard extends StatelessWidget {
     required this.imageUrl,
     required this.addLabel,
     required this.onAdd,
+    this.onTap,
   });
 
   final String name;
@@ -24,57 +25,64 @@ class AppProductCard extends StatelessWidget {
   final String addLabel;
   final VoidCallback onAdd;
 
+  /// Opens the product; the card isn't tappable without it.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final String languageCode = Localizations.localeOf(context).languageCode;
     return Material(
       color: AppColors.surfaceCream,
       borderRadius: BorderRadius.circular(16),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Center(
-                child: AppNetworkImage(
-                  source: imageUrl,
-                  fit: BoxFit.contain,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.caption.copyWith(
-                fontWeight: FontWeight.w600,
-                color: AppColors.onSurface,
-              ),
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    Formatters.formatCurrency(
-                      priceInPiasters / 100,
-                      languageCode,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.onSurface,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Center(
+                  child: AppNetworkImage(
+                    source: imageUrl,
+                    fit: BoxFit.contain,
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                _QuickAddButton(label: addLabel, onTap: onAdd),
-              ],
-            ),
-          ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.caption.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.onSurface,
+                ),
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      Formatters.formatCurrency(
+                        priceInPiasters / 100,
+                        languageCode,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.caption.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.onSurface,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                  _QuickAddButton(label: addLabel, onTap: onAdd),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

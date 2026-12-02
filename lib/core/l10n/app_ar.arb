@@ -381,5 +381,223 @@
   },
   "@otpResent": {
     "description": "Shown after a new OTP was sent."
+  },
+  "commonBackToHome": "ارجع للرئيسية",
+  "@commonBackToHome": {
+    "description": "commonBackToHome"
+  },
+  "commonIncrease": "زوّد",
+  "@commonIncrease": {
+    "description": "commonIncrease"
+  },
+  "commonDecrease": "قلّل",
+  "@commonDecrease": {
+    "description": "commonDecrease"
+  },
+  "commonFree": "مجاناً",
+  "@commonFree": {
+    "description": "commonFree"
+  },
+  "productsSubtitle": "أكل حلو، وبيوصلك بسرعة!",
+  "@productsSubtitle": {
+    "description": "productsSubtitle"
+  },
+  "productsEmpty": "مفيش منتجات هنا لسه.",
+  "@productsEmpty": {
+    "description": "productsEmpty"
+  },
+  "productTopRated": "الأعلى تقييماً",
+  "@productTopRated": {
+    "description": "productTopRated"
+  },
+  "productDiscount": "خصم {percent}%",
+  "@productDiscount": {
+    "description": "productDiscount",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "productSize": "الحجم",
+  "@productSize": {
+    "description": "productSize"
+  },
+  "productAddOns": "إضافات",
+  "@productAddOns": {
+    "description": "productAddOns"
+  },
+  "productQuantity": "الكمية",
+  "@productQuantity": {
+    "description": "productQuantity"
+  },
+  "productAddToCart": "أضف للسلة",
+  "@productAddToCart": {
+    "description": "productAddToCart"
+  },
+  "productAdded": "اتضاف للسلة!",
+  "@productAdded": {
+    "description": "productAdded"
+  },
+  "productFavorite": "أضف للمفضلة",
+  "@productFavorite": {
+    "description": "productFavorite"
+  },
+  "productShare": "شارك",
+  "@productShare": {
+    "description": "productShare"
+  },
+  "cartTitle": "سلتك",
+  "@cartTitle": {
+    "description": "cartTitle"
+  },
+  "cartClear": "فضّي السلة",
+  "@cartClear": {
+    "description": "cartClear"
+  },
+  "cartFreeDeliveryTitle": "توصيل مجاني",
+  "@cartFreeDeliveryTitle": {
+    "description": "cartFreeDeliveryTitle"
+  },
+  "cartFreeDeliverySubtitle": "للطلبات أكتر من {amount}",
+  "@cartFreeDeliverySubtitle": {
+    "description": "cartFreeDeliverySubtitle",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cartEmpty": "سلتك فاضية. يلا اختار حاجة حلوة!",
+  "@cartEmpty": {
+    "description": "cartEmpty"
+  },
+  "cartBrowse": "تصفّح المنتجات",
+  "@cartBrowse": {
+    "description": "cartBrowse"
+  },
+  "cartRemoveItem": "امسح من السلة",
+  "@cartRemoveItem": {
+    "description": "cartRemoveItem"
+  },
+  "cartSubtotal": "المجموع الفرعي",
+  "@cartSubtotal": {
+    "description": "cartSubtotal"
+  },
+  "cartDeliveryFee": "رسوم التوصيل",
+  "@cartDeliveryFee": {
+    "description": "cartDeliveryFee"
+  },
+  "cartDiscount": "الخصم",
+  "@cartDiscount": {
+    "description": "cartDiscount"
+  },
+  "cartTotal": "الإجمالي",
+  "@cartTotal": {
+    "description": "cartTotal"
+  },
+  "cartPromoHint": "معاك كود خصم؟",
+  "@cartPromoHint": {
+    "description": "cartPromoHint"
+  },
+  "cartPromoApplied": "تم تطبيق كود {code}",
+  "@cartPromoApplied": {
+    "description": "cartPromoApplied",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cartPromoInvalid": "الكود ده مش صالح",
+  "@cartPromoInvalid": {
+    "description": "cartPromoInvalid"
+  },
+  "cartPromoApply": "طبّق",
+  "@cartPromoApply": {
+    "description": "cartPromoApply"
+  },
+  "cartPromoTitle": "كود الخصم",
+  "@cartPromoTitle": {
+    "description": "cartPromoTitle"
+  },
+  "cartCheckout": "كمّل للدفع",
+  "@cartCheckout": {
+    "description": "cartCheckout"
+  },
+  "cartViewCart": "اعرض السلة",
+  "@cartViewCart": {
+    "description": "cartViewCart"
+  },
+  "cartItemsCount": "{count, plural, =1{منتج واحد} =2{منتجين} few{{count} منتجات} other{{count} منتج}}",
+  "@cartItemsCount": {
+    "description": "cartItemsCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutTitle": "إتمام الطلب",
+  "@checkoutTitle": {
+    "description": "checkoutTitle"
+  },
+  "checkoutDeliveryAddress": "عنوان التوصيل",
+  "@checkoutDeliveryAddress": {
+    "description": "checkoutDeliveryAddress"
+  },
+  "checkoutChangeAddress": "غيّر العنوان",
+  "@checkoutChangeAddress": {
+    "description": "checkoutChangeAddress"
+  },
+  "checkoutNoAddress": "ضيف عنوان علشان تكمّل",
+  "@checkoutNoAddress": {
+    "description": "checkoutNoAddress"
+  },
+  "checkoutDeliveryTime": "وقت التوصيل",
+  "@checkoutDeliveryTime": {
+    "description": "checkoutDeliveryTime"
+  },
+  "checkoutAsap": "في أسرع وقت ~ {minutes} دقيقة",
+  "@checkoutAsap": {
+    "description": "checkoutAsap",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutPaymentMethod": "طريقة الدفع",
+  "@checkoutPaymentMethod": {
+    "description": "checkoutPaymentMethod"
+  },
+  "checkoutOrderSummary": "ملخص الطلب",
+  "@checkoutOrderSummary": {
+    "description": "checkoutOrderSummary"
+  },
+  "checkoutPlaceOrder": "اطلب دلوقتي",
+  "@checkoutPlaceOrder": {
+    "description": "checkoutPlaceOrder"
+  },
+  "orderPlacedTitle": "تم الطلب!",
+  "@orderPlacedTitle": {
+    "description": "orderPlacedTitle"
+  },
+  "orderPlacedSubtitle": "طلبك رقم #{orderId} اتسجّل بنجاح.",
+  "@orderPlacedSubtitle": {
+    "description": "orderPlacedSubtitle",
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPlacedTrack": "تابع الطلب",
+  "@orderPlacedTrack": {
+    "description": "orderPlacedTrack"
+  },
+  "paymentSaved": "اتحفظت طريقة الدفع",
+  "@paymentSaved": {
+    "description": "paymentSaved"
   }
 }

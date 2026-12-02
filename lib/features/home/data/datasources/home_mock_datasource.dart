@@ -1,5 +1,5 @@
 import 'package:hetta/features/home/data/datasources/home_remote_datasource.dart';
-import 'package:hetta/features/catalog/data/models/category_model.dart';
+import 'package:hetta/features/catalog/data/datasources/mock_catalog.dart';
 import 'package:hetta/features/home/data/models/home_content_model.dart';
 import 'package:hetta/features/offers/data/models/offer_model.dart';
 import 'package:hetta/features/catalog/data/models/product_model.dart';
@@ -32,28 +32,7 @@ final class HomeMockDataSource implements HomeRemoteDataSource {
     return HomeContentModel(
       deliveryCity: isArabic ? 'الإسكندرية' : 'Alexandria',
       hasUnreadNotifications: true,
-      categories: [
-        CategoryModel(
-          id: 'food',
-          name: isArabic ? 'أكل' : 'Food',
-          imageUrl: '',
-        ),
-        CategoryModel(
-          id: 'groceries',
-          name: isArabic ? 'بقالة' : 'Groceries',
-          imageUrl: '',
-        ),
-        CategoryModel(
-          id: 'drinks',
-          name: isArabic ? 'مشروبات' : 'Drinks',
-          imageUrl: '',
-        ),
-        CategoryModel(
-          id: 'essentials',
-          name: isArabic ? 'مستلزمات' : 'Essentials',
-          imageUrl: '',
-        ),
-      ],
+      categories: MockCatalog.categories(languageCode),
       offers: [
         OfferModel(
           id: 'special-offer',
@@ -63,30 +42,8 @@ final class HomeMockDataSource implements HomeRemoteDataSource {
         ),
       ],
       popularProducts: [
-        ProductModel(
-          id: 'cola',
-          name: isArabic ? 'كوكا كولا' : 'Coca Cola',
-          priceInPiasters: 2000,
-          imageUrl: '',
-        ),
-        ProductModel(
-          id: 'chips',
-          name: isArabic ? 'لايز' : "Lay's Chips",
-          priceInPiasters: 1500,
-          imageUrl: '',
-        ),
-        ProductModel(
-          id: 'milk',
-          name: isArabic ? 'لبن' : 'Milk',
-          priceInPiasters: 2500,
-          imageUrl: '',
-        ),
-        ProductModel(
-          id: 'eggs',
-          name: isArabic ? 'بيض' : 'Eggs',
-          priceInPiasters: 6000,
-          imageUrl: '',
-        ),
+        for (final ProductModel product in MockCatalog.products(languageCode))
+          if (MockCatalog.popularIds.contains(product.id)) product,
       ],
     );
   }

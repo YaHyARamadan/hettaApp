@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
-import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_empty_view.dart';
@@ -37,20 +36,16 @@ class PaymentScreen extends StatelessWidget {
 class _PaymentView extends StatelessWidget {
   const _PaymentView();
 
-  void _onStateChanged(BuildContext context, PaymentState state) {
-    if (state is! PaymentReady) return;
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    if (state.confirmedOrderId case final String orderId) {
-      HapticFeedback.mediumImpact();
-      context.goNamed(
-        RouteNames.orderTracking,
-        pathParameters: {'orderId': orderId},
+  /// The default was saved: confirm it and go back to where the user came
+  /// from.
+  void _onSaved(BuildContext context, PaymentState state) {
+    HapticFeedback.lightImpact();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).paymentSaved)),
       );
-    } else if (state.submitFailure case final failure?) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(failureMessage(l10n, failure))));
-    }
+    if (context.canPop()) context.pop();
   }
 
   void _showComingSoon(BuildContext context) {
@@ -66,9 +61,8 @@ class _PaymentView extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return BlocConsumer<PaymentCubit, PaymentState>(
       listenWhen: (PaymentState previous, PaymentState current) =>
-          current is PaymentReady &&
-          (current.confirmedOrderId != null || current.submitFailure != null),
-      listener: _onStateChanged,
+          current is PaymentReady && current.saved,
+      listener: _onSaved,
       builder: (BuildContext context, PaymentState state) => Scaffold(
         backgroundColor: Colors.transparent,
         body: AppGradientBackground(
@@ -114,7 +108,6 @@ class _PaymentView extends StatelessWidget {
               ),
               if (state is PaymentReady && state.methods.isNotEmpty)
                 ConfirmPaymentBar(
-                  isLoading: state.isSubmitting,
                   onPressed: state.selectedMethodId == null
                       ? null
                       : context.read<PaymentCubit>().confirm,

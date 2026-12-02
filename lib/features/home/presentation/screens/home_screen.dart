@@ -18,6 +18,8 @@ import 'package:hetta/features/catalog/domain/entities/category.dart';
 import 'package:hetta/features/home/domain/entities/home_content.dart';
 import 'package:hetta/features/offers/domain/entities/offer.dart';
 import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:hetta/features/cart/presentation/widgets/cart_icon_button.dart';
 import 'package:hetta/features/home/presentation/cubit/home_cubit.dart';
 import 'package:hetta/features/home/presentation/cubit/home_state.dart';
 import 'package:hetta/features/auth/presentation/login_failure_message.dart';
@@ -255,7 +257,7 @@ class _HomeHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
+              const CartIconButton(),
               Semantics(
                 button: true,
                 label: l10n.homeNotificationsLabel,
@@ -421,7 +423,11 @@ class _CategoryCard extends StatelessWidget {
     borderRadius: BorderRadius.circular(18),
     elevation: 1,
     child: InkWell(
-      onTap: () {},
+      onTap: () => context.pushNamed(
+        RouteNames.categoryProducts,
+        pathParameters: {'categoryId': category.id},
+        extra: category.name,
+      ),
       borderRadius: BorderRadius.circular(18),
       child: Padding(
         padding: const EdgeInsets.all(7),
@@ -663,7 +669,18 @@ class _ProductCard extends StatelessWidget {
     priceInPiasters: product.priceInPiasters,
     imageUrl: product.imageUrl,
     addLabel: AppLocalizations.of(context).homeAddToCartLabel,
-    onAdd: () {},
+    onTap: () => context.pushNamed(
+      RouteNames.product,
+      pathParameters: {'productId': product.id},
+    ),
+    onAdd: () {
+      context.read<CartCubit>().add(product);
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).productAdded)),
+        );
+    },
   );
 }
 

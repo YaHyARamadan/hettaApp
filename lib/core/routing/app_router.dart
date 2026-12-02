@@ -4,17 +4,22 @@ import 'package:hetta/core/routing/main_shell.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/addresses/presentation/addresses/addresses_screen.dart';
-import 'package:hetta/features/orders/presentation/order_tracking/order_tracking_screen.dart';
-import 'package:hetta/features/payment/presentation/payment/payment_screen.dart';
-import 'package:hetta/features/search/presentation/search/search_screen.dart';
 import 'package:hetta/features/auth/presentation/screens/login_screen.dart';
 import 'package:hetta/features/auth/presentation/screens/otp_screen.dart';
 import 'package:hetta/features/auth/presentation/screens/signup_screen.dart';
-import 'package:hetta/features/categories/presentation/screens/categories_placeholder_screen.dart';
+import 'package:hetta/features/cart/presentation/cart/cart_screen.dart';
+import 'package:hetta/features/catalog/presentation/categories/categories_screen.dart';
+import 'package:hetta/features/catalog/presentation/category_products/category_products_screen.dart';
+import 'package:hetta/features/catalog/presentation/product_details/product_details_screen.dart';
+import 'package:hetta/features/checkout/presentation/checkout/checkout_screen.dart';
+import 'package:hetta/features/checkout/presentation/order_placed/order_placed_screen.dart';
 import 'package:hetta/features/home/presentation/screens/home_screen.dart';
 import 'package:hetta/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/order_tracking_screen.dart';
 import 'package:hetta/features/orders/presentation/screens/orders_placeholder_screen.dart';
+import 'package:hetta/features/payment/presentation/payment/payment_screen.dart';
 import 'package:hetta/features/profile/presentation/screens/profile_placeholder_screen.dart';
+import 'package:hetta/features/search/presentation/search/search_screen.dart';
 
 /// Where [location] should go instead, or null to stay. Pages before
 /// onboarding go to onboarding; signed-out users only see the auth pages;
@@ -35,6 +40,9 @@ String? authRedirect(
 /// Builds the app router. Local storage is initialized before `runApp`, so
 /// the redirect can read it synchronously. The router re-checks the redirect
 /// whenever [session] changes.
+///
+/// The four tabs live in the shell and keep the bottom navigation; the
+/// purchase flow (product, cart, checkout, order placed) is full screen.
 GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
     GoRouter(
       initialLocation: _homePath,
@@ -65,6 +73,29 @@ GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
           name: RouteNames.otp,
           builder: (context, state) => OtpScreen(email: state.extra as String?),
         ),
+        GoRoute(
+          path: '/product/:productId',
+          name: RouteNames.product,
+          builder: (context, state) => ProductDetailsScreen(
+            productId: state.pathParameters['productId']!,
+          ),
+        ),
+        GoRoute(
+          path: '/cart',
+          name: RouteNames.cart,
+          builder: (context, state) => const CartScreen(),
+        ),
+        GoRoute(
+          path: '/checkout',
+          name: RouteNames.checkout,
+          builder: (context, state) => const CheckoutScreen(),
+        ),
+        GoRoute(
+          path: '/order-placed/:orderId',
+          name: RouteNames.orderPlaced,
+          builder: (context, state) =>
+              OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
+        ),
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) =>
               MainShell(navigationShell: navigationShell),
@@ -77,7 +108,7 @@ GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
                   builder: (context, state) => const HomeScreen(),
                   routes: [
                     GoRoute(
-                      path: _searchPath,
+                      path: 'search',
                       name: RouteNames.search,
                       builder: (context, state) => const SearchScreen(),
                     ),
@@ -88,22 +119,31 @@ GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: _categoriesPath,
+                  path: '/categories',
                   name: RouteNames.categories,
-                  builder: (context, state) =>
-                      const CategoriesPlaceholderScreen(),
+                  builder: (context, state) => const CategoriesScreen(),
+                  routes: [
+                    GoRoute(
+                      path: ':categoryId',
+                      name: RouteNames.categoryProducts,
+                      builder: (context, state) => CategoryProductsScreen(
+                        categoryId: state.pathParameters['categoryId']!,
+                        title: state.extra as String?,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: _ordersPath,
+                  path: '/orders',
                   name: RouteNames.orders,
                   builder: (context, state) => const OrdersPlaceholderScreen(),
                   routes: [
                     GoRoute(
-                      path: _orderTrackingPath,
+                      path: 'tracking/:orderId',
                       name: RouteNames.orderTracking,
                       builder: (context, state) => OrderTrackingScreen(
                         orderId: state.pathParameters['orderId']!,
@@ -116,17 +156,17 @@ GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: _profilePath,
+                  path: '/profile',
                   name: RouteNames.profile,
                   builder: (context, state) => const ProfilePlaceholderScreen(),
                   routes: [
                     GoRoute(
-                      path: _addressesPath,
+                      path: 'addresses',
                       name: RouteNames.addresses,
                       builder: (context, state) => const AddressesScreen(),
                     ),
                     GoRoute(
-                      path: _paymentPath,
+                      path: 'payment',
                       name: RouteNames.payment,
                       builder: (context, state) => const PaymentScreen(),
                     ),
@@ -144,13 +184,4 @@ const String _loginPath = '/login';
 const String _signupPath = '/signup';
 const String _otpPath = '/otp';
 const String _homePath = '/';
-const String _categoriesPath = '/categories';
-const String _ordersPath = '/orders';
-const String _profilePath = '/profile';
 const Set<String> _authPaths = {_loginPath, _signupPath, _otpPath};
-
-// Child paths, relative to their parent tab.
-const String _searchPath = 'search';
-const String _orderTrackingPath = 'tracking/:orderId';
-const String _addressesPath = 'addresses';
-const String _paymentPath = 'payment';

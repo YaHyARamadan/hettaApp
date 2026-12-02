@@ -28,4 +28,16 @@ class LocalStorage {
   Future<void> setRecentSearches(List<String> queries) =>
       _prefs.setStringList(_recentSearchesKey, queries);
   Future<void> removeRecentSearches() => _prefs.remove(_recentSearchesKey);
+
+  static const String _cartKey = 'cart';
+  static const String _preferredPaymentKey = 'preferred_payment_method';
+
+  /// The cart, encoded as JSON by the cart feature.
+  String? getCart() => _prefs.getString(_cartKey);
+  Future<void> setCart(String json) => _prefs.setString(_cartKey, json);
+
+  /// The payment method id the user picked as their default.
+  String? getPreferredPaymentMethod() => _prefs.getString(_preferredPaymentKey);
+  Future<void> setPreferredPaymentMethod(String id) =>
+      _prefs.setString(_preferredPaymentKey, id);
 }

@@ -9,7 +9,7 @@ abstract final class ApiEndpoints {
   static const String home = '/home';
   static const String addresses = '/addresses';
   static const String paymentMethods = '/payment-methods';
-  static const String confirmPayment = '/payments/confirm';
+  static const String orders = '/orders';
   static String orderTracking(String orderId) => '/orders/$orderId/tracking';
   static const String searchSuggestions = '/search/suggestions';
   static const String searchProducts = '/search';

@@ -22,42 +22,26 @@ final class PaymentLoadError extends PaymentState {
   List<Object?> get props => [failure];
 }
 
-/// The methods are on screen. [confirmedOrderId] is set once the order is
-/// placed, and [submitFailure] when confirming failed.
+/// The methods are on screen; [saved] turns true once the selection was
+/// saved as the user's default.
 final class PaymentReady extends PaymentState {
   const PaymentReady({
     required this.methods,
     required this.selectedMethodId,
-    this.isSubmitting = false,
-    this.confirmedOrderId,
-    this.submitFailure,
+    this.saved = false,
   });
 
   final List<PaymentMethod> methods;
   final String? selectedMethodId;
-  final bool isSubmitting;
-  final String? confirmedOrderId;
-  final Failure? submitFailure;
+  final bool saved;
 
-  PaymentReady copyWith({
-    String? selectedMethodId,
-    bool? isSubmitting,
-    String? confirmedOrderId,
-    Failure? submitFailure,
-  }) => PaymentReady(
-    methods: methods,
-    selectedMethodId: selectedMethodId ?? this.selectedMethodId,
-    isSubmitting: isSubmitting ?? this.isSubmitting,
-    confirmedOrderId: confirmedOrderId,
-    submitFailure: submitFailure,
-  );
+  PaymentReady copyWith({String? selectedMethodId, bool? saved}) =>
+      PaymentReady(
+        methods: methods,
+        selectedMethodId: selectedMethodId ?? this.selectedMethodId,
+        saved: saved ?? this.saved,
+      );
 
   @override
-  List<Object?> get props => [
-    methods,
-    selectedMethodId,
-    isSubmitting,
-    confirmedOrderId,
-    submitFailure,
-  ];
+  List<Object?> get props => [methods, selectedMethodId, saved];
 }

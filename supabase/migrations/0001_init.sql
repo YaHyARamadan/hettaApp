@@ -209,7 +209,7 @@ create trigger on_auth_user_created
 create function public.place_order(
   items jsonb,
   address_id uuid,
-  payment_method text,
+  payment_method_id text,
   promo_code text default null
 ) returns bigint
 language plpgsql security definer set search_path = '' as $$
@@ -227,6 +227,7 @@ declare
   discount int := 0;
   percent int;
   addr public.addresses;
+  method_type text;
 begin
   if uid is null then
     raise exception 'not signed in';
@@ -241,12 +242,18 @@ begin
     raise exception 'unknown address';
   end if;
 
+  select type into method_type from public.payment_methods
+  where id = place_order.payment_method_id and active;
+  if method_type is null then
+    raise exception 'unknown payment method';
+  end if;
+
   insert into public.orders (
     user_id, address_id, address_text, payment_method,
     subtotal_piasters, delivery_fee_piasters, total_piasters,
     rider_name, rider_phone, rider_rating
   ) values (
-    uid, addr.id, addr.street || ', ' || addr.city, place_order.payment_method,
+    uid, addr.id, addr.street || ', ' || addr.city, method_type,
     0, 0, 0, 'Ahmed Mohamed', '+201000000000', 4.9
   ) returning id into new_order_id;
 

@@ -23,17 +23,4 @@ final class PaymentRemoteDataSourceImpl implements PaymentRemoteDataSource {
           PaymentMethodModel.fromJson(Map<String, dynamic>.from(item)),
     ];
   }
-
-  @override
-  Future<String> confirmPayment({required String methodId}) async {
-    final response = await _apiClient.post<Map<String, dynamic>>(
-      ApiEndpoints.confirmPayment,
-      data: {'methodId': methodId},
-    );
-    final Object? orderId = response.data?['orderId'];
-    if (orderId == null) {
-      throw const FormatException('Confirm payment response has no orderId.');
-    }
-    return '$orderId';
-  }
 }

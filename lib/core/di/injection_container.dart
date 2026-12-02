@@ -7,6 +7,9 @@ import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/core/storage/secure_storage.dart';
 import 'package:hetta/features/addresses/addresses_injection.dart';
 import 'package:hetta/features/auth/auth_injection.dart';
+import 'package:hetta/features/cart/cart_injection.dart';
+import 'package:hetta/features/catalog/catalog_injection.dart';
+import 'package:hetta/features/checkout/checkout_injection.dart';
 import 'package:hetta/features/home/home_injection.dart';
 import 'package:hetta/features/onboarding/onboarding_injection.dart';
 import 'package:hetta/features/orders/orders_injection.dart';
@@ -57,4 +60,7 @@ Future<void> configureDependencies({
   registerPaymentFeature(getIt, supabase: supabase);
   registerOrdersFeature(getIt, supabase: supabase);
   registerSearchFeature(getIt, supabase: supabase);
+  registerCatalogFeature(getIt, supabase: supabase);
+  registerCartFeature(getIt, supabase: supabase);
+  registerCheckoutFeature(getIt, supabase: supabase);
 }
