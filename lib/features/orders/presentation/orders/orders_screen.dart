@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
-import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_icons.dart';
@@ -53,13 +52,15 @@ class _OrdersView extends StatelessWidget {
                 switch (state.status) {
                   OrdersLoadStatus.loading => const OrdersSkeleton(),
                   OrdersLoadStatus.error => AppErrorView(
-                    message: failureMessage(l10n, state.failure!),
-                    retryLabel: l10n.homeRetry,
+                    failure: state.failure!,
                     onRetry: cubit.load,
                   ),
                   OrdersLoadStatus.loaded when state.filtered.isEmpty =>
                     AppEmptyView(
                       icon: AppIcons.receipt,
+                      title: state.orders.isEmpty
+                          ? l10n.ordersEmptyTitle
+                          : null,
                       message: state.orders.isEmpty
                           ? l10n.ordersEmpty
                           : l10n.ordersEmptyFilter,

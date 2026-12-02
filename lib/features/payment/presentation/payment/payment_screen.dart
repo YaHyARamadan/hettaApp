@@ -1,8 +1,8 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
-import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
@@ -40,20 +40,12 @@ class _PaymentView extends StatelessWidget {
   /// from.
   void _onSaved(BuildContext context, PaymentState state) {
     HapticFeedback.lightImpact();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).paymentSaved)),
-      );
+    AppSnackBar.success(context, AppLocalizations.of(context).paymentSaved);
     if (context.canPop()) context.pop();
   }
 
   void _showComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-      );
+    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
   }
 
   @override
@@ -82,8 +74,7 @@ class _PaymentView extends StatelessWidget {
                     switch (state) {
                       PaymentLoading() => const PaymentSkeleton(),
                       PaymentLoadError(:final failure) => AppErrorView(
-                        message: failureMessage(l10n, failure),
-                        retryLabel: l10n.homeRetry,
+                        failure: failure,
                         onRetry: () => context.read<PaymentCubit>().load(),
                       ),
                       PaymentReady(:final methods) when methods.isEmpty =>

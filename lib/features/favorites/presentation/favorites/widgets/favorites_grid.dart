@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -40,9 +41,7 @@ class FavoritesGrid extends StatelessWidget {
           ),
           onAdd: () {
             context.read<CartCubit>().add(product);
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(l10n.productAdded)));
+            AppSnackBar.success(context, l10n.productAdded);
           },
         );
       },

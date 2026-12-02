@@ -5,6 +5,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_icons.dart';
+import 'package:hetta/core/theme/app_illustrations.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
@@ -16,7 +17,7 @@ import 'package:hetta/features/offers/presentation/offers/widgets/offers_grid.da
 import 'package:hetta/features/offers/presentation/offers/widgets/offers_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 
-const String _heroAsset = 'assets/images/login/login_mascot.png';
+const String _heroAsset = AppIllustrations.waiterMascot;
 
 /// The current offers.
 class OffersScreen extends StatelessWidget {

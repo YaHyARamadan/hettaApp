@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
@@ -44,14 +45,10 @@ class _OrderDetailsView extends StatelessWidget {
       for (final ReorderLine line in lines) {
         cart.add(line.product, quantity: line.quantity);
       }
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.orderReorderAdded)));
+      AppSnackBar.success(context, l10n.orderReorderAdded);
       context.pushNamed(RouteNames.cart);
     } else if (state.actionFailure case final failure?) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(failureMessage(l10n, failure))));
+      AppSnackBar.error(context, failureMessage(l10n, failure));
     }
   }
 
@@ -79,8 +76,7 @@ class _OrderDetailsView extends StatelessWidget {
                 child: switch (state) {
                   OrderDetailsLoading() => const OrderDetailsSkeleton(),
                   OrderDetailsError(:final failure) => AppErrorView(
-                    message: failureMessage(l10n, failure),
-                    retryLabel: l10n.homeRetry,
+                    failure: failure,
                     onRetry: () =>
                         context.read<OrderDetailsCubit>().load(orderId),
                   ),

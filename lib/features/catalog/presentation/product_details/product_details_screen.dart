@@ -1,8 +1,8 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
-import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
@@ -51,17 +51,12 @@ class _ProductDetailsView extends StatelessWidget {
       quantity: state.quantity,
     );
     HapticFeedback.mediumImpact();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).productAdded)),
-      );
+    AppSnackBar.success(context, AppLocalizations.of(context).productAdded);
     if (context.canPop()) context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     return BlocBuilder<ProductDetailsCubit, ProductDetailsState>(
       builder: (BuildContext context, ProductDetailsState state) => Scaffold(
         backgroundColor: Colors.transparent,
@@ -84,8 +79,7 @@ class _ProductDetailsView extends StatelessWidget {
                 child: switch (state) {
                   ProductDetailsLoading() => const ProductDetailsSkeleton(),
                   ProductDetailsError(:final failure) => AppErrorView(
-                    message: failureMessage(l10n, failure),
-                    retryLabel: l10n.homeRetry,
+                    failure: failure,
                     onRetry: () => context.read<ProductDetailsCubit>().load(
                       productId: productId,
                       languageCode: Localizations.localeOf(context)

@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
@@ -14,11 +15,7 @@ class ProfileMenu extends StatelessWidget {
   final VoidCallback onLogOut;
 
   void _comingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-      );
+    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
   }
 
   @override

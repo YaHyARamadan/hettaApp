@@ -1,4 +1,3 @@
-import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
@@ -48,16 +47,13 @@ class SearchResultsSection extends StatelessWidget {
         switch (state.resultsStatus) {
           SearchResultsStatus.loading => const SearchSkeleton(),
           SearchResultsStatus.error => SliverToBoxAdapter(
-            child: AppErrorView(
-              message: failureMessage(l10n, state.failure!),
-              retryLabel: l10n.homeRetry,
-              onRetry: onRetry,
-            ),
+            child: AppErrorView(failure: state.failure!, onRetry: onRetry),
           ),
           SearchResultsStatus.loaded when state.results.isEmpty =>
             SliverToBoxAdapter(
               child: AppEmptyView(
                 icon: AppIcons.searchOff,
+                title: l10n.searchNoResultsTitle,
                 message: l10n.searchNoResults(state.query),
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -46,11 +47,7 @@ class _EditProfileFormState extends State<EditProfileForm> {
       error == null ? null : l10n.phoneInvalid;
 
   void _comingSoon() {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-      );
+    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
   }
 
   @override

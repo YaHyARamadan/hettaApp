@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -32,14 +33,10 @@ class _EditProfileView extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     if (state.saved) {
       HapticFeedback.lightImpact();
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.profileSavedMessage)));
+      AppSnackBar.success(context, l10n.profileSavedMessage);
       if (context.canPop()) context.pop();
     } else if (state.saveFailure case final failure?) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(failureMessage(l10n, failure))));
+      AppSnackBar.error(context, failureMessage(l10n, failure));
     }
   }
 
@@ -70,8 +67,7 @@ class _EditProfileView extends StatelessWidget {
                 child: switch (state) {
                   EditProfileLoading() => const EditProfileSkeleton(),
                   EditProfileError(:final failure) => AppErrorView(
-                    message: failureMessage(l10n, failure),
-                    retryLabel: l10n.homeRetry,
+                    failure: failure,
                     onRetry: context.read<EditProfileCubit>().load,
                   ),
                   EditProfileReady() => EditProfileForm(state: state),

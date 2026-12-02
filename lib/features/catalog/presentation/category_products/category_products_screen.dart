@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
@@ -50,11 +51,7 @@ class _CategoryProductsView extends StatelessWidget {
 
   void _addToCart(BuildContext context, Product product) {
     context.read<CartCubit>().add(product);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).productAdded)),
-      );
+    AppSnackBar.success(context, AppLocalizations.of(context).productAdded);
   }
 
   @override

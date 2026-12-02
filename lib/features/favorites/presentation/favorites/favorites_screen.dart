@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
-import 'package:hetta/core/theme/app_icons.dart';
+import 'package:hetta/core/theme/app_illustrations.dart';
+
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
@@ -16,7 +16,7 @@ import 'package:hetta/features/favorites/presentation/favorites/widgets/favorite
 import 'package:hetta/features/favorites/presentation/favorites/widgets/favorites_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 
-const String _heroAsset = 'assets/images/auth/signup_mascot.png';
+const String _heroAsset = AppIllustrations.heartMascot;
 
 /// The user's favorite products. The favorites live in the app-wide
 /// FavoritesCubit, so a heart tapped elsewhere shows up here at once.
@@ -63,15 +63,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 FavoritesStatus.initial ||
                 FavoritesStatus.loading => const FavoritesSkeleton(),
                 FavoritesStatus.error => AppErrorView(
-                  message: failureMessage(l10n, state.failure!),
-                  retryLabel: l10n.homeRetry,
+                  failure: state.failure!,
                   onRetry: () => cubit.load(_languageCode ?? 'ar'),
                 ),
                 FavoritesStatus.loaded when state.products.isEmpty =>
                   AppEmptyView(
-                    icon: AppIcons.favorite,
-                    message:
-                        '${l10n.favoritesEmptyTitle}\n${l10n.favoritesEmpty}',
+                    imageAsset: AppIllustrations.emptyBox,
+                    title: l10n.favoritesEmptyTitle,
+                    message: l10n.favoritesEmpty,
                     actionLabel: l10n.favoritesBrowse,
                     onAction: () => context.goNamed(RouteNames.categories),
                   ),

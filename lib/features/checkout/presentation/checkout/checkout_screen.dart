@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -52,15 +53,10 @@ class _CheckoutView extends StatelessWidget {
         pathParameters: {'orderId': orderId},
       );
     } else if (state.placeFailure case final failure?) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(
-              failureMessage(AppLocalizations.of(context), failure),
-            ),
-          ),
-        );
+      AppSnackBar.error(
+        context,
+        failureMessage(AppLocalizations.of(context), failure),
+      );
     }
   }
 
@@ -91,8 +87,7 @@ class _CheckoutView extends StatelessWidget {
                 child: switch (state) {
                   CheckoutLoading() => const CheckoutSkeleton(),
                   CheckoutLoadError(:final failure) => AppErrorView(
-                    message: failureMessage(l10n, failure),
-                    retryLabel: l10n.homeRetry,
+                    failure: failure,
                     onRetry: () => context.read<CheckoutCubit>().load(
                       Localizations.localeOf(context).languageCode,
                     ),

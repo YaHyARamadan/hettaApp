@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/di/injection_container.dart';
-import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
@@ -62,8 +61,7 @@ class _OrderTrackingView extends StatelessWidget {
                     switch (state) {
                       OrderTrackingLoading() => const TrackingSkeleton(),
                       OrderTrackingError(:final failure) => AppErrorView(
-                        message: failureMessage(l10n, failure),
-                        retryLabel: l10n.homeRetry,
+                        failure: failure,
                         onRetry: () => _reload(context),
                       ),
                       OrderTrackingLoaded(:final tracking) => RefreshIndicator(

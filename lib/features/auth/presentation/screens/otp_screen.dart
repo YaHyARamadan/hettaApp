@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
@@ -71,11 +72,7 @@ class _OtpView extends StatelessWidget {
         if (state is OtpSuccess) {
           context.goNamed(RouteNames.home);
         } else if (state is OtpFailureState) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text(loginFailureMessage(l10n, state.failure))),
-            );
+          AppSnackBar.error(context, loginFailureMessage(l10n, state.failure));
         }
       },
       builder: (BuildContext context, OtpState state) {
@@ -199,17 +196,10 @@ class _ResendButton extends StatelessWidget {
           current.resent || current.failure != null,
       listener: (BuildContext context, OtpResendState state) {
         final Failure? failure = state.failure;
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(
-                failure == null
-                    ? l10n.otpResent
-                    : loginFailureMessage(l10n, failure),
-              ),
-            ),
-          );
+        AppSnackBar.info(
+          context,
+          failure == null ? l10n.otpResent : loginFailureMessage(l10n, failure),
+        );
       },
       builder: (BuildContext context, OtpResendState state) => TextButton(
         onPressed: disabled || !state.canResend

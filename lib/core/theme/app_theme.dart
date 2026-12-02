@@ -25,6 +25,15 @@ abstract final class AppTheme {
       fontFamilyFallback: [AppTextStyles.arabicFontFamily],
     ),
     fontFamily: AppTextStyles.fontFamily,
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: AppColors.onSurface,
+      contentTextStyle: AppTextStyles.body.copyWith(
+        color: AppColors.onSecondary,
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      actionTextColor: AppColors.primary,
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.surface.withValues(alpha: 0.9),

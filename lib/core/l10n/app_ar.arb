@@ -848,5 +848,25 @@
   "profileOffers": "العروض",
   "@profileOffers": {
     "description": "profileOffers"
+  },
+  "noInternetTitle": "مفيش اتصال بالإنترنت",
+  "@noInternetTitle": {
+    "description": "noInternetTitle"
+  },
+  "noInternetMessage": "اتأكد من اتصالك بالإنترنت وحاول تاني.",
+  "@noInternetMessage": {
+    "description": "noInternetMessage"
+  },
+  "errorTitle": "حصل خطأ!",
+  "@errorTitle": {
+    "description": "errorTitle"
+  },
+  "ordersEmptyTitle": "مفيش طلبات لسه",
+  "@ordersEmptyTitle": {
+    "description": "ordersEmptyTitle"
+  },
+  "searchNoResultsTitle": "مفيش نتايج",
+  "@searchNoResultsTitle": {
+    "description": "searchNoResultsTitle"
   }
 }

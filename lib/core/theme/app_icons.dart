@@ -55,4 +55,5 @@ abstract final class AppIcons {
   static const IconData warning = Icons.priority_high_rounded;
   static const IconData close = Icons.close_rounded;
   static const IconData edit = Icons.edit_rounded;
+  static const IconData refresh = Icons.refresh_rounded;
 }

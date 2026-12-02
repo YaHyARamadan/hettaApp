@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
@@ -72,11 +73,7 @@ class _SignupViewState extends State<_SignupView> {
         if (state is SignupSuccess) {
           context.goNamed(RouteNames.otp, extra: state.email);
         } else if (state is SignupFailureState) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text(loginFailureMessage(l10n, state.failure))),
-            );
+          AppSnackBar.error(context, loginFailureMessage(l10n, state.failure));
         }
       },
       builder: (BuildContext context, SignupState state) {

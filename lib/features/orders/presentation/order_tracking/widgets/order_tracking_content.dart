@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/features/orders/domain/entities/order_status.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/features/orders/domain/entities/order_tracking.dart';
@@ -16,11 +17,7 @@ class OrderTrackingContent extends StatelessWidget {
   final OrderTracking tracking;
 
   void _showComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-      );
+    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
   }
 
   @override

@@ -81,6 +81,7 @@ flutter:
      - assets/images/login/
      - assets/images/auth/
      - assets/images/home/
+     - assets/images/illustrations/
   #   - assets/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

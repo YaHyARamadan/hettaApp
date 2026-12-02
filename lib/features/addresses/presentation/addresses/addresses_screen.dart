@@ -1,8 +1,10 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/di/injection_container.dart';
-import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_icons.dart';
+import 'package:hetta/core/theme/app_illustrations.dart';
+
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
@@ -15,7 +17,7 @@ import 'package:hetta/features/addresses/presentation/addresses/widgets/address_
 import 'package:hetta/features/addresses/presentation/addresses/widgets/addresses_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 
-const String _heroAsset = 'assets/images/login/login_mascot.png';
+const String _heroAsset = AppIllustrations.mapMascot;
 
 class AddressesScreen extends StatelessWidget {
   const AddressesScreen({super.key, this.cubit});
@@ -37,11 +39,7 @@ class _AddressesView extends StatelessWidget {
   const _AddressesView();
 
   void _showComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-      );
+    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
   }
 
   @override
@@ -64,8 +62,7 @@ class _AddressesView extends StatelessWidget {
               switch (state) {
                 AddressesLoading() => const AddressesSkeleton(),
                 AddressesError(:final failure) => AppErrorView(
-                  message: failureMessage(l10n, failure),
-                  retryLabel: l10n.homeRetry,
+                  failure: failure,
                   onRetry: () => context.read<AddressesCubit>().load(
                     Localizations.localeOf(context).languageCode,
                   ),

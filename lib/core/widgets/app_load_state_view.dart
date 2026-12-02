@@ -1,5 +1,3 @@
-import 'package:hetta/core/errors/failure_message.dart';
-import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,12 +25,10 @@ class AppLoadStateView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     return switch (state) {
       Loading<T>() => loading,
       LoadFailed<T>(:final failure) => AppErrorView(
-        message: failureMessage(l10n, failure),
-        retryLabel: l10n.homeRetry,
+        failure: failure,
         onRetry: onRetry,
       ),
       Loaded<T>(:final data)

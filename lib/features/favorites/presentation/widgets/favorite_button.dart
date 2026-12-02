@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -26,15 +27,10 @@ class FavoriteButton extends StatelessWidget {
         onPressed: () {
           HapticFeedback.lightImpact();
           context.read<FavoritesCubit>().toggle(product);
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(
-                  isFavorite ? l10n.favoriteRemoved : l10n.favoriteAdded,
-                ),
-              ),
-            );
+          AppSnackBar.info(
+            context,
+            isFavorite ? l10n.favoriteRemoved : l10n.favoriteAdded,
+          );
         },
         icon: AnimatedSwitcher(
           duration: const Duration(milliseconds: 250),
