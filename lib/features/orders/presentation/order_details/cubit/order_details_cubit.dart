@@ -1,0 +1,50 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/features/orders/domain/usecases/orders_usecases.dart';
+import 'package:hetta/features/orders/presentation/order_details/cubit/order_details_state.dart';
+
+/// ViewModel for an order's page: its details, rating and reorder.
+final class OrderDetailsCubit extends Cubit<OrderDetailsState> {
+  OrderDetailsCubit(this._getDetails, this._rate, this._reorder)
+    : super(const OrderDetailsLoading());
+
+  final GetOrderDetailsUseCase _getDetails;
+  final RateOrderUseCase _rate;
+  final ReorderUseCase _reorder;
+
+  Future<void> load(String orderId) async {
+    emit(const OrderDetailsLoading());
+    final result = await _getDetails(orderId);
+    if (isClosed) return;
+    result.fold(
+      (failure) => emit(OrderDetailsError(failure)),
+      (details) => emit(OrderDetailsLoaded(details)),
+    );
+  }
+
+  Future<void> rate(int stars) async {
+    final OrderDetailsState current = state;
+    if (current is! OrderDetailsLoaded || current.isBusy) return;
+    emit(OrderDetailsLoaded(current.details, isBusy: true));
+    final result = await _rate(current.details.id, stars);
+    if (isClosed) return;
+    result.fold(
+      (failure) =>
+          emit(OrderDetailsLoaded(current.details, actionFailure: failure)),
+      (_) => emit(OrderDetailsLoaded(current.details.withRating(stars))),
+    );
+  }
+
+  /// Prepares the order's products to go back into the cart.
+  Future<void> reorder(String languageCode) async {
+    final OrderDetailsState current = state;
+    if (current is! OrderDetailsLoaded || current.isBusy) return;
+    emit(OrderDetailsLoaded(current.details, isBusy: true));
+    final result = await _reorder(current.details, languageCode: languageCode);
+    if (isClosed) return;
+    result.fold(
+      (failure) =>
+          emit(OrderDetailsLoaded(current.details, actionFailure: failure)),
+      (lines) => emit(OrderDetailsLoaded(current.details, reorderLines: lines)),
+    );
+  }
+}

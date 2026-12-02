@@ -1,9 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:hetta/features/orders/domain/entities/order_item.dart';
+import 'package:hetta/features/orders/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/domain/entities/rider.dart';
-
-/// The steps an order goes through, in order.
-enum OrderStatus { preparing, onTheWay, delivered }
 
 final class OrderTracking extends Equatable {
   const OrderTracking({

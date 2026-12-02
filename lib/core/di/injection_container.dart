@@ -14,6 +14,7 @@ import 'package:hetta/features/home/home_injection.dart';
 import 'package:hetta/features/onboarding/onboarding_injection.dart';
 import 'package:hetta/features/orders/orders_injection.dart';
 import 'package:hetta/features/payment/payment_injection.dart';
+import 'package:hetta/features/profile/profile_injection.dart';
 import 'package:hetta/features/search/search_injection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
@@ -63,4 +64,5 @@ Future<void> configureDependencies({
   registerCatalogFeature(getIt, supabase: supabase);
   registerCartFeature(getIt, supabase: supabase);
   registerCheckoutFeature(getIt, supabase: supabase);
+  registerProfileFeature(getIt, supabase: supabase);
 }

@@ -15,10 +15,12 @@ import 'package:hetta/features/checkout/presentation/checkout/checkout_screen.da
 import 'package:hetta/features/checkout/presentation/order_placed/order_placed_screen.dart';
 import 'package:hetta/features/home/presentation/screens/home_screen.dart';
 import 'package:hetta/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:hetta/features/orders/presentation/order_details/order_details_screen.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/order_tracking_screen.dart';
-import 'package:hetta/features/orders/presentation/screens/orders_placeholder_screen.dart';
+import 'package:hetta/features/orders/presentation/orders/orders_screen.dart';
 import 'package:hetta/features/payment/presentation/payment/payment_screen.dart';
-import 'package:hetta/features/profile/presentation/screens/profile_placeholder_screen.dart';
+import 'package:hetta/features/profile/presentation/edit_profile/edit_profile_screen.dart';
+import 'package:hetta/features/profile/presentation/profile/profile_screen.dart';
 import 'package:hetta/features/search/presentation/search/search_screen.dart';
 
 /// Where [location] should go instead, or null to stay. Pages before
@@ -140,8 +142,15 @@ GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
                 GoRoute(
                   path: '/orders',
                   name: RouteNames.orders,
-                  builder: (context, state) => const OrdersPlaceholderScreen(),
+                  builder: (context, state) => const OrdersScreen(),
                   routes: [
+                    GoRoute(
+                      path: 'details/:orderId',
+                      name: RouteNames.orderDetails,
+                      builder: (context, state) => OrderDetailsScreen(
+                        orderId: state.pathParameters['orderId']!,
+                      ),
+                    ),
                     GoRoute(
                       path: 'tracking/:orderId',
                       name: RouteNames.orderTracking,
@@ -158,8 +167,13 @@ GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
                 GoRoute(
                   path: '/profile',
                   name: RouteNames.profile,
-                  builder: (context, state) => const ProfilePlaceholderScreen(),
+                  builder: (context, state) => const ProfileScreen(),
                   routes: [
+                    GoRoute(
+                      path: 'edit',
+                      name: RouteNames.editProfile,
+                      builder: (context, state) => const EditProfileScreen(),
+                    ),
                     GoRoute(
                       path: 'addresses',
                       name: RouteNames.addresses,

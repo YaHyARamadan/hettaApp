@@ -599,5 +599,155 @@
   "paymentSaved": "اتحفظت طريقة الدفع",
   "@paymentSaved": {
     "description": "paymentSaved"
+  },
+  "ordersEmpty": "مفيش طلبات لسه. ابدأ اطلب دلوقتي!",
+  "@ordersEmpty": {
+    "description": "ordersEmpty"
+  },
+  "ordersEmptyFilter": "مفيش طلبات في القسم ده.",
+  "@ordersEmptyFilter": {
+    "description": "ordersEmptyFilter"
+  },
+  "ordersStartOrdering": "ابدأ الطلب",
+  "@ordersStartOrdering": {
+    "description": "ordersStartOrdering"
+  },
+  "orderDetailsDelivered": "طلبك وصل!",
+  "@orderDetailsDelivered": {
+    "description": "orderDetailsDelivered"
+  },
+  "orderDetailsOrderNumber": "طلب #{id}",
+  "@orderDetailsOrderNumber": {
+    "description": "orderDetailsOrderNumber",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDetailsPlacedOn": "اتطلب في: {date}",
+  "@orderDetailsPlacedOn": {
+    "description": "orderDetailsPlacedOn",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDetailsItems": "المنتجات ({count})",
+  "@orderDetailsItems": {
+    "description": "orderDetailsItems",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderDetailsQuantity": "×{count}",
+  "@orderDetailsQuantity": {
+    "description": "orderDetailsQuantity",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderReorder": "اطلب تاني",
+  "@orderReorder": {
+    "description": "orderReorder"
+  },
+  "orderRate": "قيّم الطلب",
+  "@orderRate": {
+    "description": "orderRate"
+  },
+  "orderRatedAs": "قيّمت الطلب {stars}/5",
+  "@orderRatedAs": {
+    "description": "orderRatedAs",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "orderRateTitle": "طلبك كان عامل إزاي؟",
+  "@orderRateTitle": {
+    "description": "orderRateTitle"
+  },
+  "orderRateStar": "{stars} نجوم",
+  "@orderRateStar": {
+    "description": "orderRateStar",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "orderRateSubmit": "ابعت التقييم",
+  "@orderRateSubmit": {
+    "description": "orderRateSubmit"
+  },
+  "orderRateThanks": "شكراً على تقييمك!",
+  "@orderRateThanks": {
+    "description": "orderRateThanks"
+  },
+  "orderReorderAdded": "اتضافت المنتجات للسلة",
+  "@orderReorderAdded": {
+    "description": "orderReorderAdded"
+  },
+  "profileGuestName": "حسابي",
+  "@profileGuestName": {
+    "description": "profileGuestName"
+  },
+  "profileFullName": "الاسم بالكامل",
+  "@profileFullName": {
+    "description": "profileFullName"
+  },
+  "profileEmail": "البريد الإلكتروني",
+  "@profileEmail": {
+    "description": "profileEmail"
+  },
+  "profilePhone": "رقم الموبايل",
+  "@profilePhone": {
+    "description": "profilePhone"
+  },
+  "profilePhoneHint": "01012345678",
+  "@profilePhoneHint": {
+    "description": "profilePhoneHint"
+  },
+  "profileDeliveryAddress": "عنوان التوصيل",
+  "@profileDeliveryAddress": {
+    "description": "profileDeliveryAddress"
+  },
+  "profileChangePassword": "تغيير كلمة السر",
+  "@profileChangePassword": {
+    "description": "profileChangePassword"
+  },
+  "profileSaveChanges": "احفظ التعديلات",
+  "@profileSaveChanges": {
+    "description": "profileSaveChanges"
+  },
+  "profileSavedMessage": "اتحفظت بياناتك",
+  "@profileSavedMessage": {
+    "description": "profileSavedMessage"
+  },
+  "profileChangePhoto": "غيّر الصورة",
+  "@profileChangePhoto": {
+    "description": "profileChangePhoto"
+  },
+  "phoneInvalid": "اكتب رقم موبايل مصري صحيح",
+  "@phoneInvalid": {
+    "description": "phoneInvalid"
+  },
+  "profileLogOutConfirmTitle": "تسجيل الخروج؟",
+  "@profileLogOutConfirmTitle": {
+    "description": "profileLogOutConfirmTitle"
+  },
+  "profileLogOutConfirmBody": "هتحتاج تسجّل دخولك تاني.",
+  "@profileLogOutConfirmBody": {
+    "description": "profileLogOutConfirmBody"
+  },
+  "commonCancel": "إلغاء",
+  "@commonCancel": {
+    "description": "commonCancel"
   }
 }

@@ -1,7 +1,7 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
-import 'package:hetta/features/orders/domain/entities/order_tracking.dart';
+import 'package:hetta/features/orders/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/widgets/timeline_step.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,7 +18,7 @@ class TrackingTimeline extends StatelessWidget {
   ];
 
   TimelineStepState _stateOf(int index) {
-    final int current = status.index;
+    final int current = status.trackingStep;
     if (status == OrderStatus.delivered || index < current) {
       return TimelineStepState.done;
     }

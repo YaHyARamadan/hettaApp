@@ -54,4 +54,5 @@ abstract final class AppIcons {
   static const IconData wifiOff = Icons.wifi_off_rounded;
   static const IconData warning = Icons.priority_high_rounded;
   static const IconData close = Icons.close_rounded;
+  static const IconData edit = Icons.edit_rounded;
 }
