@@ -7,8 +7,8 @@ import 'package:hetta/features/offers/domain/entities/offer.dart';
 import 'package:hetta/features/catalog/domain/entities/product.dart';
 import 'package:hetta/features/home/domain/repositories/home_repository.dart';
 import 'package:hetta/features/home/domain/usecases/get_home_usecase.dart';
-import 'package:hetta/features/home/presentation/cubit/home_cubit.dart';
-import 'package:hetta/features/home/presentation/cubit/home_state.dart';
+import 'package:hetta/features/home/presentation/home/cubit/home_cubit.dart';
+import 'package:hetta/features/home/presentation/home/cubit/home_state.dart';
 
 final class _FakeHomeRepository implements HomeRepository {
   _FakeHomeRepository(this.responses);

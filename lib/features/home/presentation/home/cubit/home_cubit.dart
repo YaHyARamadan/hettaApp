@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/features/home/domain/entities/home_content.dart';
 import 'package:hetta/features/home/domain/usecases/get_home_usecase.dart';
-import 'package:hetta/features/home/presentation/cubit/home_state.dart';
+import 'package:hetta/features/home/presentation/home/cubit/home_state.dart';
 
 final class HomeCubit extends Cubit<HomeState> {
   HomeCubit(this._getHomeUseCase) : super(const HomeInitial());

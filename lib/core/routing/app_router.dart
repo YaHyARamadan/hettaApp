@@ -14,7 +14,7 @@ import 'package:hetta/features/catalog/presentation/product_details/product_deta
 import 'package:hetta/features/checkout/presentation/checkout/checkout_screen.dart';
 import 'package:hetta/features/checkout/presentation/order_placed/order_placed_screen.dart';
 import 'package:hetta/features/favorites/presentation/favorites/favorites_screen.dart';
-import 'package:hetta/features/home/presentation/screens/home_screen.dart';
+import 'package:hetta/features/home/presentation/home/home_screen.dart';
 import 'package:hetta/features/notifications/presentation/notifications/notifications_screen.dart';
 import 'package:hetta/features/offers/presentation/offers/offers_screen.dart';
 import 'package:hetta/features/onboarding/presentation/screens/onboarding_screen.dart';
