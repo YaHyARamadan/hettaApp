@@ -1,0 +1,23 @@
+import 'package:hetta/core/supabase/supabase_guard.dart';
+import 'package:hetta/features/addresses/data/datasources/address_remote_datasource.dart';
+import 'package:hetta/features/addresses/data/models/address_model.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// The signed-in user's addresses. Row level security limits the query to
+/// their own rows.
+final class AddressSupabaseDataSource implements AddressRemoteDataSource {
+  const AddressSupabaseDataSource(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<List<AddressModel>> getAddresses({required String languageCode}) =>
+      supabaseGuard(() async {
+        final rows = await _client
+            .from('addresses')
+            .select('id,type,label,street,city,is_default')
+            .order('is_default', ascending: false)
+            .order('created_at');
+        return rows.map(AddressModel.fromJson).toList();
+      });
+}

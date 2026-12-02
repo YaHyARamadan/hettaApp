@@ -1,0 +1,42 @@
+import 'package:hetta/core/supabase/supabase_columns.dart';
+import 'package:hetta/core/supabase/supabase_guard.dart';
+import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+final class SearchSupabaseDataSource implements SearchRemoteDataSource {
+  const SearchSupabaseDataSource(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<List<String>> getPopularSearches({required String languageCode}) =>
+      supabaseGuard(() async {
+        final rows = await _client
+            .from('search_terms')
+            .select(SupabaseColumns.localized('term', languageCode))
+            .order('sort');
+        return [for (final row in rows) '${row['term']}'];
+      });
+
+  @override
+  Future<List<ProductModel>> searchProducts({
+    required String query,
+    required String languageCode,
+  }) => supabaseGuard(() async {
+    final String column = 'name_${SupabaseColumns.lang(languageCode)}';
+    var request = _client
+        .from('products')
+        .select(SupabaseColumns.product(languageCode));
+    if (query.isNotEmpty) {
+      // Escapes the LIKE wildcards so a typed "%" or "_" matches literally.
+      final String pattern = query
+          .replaceAll('\\', '\\\\')
+          .replaceAll('%', '\\%')
+          .replaceAll('_', '\\_');
+      request = request.ilike(column, '%$pattern%');
+    }
+    final rows = await request.order('sort').limit(40);
+    return rows.map(ProductModel.fromJson).toList();
+  });
+}

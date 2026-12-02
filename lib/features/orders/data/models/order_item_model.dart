@@ -14,7 +14,7 @@ final class OrderItemModel {
   factory OrderItemModel.fromJson(Map<String, dynamic> json) => OrderItemModel(
     id: '${json['id'] ?? ''}',
     name: '${json['name'] ?? ''}',
-    imageUrl: '${json['imageUrl'] ?? ''}',
+    imageUrl: '${json['imageUrl'] ?? json['image_url'] ?? ''}',
   );
 
   OrderItem toEntity() => OrderItem(id: id, name: name, imageUrl: imageUrl);

@@ -1,6 +1,6 @@
-import 'package:hetta/features/home/data/models/category_model.dart';
-import 'package:hetta/features/home/data/models/offer_model.dart';
-import 'package:hetta/features/home/data/models/product_model.dart';
+import 'package:hetta/features/catalog/data/models/category_model.dart';
+import 'package:hetta/features/offers/data/models/offer_model.dart';
+import 'package:hetta/features/catalog/data/models/product_model.dart';
 import 'package:hetta/features/home/domain/entities/home_content.dart';
 
 final class HomeContentModel {

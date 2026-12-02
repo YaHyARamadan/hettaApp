@@ -1,8 +1,8 @@
 import 'package:hetta/features/home/data/datasources/home_remote_datasource.dart';
-import 'package:hetta/features/home/data/models/category_model.dart';
+import 'package:hetta/features/catalog/data/models/category_model.dart';
 import 'package:hetta/features/home/data/models/home_content_model.dart';
-import 'package:hetta/features/home/data/models/offer_model.dart';
-import 'package:hetta/features/home/data/models/product_model.dart';
+import 'package:hetta/features/offers/data/models/offer_model.dart';
+import 'package:hetta/features/catalog/data/models/product_model.dart';
 
 // Dev-only mock and asset data. Remove this datasource before release.
 const bool simulateError = false;

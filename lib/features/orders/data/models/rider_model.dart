@@ -17,7 +17,7 @@ final class RiderModel {
     name: '${json['name'] ?? ''}',
     rating: double.tryParse('${json['rating'] ?? 0}') ?? 0,
     phone: '${json['phone'] ?? ''}',
-    imageUrl: '${json['imageUrl'] ?? ''}',
+    imageUrl: '${json['imageUrl'] ?? json['image_url'] ?? ''}',
   );
 
   Rider toEntity() =>

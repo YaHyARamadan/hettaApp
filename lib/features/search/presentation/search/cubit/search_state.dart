@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:hetta/core/errors/failures.dart';
-import 'package:hetta/features/home/domain/entities/product.dart';
+import 'package:hetta/features/catalog/domain/entities/product.dart';
 
 enum SearchResultsStatus { loading, loaded, error }
 

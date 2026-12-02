@@ -1,4 +1,4 @@
-import 'package:hetta/features/home/domain/entities/category.dart';
+import 'package:hetta/features/catalog/domain/entities/category.dart';
 
 final class CategoryModel {
   const CategoryModel({
@@ -14,7 +14,7 @@ final class CategoryModel {
   factory CategoryModel.fromJson(Map<String, dynamic> json) => CategoryModel(
     id: '${json['id'] ?? ''}',
     name: '${json['name'] ?? ''}',
-    imageUrl: '${json['imageUrl'] ?? ''}',
+    imageUrl: '${json['imageUrl'] ?? json['image_url'] ?? ''}',
   );
 
   Category toEntity() => Category(id: id, name: name, imageUrl: imageUrl);

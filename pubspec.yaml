@@ -51,6 +51,7 @@ dependencies:
   flutter_svg: ^2.5.1
   google_fonts: ^9.0.0
   pinput: ^7.0.0
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:

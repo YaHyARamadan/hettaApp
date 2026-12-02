@@ -1,6 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
-import 'package:hetta/features/home/domain/entities/product.dart';
+import 'package:hetta/features/catalog/domain/entities/product.dart';
 
 abstract interface class SearchRepository {
   /// The popular search terms, localized by the server.

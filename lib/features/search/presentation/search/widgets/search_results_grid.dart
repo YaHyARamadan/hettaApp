@@ -1,6 +1,6 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_product_card.dart';
-import 'package:hetta/features/home/domain/entities/product.dart';
+import 'package:hetta/features/catalog/domain/entities/product.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Search results in a two-column grid of product cards.

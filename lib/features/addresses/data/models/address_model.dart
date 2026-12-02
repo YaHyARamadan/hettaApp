@@ -23,7 +23,7 @@ final class AddressModel {
     label: '${json['label'] ?? ''}',
     street: '${json['street'] ?? ''}',
     city: '${json['city'] ?? ''}',
-    isDefault: json['isDefault'] == true,
+    isDefault: (json['isDefault'] ?? json['is_default']) == true,
   );
 
   Address toEntity() => Address(

@@ -22,6 +22,14 @@ class AuthSession extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Ends the session without touching stored tokens, for a backend that
+  /// manages its own tokens (Supabase).
+  void markSignedOut() {
+    if (!_isSignedIn) return;
+    _isSignedIn = false;
+    notifyListeners();
+  }
+
   /// Clears the tokens and ends the session.
   Future<void> signOut() async {
     await _secureStorage.removeAccessToken();

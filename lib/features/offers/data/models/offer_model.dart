@@ -1,4 +1,4 @@
-import 'package:hetta/features/home/domain/entities/offer.dart';
+import 'package:hetta/features/offers/domain/entities/offer.dart';
 
 final class OfferModel {
   const OfferModel({
@@ -17,7 +17,7 @@ final class OfferModel {
     id: '${json['id'] ?? ''}',
     title: '${json['title'] ?? ''}',
     subtitle: '${json['subtitle'] ?? ''}',
-    imageUrl: '${json['imageUrl'] ?? ''}',
+    imageUrl: '${json['imageUrl'] ?? json['image_url'] ?? ''}',
   );
 
   Offer toEntity() =>
