@@ -592,5 +592,45 @@
   "commonUndo": "Undo",
   "@commonUndo": {
     "description": "commonUndo"
+  },
+  "adminCreateAccount": "Create staff account",
+  "@adminCreateAccount": {
+    "description": "adminCreateAccount"
+  },
+  "adminCreateInvalid": "Fill the name, a valid email and a password of 6+ characters.",
+  "@adminCreateInvalid": {
+    "description": "adminCreateInvalid"
+  },
+  "adminEmailTaken": "This email already has an account. Use \"Add by email\" below.",
+  "@adminEmailTaken": {
+    "description": "adminEmailTaken"
+  },
+  "adminAccountCreated": "Account created. Share the email and password with them.",
+  "@adminAccountCreated": {
+    "description": "adminAccountCreated"
+  },
+  "adminPhone": "Phone",
+  "@adminPhone": {
+    "description": "adminPhone"
+  },
+  "adminFirstPassword": "First password",
+  "@adminFirstPassword": {
+    "description": "adminFirstPassword"
+  },
+  "adminCallMember": "Call",
+  "@adminCallMember": {
+    "description": "adminCallMember"
+  },
+  "adminRiderStats": "{active} in progress · {today} delivered today",
+  "@adminRiderStats": {
+    "description": "adminRiderStats",
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "today": {
+        "type": "int"
+      }
+    }
   }
 }

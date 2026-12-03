@@ -61,13 +61,12 @@ class AmbientBlobsPainter extends CustomPainter {
 
   // Each blob: start x and y (0..1 of the size), radius (of the width),
   // drift and phase, and how white it is.
-  static const List<(double, double, double, double, double, double)> _blobs =
-      [
-        (0.15, 0.12, 0.32, 0.06, 0.0, 0.22),
-        (0.85, 0.28, 0.26, 0.08, 1.7, 0.16),
-        (0.30, 0.62, 0.38, 0.05, 3.1, 0.14),
-        (0.80, 0.82, 0.30, 0.07, 4.4, 0.18),
-      ];
+  static const List<(double, double, double, double, double, double)> _blobs = [
+    (0.15, 0.12, 0.32, 0.06, 0.0, 0.22),
+    (0.85, 0.28, 0.26, 0.08, 1.7, 0.16),
+    (0.30, 0.62, 0.38, 0.05, 3.1, 0.14),
+    (0.80, 0.82, 0.30, 0.07, 4.4, 0.18),
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {

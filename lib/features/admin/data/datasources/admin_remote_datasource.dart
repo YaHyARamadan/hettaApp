@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:hetta/core/supabase/supabase_guard.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
+import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
 import 'package:hetta/features/admin/domain/entities/team_member.dart';
 import 'package:hetta/shared/data/models/category_model.dart';
 import 'package:hetta/shared/data/models/staff_order_model.dart';
@@ -26,6 +27,7 @@ abstract interface class AdminRemoteDataSource {
   Future<void> deleteOffer(String offerId);
   Future<List<TeamMember>> getTeam();
   Future<void> setRole(String email, UserRole role);
+  Future<void> createStaff(NewStaffAccount account);
 }
 
 int? _intOrNull(Object? value) => value == null ? null : int.tryParse('$value');
@@ -192,9 +194,25 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
           name: '${row['full_name'] ?? ''}',
           phone: '${row['phone'] ?? ''}',
           role: UserRole.parse(row['role']),
+          activeOrders: _intOrNull(row['active_orders']) ?? 0,
+          deliveredToday: _intOrNull(row['delivered_today']) ?? 0,
         ),
     ];
   });
+
+  @override
+  Future<void> createStaff(NewStaffAccount account) => supabaseGuard(
+    () => _client.rpc<dynamic>(
+      'admin_create_staff',
+      params: {
+        'email': account.email.trim(),
+        'password': account.password,
+        'full_name': account.name.trim(),
+        'phone': account.phone.trim(),
+        'new_role': account.role.name,
+      },
+    ),
+  );
 
   @override
   Future<void> setRole(String email, UserRole role) => supabaseGuard(

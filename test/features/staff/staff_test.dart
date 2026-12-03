@@ -3,6 +3,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
+import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
 import 'package:hetta/features/admin/domain/repositories/admin_repository.dart';
 import 'package:hetta/features/admin/domain/usecases/admin_catalog_usecases.dart';
 import 'package:hetta/features/admin/domain/usecases/admin_team_usecases.dart';
@@ -26,6 +27,12 @@ final class _Admin implements AdminRepository {
   @override
   Future<Either<Failure, Unit>> setRole(String email, UserRole role) async {
     calls.add('role:$email:${role.name}');
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> createStaff(NewStaffAccount account) async {
+    calls.add('create:${account.email}:${account.role.name}');
     return const Right(unit);
   }
 
@@ -129,6 +136,33 @@ void main() {
       expect(repo.calls, ['role:rider@hetta.com:rider']);
     });
   });
+
+  test(
+    'a staff account needs a name, a real email and a 6+ password',
+    () async {
+      final repo = _Admin();
+      final create = CreateStaffUseCase(repo);
+      final bad = await create(
+        const NewStaffAccount(
+          name: 'Ali',
+          email: 'ali',
+          phone: '',
+          password: '123',
+        ),
+      );
+      await create(
+        const NewStaffAccount(
+          name: 'Ali',
+          email: 'ali@hetta.app',
+          phone: '0100',
+          password: 'secret1',
+        ),
+      );
+
+      expect(bad.getLeft().toNullable(), isA<ValidationFailure>());
+      expect(repo.calls, ['create:ali@hetta.app:rider']);
+    },
+  );
 
   group('rider flow', () {
     test('take, pick up and deliver an order', () async {

@@ -1245,5 +1245,45 @@
   "commonUndo": "تراجع",
   "@commonUndo": {
     "description": "commonUndo"
+  },
+  "adminCreateAccount": "اعمل حساب لموظف",
+  "@adminCreateAccount": {
+    "description": "adminCreateAccount"
+  },
+  "adminCreateInvalid": "اكتب الاسم وإيميل صحيح وكلمة سر 6 حروف أو أكتر.",
+  "@adminCreateInvalid": {
+    "description": "adminCreateInvalid"
+  },
+  "adminEmailTaken": "الإيميل ده عليه حساب. استخدم الإضافة بالإيميل تحت.",
+  "@adminEmailTaken": {
+    "description": "adminEmailTaken"
+  },
+  "adminAccountCreated": "الحساب اتعمل. ابعتله الإيميل وكلمة السر.",
+  "@adminAccountCreated": {
+    "description": "adminAccountCreated"
+  },
+  "adminPhone": "رقم الموبايل",
+  "@adminPhone": {
+    "description": "adminPhone"
+  },
+  "adminFirstPassword": "كلمة السر الأولى",
+  "@adminFirstPassword": {
+    "description": "adminFirstPassword"
+  },
+  "adminCallMember": "اتصل",
+  "@adminCallMember": {
+    "description": "adminCallMember"
+  },
+  "adminRiderStats": "{active} شغّال · {today} اتسلّموا النهارده",
+  "@adminRiderStats": {
+    "description": "adminRiderStats",
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "today": {
+        "type": "int"
+      }
+    }
   }
 }

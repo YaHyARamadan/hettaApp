@@ -33,6 +33,7 @@ void registerAdminFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(() => DeleteOfferUseCase(repo()))
     ..registerLazySingleton(() => GetTeamUseCase(repo()))
     ..registerLazySingleton(() => SetRoleUseCase(repo()))
+    ..registerLazySingleton(() => CreateStaffUseCase(repo()))
     ..registerFactory(
       () => AdminOrdersCubit(
         getIt<GetAllOrdersUseCase>(),
@@ -53,7 +54,11 @@ void registerAdminFeature(GetIt getIt, {required SupabaseClient supabase}) {
       ),
     )
     ..registerFactory(
-      () => AdminTeamCubit(getIt<GetTeamUseCase>(), getIt<SetRoleUseCase>()),
+      () => AdminTeamCubit(
+        getIt<GetTeamUseCase>(),
+        getIt<SetRoleUseCase>(),
+        getIt<CreateStaffUseCase>(),
+      ),
     )
     ..registerFactory(
       () => ProductEditorCubit(

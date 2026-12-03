@@ -2,6 +2,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
+import 'package:hetta/core/utils/external_links.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:hetta/features/admin/domain/entities/team_member.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/role_label.dart';
@@ -46,9 +47,31 @@ class TeamMemberTile extends StatelessWidget {
                     color: AppColors.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
+                if (member.role == UserRole.rider)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      l10n.adminRiderStats(
+                        member.activeOrders,
+                        member.deliveredToday,
+                      ),
+                      style: AppTextStyles.caption.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: member.activeOrders > 0
+                            ? AppColors.accent
+                            : AppColors.onSurface,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
+          if (member.phone.isNotEmpty)
+            IconButton(
+              tooltip: l10n.adminCallMember,
+              onPressed: () => ExternalLinks.call(member.phone),
+              icon: const Icon(AppIcons.call),
+            ),
           PopupMenuButton<UserRole>(
             onSelected: onRole,
             itemBuilder: (context) => [

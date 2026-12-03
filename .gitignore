@@ -56,3 +56,4 @@ release/
 android/key.properties
 *.jks
 *.keystore
+.local/

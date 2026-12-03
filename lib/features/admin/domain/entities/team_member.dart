@@ -9,6 +9,8 @@ final class TeamMember extends Equatable {
     required this.name,
     required this.phone,
     required this.role,
+    this.activeOrders = 0,
+    this.deliveredToday = 0,
   });
 
   final String id;
@@ -17,6 +19,18 @@ final class TeamMember extends Equatable {
   final String phone;
   final UserRole role;
 
+  /// Riders only: deliveries in progress and delivered since midnight.
+  final int activeOrders;
+  final int deliveredToday;
+
   @override
-  List<Object?> get props => [id, email, name, phone, role];
+  List<Object?> get props => [
+    id,
+    email,
+    name,
+    phone,
+    role,
+    activeOrders,
+    deliveredToday,
+  ];
 }

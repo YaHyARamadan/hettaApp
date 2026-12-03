@@ -10,6 +10,7 @@ import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/features/admin/domain/entities/team_member.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_team_cubit.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/add_team_member_card.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/create_staff_sheet.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/staff_list_skeleton.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/team_member_tile.dart';
 import 'package:hetta/shared/domain/entities/user_role.dart';
@@ -54,6 +55,12 @@ class AdminTeamTab extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
+          FilledButton.icon(
+            onPressed: () => CreateStaffSheet.show(context),
+            icon: const Icon(AppIcons.add),
+            label: Text(l10n.adminCreateAccount),
+          ),
+          const SizedBox(height: 12),
           AddTeamMemberCard(
             onAdd: (email, role) => _setRole(context, email, role),
           ),
