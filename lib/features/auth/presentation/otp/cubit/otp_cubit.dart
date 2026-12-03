@@ -18,6 +18,8 @@ final class OtpCubit extends Cubit<OtpState> {
 
     emit(const OtpLoading());
     final result = await _verifyOtpUseCase(email: email, code: _code);
+    // The screen may have been left while the request ran.
+    if (isClosed) return;
     result.fold(
       (failure) => emit(OtpFailureState(failure)),
       (user) => emit(OtpSuccess(user)),

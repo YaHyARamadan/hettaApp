@@ -70,4 +70,17 @@ void main() {
     await cubit.login(email: 'wrong@hetta.com', password: 'bad');
     await expectation;
   });
+
+  test('closing the cubit while the request runs does not throw', () async {
+    final cubit = LoginCubit(LoginUseCase(_FakeRepository(const Right(user))));
+
+    final Future<void> pending = cubit.login(
+      email: 'test@hetta.com',
+      password: '123456',
+    );
+    await cubit.close();
+
+    // Without the isClosed guard this emits on a closed cubit and throws.
+    await expectLater(pending, completes);
+  });
 }

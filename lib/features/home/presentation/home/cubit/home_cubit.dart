@@ -12,6 +12,8 @@ final class HomeCubit extends Cubit<HomeState> {
     if (state is HomeLoading) return;
     emit(const HomeLoading());
     final result = await _getHomeUseCase(languageCode: languageCode);
+    // The screen may have been left while the request ran.
+    if (isClosed) return;
     result.fold(
       (failure) => emit(HomeError(failure)),
       (content) => emit(HomeLoaded(content)),
@@ -31,6 +33,8 @@ final class HomeCubit extends Cubit<HomeState> {
     }
 
     final result = await _getHomeUseCase(languageCode: languageCode);
+    // The screen may have been left while the request ran.
+    if (isClosed) return;
     result.fold(
       (failure) => emit(HomeLoaded(previous, refreshFailure: failure)),
       (content) => emit(HomeLoaded(content)),

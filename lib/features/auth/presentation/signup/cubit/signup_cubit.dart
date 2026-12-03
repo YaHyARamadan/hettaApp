@@ -20,6 +20,8 @@ final class SignupCubit extends Cubit<SignupState> {
       email: email,
       password: password,
     );
+    // The screen may have been left while the request ran.
+    if (isClosed) return;
     result.fold(
       (failure) => emit(SignupFailureState(failure)),
       (_) => emit(SignupSuccess(email)),

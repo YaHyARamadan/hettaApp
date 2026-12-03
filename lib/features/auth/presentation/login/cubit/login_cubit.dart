@@ -12,6 +12,8 @@ final class LoginCubit extends Cubit<LoginState> {
 
     emit(const LoginLoading());
     final result = await _loginUseCase(email: email, password: password);
+    // The screen may have been left while the request ran.
+    if (isClosed) return;
     result.fold(
       (failure) => emit(LoginFailureState(failure)),
       (user) => emit(LoginSuccess(user)),
