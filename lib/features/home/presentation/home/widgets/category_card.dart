@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
 import 'package:hetta/core/widgets/app_pressable.dart';
-import 'package:hetta/features/catalog/domain/entities/category.dart';
+import 'package:hetta/shared/domain/entities/category.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoryCard extends StatelessWidget {

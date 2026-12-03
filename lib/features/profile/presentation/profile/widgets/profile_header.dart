@@ -1,5 +1,5 @@
+import 'package:hetta/features/cart/cart.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
-import 'package:hetta/features/cart/presentation/widgets/cart_icon_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The logo with the cart, at the top of the tab.

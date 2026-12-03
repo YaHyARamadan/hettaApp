@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hetta/core/storage/local_storage.dart';
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
 import 'package:hetta/features/search/data/repositories/search_repository_impl.dart';
 import 'package:hetta/features/search/domain/usecases/get_popular_searches_usecase.dart';

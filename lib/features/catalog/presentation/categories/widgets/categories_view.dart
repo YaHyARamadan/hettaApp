@@ -4,7 +4,7 @@ import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
-import 'package:hetta/features/catalog/domain/entities/category.dart';
+import 'package:hetta/shared/domain/entities/category.dart';
 import 'package:hetta/features/catalog/presentation/categories/cubit/categories_cubit.dart';
 import 'package:hetta/features/catalog/presentation/categories/widgets/categories_grid.dart';
 import 'package:hetta/features/catalog/presentation/categories/widgets/categories_header.dart';

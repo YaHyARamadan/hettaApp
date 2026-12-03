@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/catalog/domain/usecases/catalog_usecases.dart';
 
 /// ViewModel for a category's product list.

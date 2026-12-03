@@ -2,7 +2,7 @@ import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
-import 'package:hetta/features/catalog/domain/entities/product_option.dart';
+import 'package:hetta/shared/domain/entities/product_option.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// An add-on with its price and a checkbox in the corner.

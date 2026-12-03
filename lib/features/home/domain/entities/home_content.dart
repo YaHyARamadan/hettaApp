@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:hetta/features/catalog/domain/entities/category.dart';
-import 'package:hetta/features/offers/domain/entities/offer.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/category.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 
 final class HomeContent extends Equatable {
   const HomeContent({

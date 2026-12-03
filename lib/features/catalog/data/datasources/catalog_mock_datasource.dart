@@ -1,9 +1,10 @@
 import 'package:hetta/core/errors/exceptions.dart';
 import 'package:hetta/features/catalog/data/datasources/catalog_remote_datasource.dart';
-import 'package:hetta/features/catalog/data/datasources/mock_catalog.dart';
-import 'package:hetta/features/catalog/data/models/category_model.dart';
+import 'package:hetta/features/catalog/data/datasources/mock_product_details.dart';
+import 'package:hetta/shared/data/mock_catalog.dart';
+import 'package:hetta/shared/data/models/category_model.dart';
 import 'package:hetta/features/catalog/data/models/product_details_model.dart';
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 
 /// Dev-only data source over [MockCatalog].
 final class CatalogMockDataSource implements CatalogRemoteDataSource {
@@ -37,7 +38,7 @@ final class CatalogMockDataSource implements CatalogRemoteDataSource {
     required String languageCode,
   }) async {
     await Future<void>.delayed(delay);
-    final ProductDetailsModel? details = MockCatalog.details(
+    final ProductDetailsModel? details = MockProductDetails.of(
       productId,
       languageCode,
     );

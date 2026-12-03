@@ -1,3 +1,4 @@
+import 'package:hetta/features/cart/cart.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -8,9 +9,7 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
-import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
-import 'package:hetta/features/cart/presentation/widgets/view_cart_bar.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/catalog/presentation/category_products/cubit/category_products_cubit.dart';
 import 'package:hetta/features/catalog/presentation/category_products/widgets/category_header.dart';
 import 'package:hetta/features/catalog/presentation/category_products/widgets/category_products_skeleton.dart';

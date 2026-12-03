@@ -7,7 +7,7 @@ import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_icon_circle.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A product row: image, name, short description, price and quick add.

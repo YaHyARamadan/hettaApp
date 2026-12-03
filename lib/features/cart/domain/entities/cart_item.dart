@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
-import 'package:hetta/features/catalog/domain/entities/product_option.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product_option.dart';
 
 /// One cart line: a product in one configuration (size and add-ons).
 final class CartItem extends Equatable {

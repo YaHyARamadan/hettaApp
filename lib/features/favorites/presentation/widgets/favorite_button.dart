@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:hetta/features/favorites/presentation/cubit/favorites_state.dart';
 import 'package:material_ui/material_ui.dart';

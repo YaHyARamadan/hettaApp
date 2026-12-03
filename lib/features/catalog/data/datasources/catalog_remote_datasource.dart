@@ -1,6 +1,6 @@
-import 'package:hetta/features/catalog/data/models/category_model.dart';
+import 'package:hetta/shared/data/models/category_model.dart';
 import 'package:hetta/features/catalog/data/models/product_details_model.dart';
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 
 /// API contract (all with the `Accept-Language: ar|en` header):
 /// - GET /categories → [{id, name, imageUrl}].

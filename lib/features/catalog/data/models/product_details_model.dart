@@ -1,6 +1,6 @@
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 import 'package:hetta/features/catalog/domain/entities/product_details.dart';
-import 'package:hetta/features/catalog/domain/entities/product_option.dart';
+import 'package:hetta/shared/domain/entities/product_option.dart';
 
 final class ProductOptionModel {
   const ProductOptionModel({

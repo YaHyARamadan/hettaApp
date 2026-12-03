@@ -1,7 +1,7 @@
+import 'package:hetta/features/favorites/favorites.dart';
 import 'package:hetta/features/catalog/presentation/product_details/widgets/product_details_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/di/injection_container.dart';
-import 'package:hetta/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:hetta/features/catalog/presentation/product_details/cubit/product_details_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 

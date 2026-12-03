@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
-import 'package:hetta/features/catalog/domain/entities/category.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/category.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/catalog/domain/entities/product_details.dart';
 import 'package:hetta/features/catalog/domain/repositories/catalog_repository.dart';
 import 'package:hetta/features/orders/domain/entities/order_details.dart';

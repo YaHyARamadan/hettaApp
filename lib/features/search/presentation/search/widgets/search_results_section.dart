@@ -4,7 +4,7 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/core/widgets/app_section_header.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/search/presentation/search/cubit/search_state.dart';
 import 'package:hetta/features/search/presentation/search/widgets/search_results_grid.dart';
 import 'package:hetta/features/search/presentation/search/widgets/search_skeleton.dart';

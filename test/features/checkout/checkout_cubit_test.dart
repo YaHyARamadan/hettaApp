@@ -5,7 +5,7 @@ import 'package:hetta/features/addresses/domain/entities/address.dart';
 import 'package:hetta/features/addresses/domain/repositories/address_repository.dart';
 import 'package:hetta/features/addresses/domain/usecases/get_addresses_usecase.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/checkout/domain/entities/place_order_request.dart';
 import 'package:hetta/features/checkout/domain/repositories/checkout_repository.dart';
 import 'package:hetta/features/checkout/domain/usecases/place_order_usecase.dart';

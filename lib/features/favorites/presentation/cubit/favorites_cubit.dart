@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/favorites/domain/usecases/favorites_usecases.dart';
 import 'package:hetta/features/favorites/presentation/cubit/favorites_state.dart';
 

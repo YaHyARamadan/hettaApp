@@ -1,4 +1,4 @@
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
 
 /// Dev-only data source. Replace it with SearchRemoteDataSourceImpl when the

@@ -1,4 +1,4 @@
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 
 final class ProductModel {
   const ProductModel({

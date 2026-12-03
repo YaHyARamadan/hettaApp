@@ -1,3 +1,4 @@
+import 'package:hetta/features/cart/cart.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,7 +9,6 @@ import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
-import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_cubit.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_state.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/checkout_form.dart';

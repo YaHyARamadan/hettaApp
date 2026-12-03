@@ -1,6 +1,6 @@
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
-import 'package:hetta/features/catalog/domain/entities/product_option.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product_option.dart';
 
 /// Encodes cart lines for device storage. It keeps a snapshot of the product
 /// so the cart shows without a network call; the server reprices the order

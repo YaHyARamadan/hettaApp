@@ -2,7 +2,7 @@ import 'package:hetta/features/catalog/presentation/product_details/widgets/disc
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Name, description, and the price with the old price and discount when on

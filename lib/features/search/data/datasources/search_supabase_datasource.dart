@@ -1,6 +1,6 @@
 import 'package:hetta/core/supabase/supabase_columns.dart';
 import 'package:hetta/core/supabase/supabase_guard.dart';
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 

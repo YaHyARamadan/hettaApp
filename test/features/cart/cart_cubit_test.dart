@@ -5,8 +5,8 @@ import 'package:hetta/features/cart/domain/entities/cart_item.dart';
 import 'package:hetta/features/cart/domain/repositories/cart_repository.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_state.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
-import 'package:hetta/features/catalog/domain/entities/product_option.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product_option.dart';
 
 final class _FakeCartRepository implements CartRepository {
   List<CartItem> stored = [];

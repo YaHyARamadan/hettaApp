@@ -1,4 +1,4 @@
-import 'package:hetta/features/offers/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
 
 final class OfferModel {
   const OfferModel({

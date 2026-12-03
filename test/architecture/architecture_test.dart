@@ -57,29 +57,31 @@ void main() {
     expect(found, isEmpty, reason: found.join('\n'));
   });
 
-  // The only cross-feature imports allowed. These are shared on purpose:
-  // the cart and favorites are app-wide state provided above the router, the
-  // catalog and offers models are the one product/category/offer shape every
-  // data source maps to, and checkout reuses two small address and payment
-  // widgets. Anything else must go through the domain layer or core.
-  const List<String> sharedKernel = [
-    'features/cart/presentation/',
-    'features/favorites/presentation/',
-    'features/catalog/data/models/',
-    'features/catalog/data/datasources/mock_catalog.dart',
-    'features/offers/data/models/',
-    'features/addresses/presentation/addresses/widgets/address_type_icon.dart',
-    'features/payment/presentation/payment/widgets/payment_method_list.dart',
-  ];
-
-  test('a feature imports another feature only through the shared kernel', () {
+  // A feature may use another's domain contract (entities, repositories, use
+  // cases) or its public barrel file (`features/cart/cart.dart`); everything
+  // two features both need lives in `lib/shared`. Reaching into another
+  // feature's data or presentation folders is a violation.
+  test('features reach each other only through domain, barrels or shared', () {
     final found = violations(files, (line, file) {
-      final RegExpMatch? m = RegExp(r'features/([a-z_]+)/(data|presentation)/')
+      final RegExpMatch? m = RegExp(r"features/([a-z_]+)/([^']+)")
           .firstMatch(line);
       if (m == null) return false;
-      if (norm(file.path).contains('features/${m.group(1)}/')) return false;
-      return !sharedKernel.any(line.contains);
+      final String feature = m.group(1)!;
+      if (norm(file.path).contains('features/$feature/')) return false;
+      final String target = m.group(2)!;
+      return !(target == '$feature.dart' || target.startsWith('domain/'));
     });
+    expect(found, isEmpty, reason: found.join('\n'));
+  });
+
+  test('shared code never depends on a feature', () {
+    final found = violations(
+      Directory('lib/shared')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart')),
+      (line, _) => line.contains('/features/'),
+    );
     expect(found, isEmpty, reason: found.join('\n'));
   });
 

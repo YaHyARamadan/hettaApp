@@ -1,6 +1,6 @@
 import 'package:hetta/core/network/api_client.dart';
 import 'package:hetta/core/network/api_endpoints.dart';
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
 
 final class SearchRemoteDataSourceImpl implements SearchRemoteDataSource {

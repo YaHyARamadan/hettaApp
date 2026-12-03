@@ -1,3 +1,4 @@
+import 'package:hetta/features/cart/cart.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
@@ -6,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
 import 'package:hetta/features/home/domain/entities/home_content.dart';
-import 'package:hetta/features/cart/presentation/widgets/cart_icon_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeHeader extends StatelessWidget {

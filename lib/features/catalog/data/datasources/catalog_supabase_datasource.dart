@@ -2,9 +2,9 @@ import 'package:hetta/core/errors/exceptions.dart';
 import 'package:hetta/core/supabase/supabase_columns.dart';
 import 'package:hetta/core/supabase/supabase_guard.dart';
 import 'package:hetta/features/catalog/data/datasources/catalog_remote_datasource.dart';
-import 'package:hetta/features/catalog/data/models/category_model.dart';
+import 'package:hetta/shared/data/models/category_model.dart';
 import 'package:hetta/features/catalog/data/models/product_details_model.dart';
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 final class CatalogSupabaseDataSource implements CatalogRemoteDataSource {

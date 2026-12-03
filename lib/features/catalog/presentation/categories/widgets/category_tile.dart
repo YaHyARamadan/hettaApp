@@ -2,7 +2,7 @@ import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
-import 'package:hetta/features/catalog/domain/entities/category.dart';
+import 'package:hetta/shared/domain/entities/category.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A category with its image, or an icon picked from its id when the

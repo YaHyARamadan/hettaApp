@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/favorites/data/datasources/favorites_remote_datasource.dart';
 import 'package:hetta/features/favorites/domain/repositories/favorites_repository.dart';
 

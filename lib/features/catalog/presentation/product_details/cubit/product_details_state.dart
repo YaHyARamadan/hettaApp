@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/catalog/domain/entities/product_details.dart';
-import 'package:hetta/features/catalog/domain/entities/product_option.dart';
+import 'package:hetta/shared/domain/entities/product_option.dart';
 
 sealed class ProductDetailsState extends Equatable {
   const ProductDetailsState();

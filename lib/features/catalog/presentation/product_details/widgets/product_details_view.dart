@@ -1,3 +1,5 @@
+import 'package:hetta/features/favorites/favorites.dart';
+import 'package:hetta/features/cart/cart.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -5,8 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
-import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
-import 'package:hetta/features/favorites/presentation/widgets/favorite_button.dart';
 import 'package:hetta/features/catalog/presentation/product_details/cubit/product_details_cubit.dart';
 import 'package:hetta/features/catalog/presentation/product_details/cubit/product_details_state.dart';
 import 'package:hetta/features/catalog/presentation/product_details/widgets/add_to_cart_bar.dart';

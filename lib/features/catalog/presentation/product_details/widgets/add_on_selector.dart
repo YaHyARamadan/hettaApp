@@ -1,4 +1,4 @@
-import 'package:hetta/features/catalog/domain/entities/product_option.dart';
+import 'package:hetta/shared/domain/entities/product_option.dart';
 import 'package:hetta/features/catalog/presentation/product_details/widgets/add_on_tile.dart';
 import 'package:material_ui/material_ui.dart';
 

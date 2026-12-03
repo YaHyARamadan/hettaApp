@@ -1,5 +1,5 @@
 import 'package:hetta/features/home/presentation/home/widgets/category_card.dart';
-import 'package:hetta/features/catalog/domain/entities/category.dart';
+import 'package:hetta/shared/domain/entities/category.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoriesSection extends StatelessWidget {

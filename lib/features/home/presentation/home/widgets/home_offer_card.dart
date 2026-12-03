@@ -5,7 +5,7 @@ import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
-import 'package:hetta/features/offers/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeOfferCard extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
-import 'package:hetta/features/offers/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
 import 'package:hetta/features/offers/domain/usecases/get_offers_usecase.dart';
 
 /// ViewModel for the offers page.

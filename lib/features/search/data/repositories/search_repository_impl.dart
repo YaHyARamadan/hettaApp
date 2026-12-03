@@ -2,7 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
 import 'package:hetta/core/storage/local_storage.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
 import 'package:hetta/features/search/domain/repositories/search_repository.dart';
 

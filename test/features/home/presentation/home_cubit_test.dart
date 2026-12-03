@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
-import 'package:hetta/features/catalog/domain/entities/category.dart';
+import 'package:hetta/shared/domain/entities/category.dart';
 import 'package:hetta/features/home/domain/entities/home_content.dart';
-import 'package:hetta/features/offers/domain/entities/offer.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/home/domain/repositories/home_repository.dart';
 import 'package:hetta/features/home/domain/usecases/get_home_usecase.dart';
 import 'package:hetta/features/home/presentation/home/cubit/home_cubit.dart';

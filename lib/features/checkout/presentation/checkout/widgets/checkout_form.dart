@@ -1,3 +1,4 @@
+import 'package:hetta/features/payment/payment.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -9,7 +10,6 @@ import 'package:hetta/features/checkout/presentation/checkout/widgets/address_pi
 import 'package:hetta/features/checkout/presentation/checkout/widgets/delivery_address_card.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/delivery_time_card.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/order_summary_card.dart';
-import 'package:hetta/features/payment/presentation/payment/widgets/payment_method_list.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Address, delivery time, payment method and the order summary.

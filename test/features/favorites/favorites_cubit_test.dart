@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/favorites/domain/repositories/favorites_repository.dart';
 import 'package:hetta/features/favorites/domain/usecases/favorites_usecases.dart';
 import 'package:hetta/features/favorites/presentation/cubit/favorites_cubit.dart';

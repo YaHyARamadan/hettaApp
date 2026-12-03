@@ -1,4 +1,4 @@
-import 'package:hetta/features/catalog/data/models/product_model.dart';
+import 'package:hetta/shared/data/models/product_model.dart';
 
 /// API contract (both with the `Accept-Language: ar|en` header):
 /// - GET /search/suggestions → {popular: [String]}.

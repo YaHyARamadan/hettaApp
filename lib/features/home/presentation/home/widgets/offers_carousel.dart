@@ -1,6 +1,6 @@
 import 'package:hetta/features/home/presentation/home/widgets/home_offer_card.dart';
 import 'package:hetta/core/theme/app_colors.dart';
-import 'package:hetta/features/offers/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OffersCarousel extends StatefulWidget {

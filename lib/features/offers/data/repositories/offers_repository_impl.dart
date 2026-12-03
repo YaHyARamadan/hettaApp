@@ -2,7 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
 import 'package:hetta/features/offers/data/datasources/offers_remote_datasource.dart';
-import 'package:hetta/features/offers/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
 import 'package:hetta/features/offers/domain/repositories/offers_repository.dart';
 
 final class OffersRepositoryImpl implements OffersRepository {

@@ -1,9 +1,9 @@
+import 'package:hetta/features/addresses/addresses.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_radio_indicator.dart';
 import 'package:hetta/features/addresses/domain/entities/address.dart';
-import 'package:hetta/features/addresses/presentation/addresses/widgets/address_type_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A bottom sheet listing the user's addresses to deliver to.

@@ -1,6 +1,6 @@
 import 'package:hetta/features/catalog/presentation/product_details/widgets/rating_tag.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
-import 'package:hetta/features/catalog/domain/entities/product.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The large product image, with a "Top rated ★ 4.8" tag when rated.

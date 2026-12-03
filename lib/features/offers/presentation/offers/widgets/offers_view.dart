@@ -10,7 +10,7 @@ import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_hero_banner.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
-import 'package:hetta/features/offers/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
 import 'package:hetta/features/offers/presentation/offers/cubit/offers_cubit.dart';
 import 'package:hetta/features/offers/presentation/offers/widgets/offers_grid.dart';
 import 'package:hetta/features/offers/presentation/offers/widgets/offers_skeleton.dart';

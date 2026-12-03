@@ -48,6 +48,8 @@ feature's `<feature>_injection.dart`.
 ```
 lib/
   core/            theme, routing, network, storage, shared widgets, l10n
+  shared/          entities and models more than one feature uses (product,
+                   category, offer), so features never import each other's data
   features/<feature>/
     domain/        entities, repository interfaces, use cases
     data/          models, data sources (mock, REST, Supabase), repositories
@@ -57,6 +59,10 @@ lib/
       widgets/             one widget per file
     <feature>_injection.dart
 ```
+
+Features reach each other only through another feature's domain, its public
+barrel file (`features/cart/cart.dart`) or `lib/shared`. `test/architecture`
+enforces this, plus the layer rules and the one-widget-per-file rule.
 
 Each screen file stays short: anything that is more than a few lines of
 `build` becomes a widget in the page's `widgets/` folder, and anything used

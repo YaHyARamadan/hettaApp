@@ -1,4 +1,4 @@
-import 'package:hetta/features/offers/domain/entities/offer.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
 import 'package:hetta/features/offers/presentation/offers/widgets/offer_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
