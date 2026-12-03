@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-const String _patternAsset =
-    'assets/images/onboarding/Alexandria_patterns.webp';
 const String _riderAsset = 'assets/images/delivery_mann.png';
 
-/// The rider-on-scooter illustration over the Alexandria skyline.
+/// The rider-on-scooter illustration .
 class TrackingHero extends StatelessWidget {
   const TrackingHero({super.key});
 
@@ -14,17 +12,6 @@ class TrackingHero extends StatelessWidget {
     child: Stack(
       alignment: Alignment.bottomCenter,
       children: [
-        Positioned.fill(
-          child: Opacity(
-            opacity: 0.35,
-            child: Image.asset(
-              _patternAsset,
-              fit: BoxFit.cover,
-              alignment: Alignment.bottomCenter,
-              excludeFromSemantics: true,
-            ),
-          ),
-        ),
         Image.asset(
           _riderAsset,
           height: 192,

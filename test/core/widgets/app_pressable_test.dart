@@ -64,4 +64,18 @@ void main() {
     expect(await scaleOf(tester), 1);
     await touch.up();
   });
+
+  testWidgets('a drag is a scroll, so the shrink is released', (tester) async {
+    await pump(tester);
+    final TestGesture touch = await tester.startGesture(
+      tester.getCenter(find.byKey(const Key('target'))),
+    );
+    await tester.pump();
+    expect(await scaleOf(tester), lessThan(1));
+
+    await touch.moveBy(const Offset(0, 60));
+    await tester.pump();
+    expect(await scaleOf(tester), 1);
+    await touch.up();
+  });
 }

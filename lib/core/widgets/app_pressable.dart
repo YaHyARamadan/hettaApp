@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:material_ui/material_ui.dart';
 
 /// Interaction feedback for any tappable surface: a slight lift on hover
@@ -17,6 +18,7 @@ class AppPressable extends StatefulWidget {
 class _AppPressableState extends State<AppPressable> {
   bool _hovered = false;
   bool _pressed = false;
+  Offset _downAt = Offset.zero;
 
   double get _scale => !widget.enabled
       ? 1
@@ -40,7 +42,16 @@ class _AppPressableState extends State<AppPressable> {
     onEnter: (_) => _setHovered(true),
     onExit: (_) => _setHovered(false),
     child: Listener(
-      onPointerDown: (_) => _setPressed(true),
+      onPointerDown: (event) {
+        _downAt = event.position;
+        _setPressed(true);
+      },
+      // A drag is a scroll, not a press: let go of the shrink.
+      onPointerMove: (event) {
+        if (_pressed && (event.position - _downAt).distance > kTouchSlop) {
+          _setPressed(false);
+        }
+      },
       onPointerUp: (_) => _setPressed(false),
       onPointerCancel: (_) => _setPressed(false),
       child: AnimatedScale(

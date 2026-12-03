@@ -101,7 +101,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                           title: l10n.onboardingPage2Title,
                           subtitle: l10n.onboardingPage2Subtitle,
                           backgroundIllustration: _alexandriaPatterns,
-                          backgroundOpacity: 0.5,
+                          backgroundOpacity: 0.2,
                           backgroundScale: 1.25,
                           illustrationScale: 1.0,
                         ),
