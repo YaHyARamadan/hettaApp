@@ -1,5 +1,6 @@
 import 'package:hetta/core/widgets/app_nav_item_content.dart';
 import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/widgets/app_pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppBottomNavItem {
@@ -43,28 +44,34 @@ class AppBottomNavBar extends StatelessWidget {
                   button: true,
                   selected: selectedIndex == index,
                   label: items[index].label,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(24),
-                    onTap: () => onTap(index),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: selectedIndex == index
-                          ? Container(
-                              constraints: const BoxConstraints(minHeight: 50),
-                              margin: const EdgeInsets.symmetric(horizontal: 2),
-                              decoration: BoxDecoration(
-                                color: AppColors.primary,
-                                borderRadius: BorderRadius.circular(24),
-                              ),
-                              child: AppNavItemContent(
+                  child: AppPressable(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(24),
+                      onTap: () => onTap(index),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: selectedIndex == index
+                            ? Container(
+                                constraints: const BoxConstraints(
+                                  minHeight: 50,
+                                ),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primary,
+                                  borderRadius: BorderRadius.circular(24),
+                                ),
+                                child: AppNavItemContent(
+                                  item: items[index],
+                                  selected: true,
+                                ),
+                              )
+                            : AppNavItemContent(
                                 item: items[index],
-                                selected: true,
+                                selected: false,
                               ),
-                            )
-                          : AppNavItemContent(
-                              item: items[index],
-                              selected: false,
-                            ),
+                      ),
                     ),
                   ),
                 ),
