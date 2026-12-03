@@ -24,7 +24,7 @@ class AdminProductsTab extends StatelessWidget {
     final AdminProductsCubit cubit = context.read<AdminProductsCubit>();
     final bool? saved = await context.pushNamed<bool>(
       RouteNames.adminProduct,
-      extra: product,
+      extra: product ?? ManagedProduct(storeId: cubit.storeId),
     );
     if (saved == true) await cubit.load(silent: true);
   }

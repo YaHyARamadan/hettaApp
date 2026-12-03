@@ -21,5 +21,6 @@ abstract final class SupabaseColumns {
     'image_url',
     'category_id',
     'rating',
+    'store_id',
   ].join(',');
 }

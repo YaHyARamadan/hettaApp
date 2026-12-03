@@ -4,7 +4,9 @@ import 'package:hetta/core/routing/main_shell.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
+import 'package:hetta/features/catalog/presentation/store/store_screen.dart';
 import 'package:hetta/features/chat/presentation/chat/chat_screen.dart';
+import 'package:hetta/features/merchant/presentation/store_dashboard/store_dashboard_screen.dart';
 import 'package:hetta/features/places/places.dart';
 import 'package:hetta/features/reports/domain/entities/report.dart';
 import 'package:hetta/features/reports/presentation/report_thread/report_thread_screen.dart';
@@ -134,6 +136,17 @@ GoRouter createAppRouter(
       name: RouteNames.adminProduct,
       builder: (context, state) =>
           ProductEditorScreen(product: state.extra as ManagedProduct?),
+    ),
+    GoRoute(
+      path: '/store/:storeId',
+      name: RouteNames.store,
+      builder: (context, state) =>
+          StoreScreen(storeId: state.pathParameters['storeId']!),
+    ),
+    GoRoute(
+      path: '/store-dashboard',
+      name: RouteNames.storeDashboard,
+      builder: (context, state) => const StoreDashboardScreen(),
     ),
     GoRoute(
       path: '/reports',

@@ -10,6 +10,7 @@ import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_of
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_orders_cubit.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_products_cubit.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_team_cubit.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/promos_cubit.dart';
 import 'package:hetta/features/admin/presentation/product_editor/cubit/product_editor_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
@@ -43,17 +44,32 @@ void registerAdminFeature(GetIt getIt, {required SupabaseClient supabase}) {
         getIt<SetOrderStatusUseCase>(),
       ),
     )
-    ..registerFactory(
-      () => AdminProductsCubit(
+    // param1: the store id, or null for Hetta's own catalog.
+    ..registerFactoryParam<AdminProductsCubit, String?, void>(
+      (storeId, _) => AdminProductsCubit(
         getIt<GetManagedProductsUseCase>(),
         getIt<DeleteProductUseCase>(),
+        storeId: storeId,
       ),
     )
-    ..registerFactory(
-      () => AdminOffersCubit(
+    ..registerFactoryParam<AdminOffersCubit, String?, void>(
+      (storeId, _) => AdminOffersCubit(
         getIt<GetManagedOffersUseCase>(),
         getIt<SaveOfferUseCase>(),
         getIt<DeleteOfferUseCase>(),
+        storeId: storeId,
+      ),
+    )
+    ..registerLazySingleton(() => GetPromosUseCase(repo()))
+    ..registerLazySingleton(() => SavePromoUseCase(repo()))
+    ..registerLazySingleton(() => DeletePromoUseCase(repo()))
+    ..registerLazySingleton(() => CreateStoreOwnerUseCase(repo()))
+    ..registerFactoryParam<PromosCubit, String?, void>(
+      (storeId, _) => PromosCubit(
+        getIt<GetPromosUseCase>(),
+        getIt<SavePromoUseCase>(),
+        getIt<DeletePromoUseCase>(),
+        storeId: storeId,
       ),
     )
     ..registerFactory(

@@ -1,3 +1,4 @@
+import 'package:hetta/features/cart/domain/entities/promo.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
@@ -10,7 +11,7 @@ abstract interface class CartRepository {
   Future<void> saveCart(List<CartItem> items);
 
   /// The discount percentage for [code], or a failure when it isn't valid.
-  Future<Either<Failure, int>> validatePromo(String code);
+  Future<Either<Failure, Promo>> validatePromo(String code);
 
   /// The delivery rules and membership, from the database.
   Future<Either<Failure, Pricing>> loadPricing();

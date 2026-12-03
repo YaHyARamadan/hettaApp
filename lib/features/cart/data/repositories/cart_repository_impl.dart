@@ -1,3 +1,5 @@
+import 'package:hetta/features/cart/domain/entities/promo.dart';
+
 import 'dart:convert';
 
 import 'package:fpdart/fpdart.dart';
@@ -44,8 +46,8 @@ final class CartRepositoryImpl implements CartRepository {
   );
 
   @override
-  Future<Either<Failure, int>> validatePromo(String code) =>
-      guardRequest(() => _promoDataSource.percentOff(code));
+  Future<Either<Failure, Promo>> validatePromo(String code) =>
+      guardRequest(() => _promoDataSource.lookup(code));
 
   @override
   Future<Either<Failure, Pricing>> loadPricing() =>

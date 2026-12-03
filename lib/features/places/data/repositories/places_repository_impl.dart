@@ -15,6 +15,14 @@ final class PlacesRepositoryImpl implements PlacesRepository {
       guardRequest(() => _source.list(categoryId: categoryId));
 
   @override
+  Future<Either<Failure, PartnerPlace>> byId(String id) =>
+      guardRequest(() async {
+        final List<PartnerPlace> found = await _source.list(id: id);
+        if (found.isEmpty) throw const FormatException('Store not found.');
+        return found.first;
+      });
+
+  @override
   Future<Either<Failure, Unit>> save(PartnerPlace place) =>
       guardRequest(() async {
         await _source.save(place);

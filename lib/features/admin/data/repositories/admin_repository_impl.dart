@@ -7,6 +7,7 @@ import 'package:hetta/features/admin/data/datasources/admin_remote_datasource.da
 import 'package:hetta/features/admin/domain/entities/activity_entry.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
+import 'package:hetta/features/admin/domain/entities/promo_code.dart';
 import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
 import 'package:hetta/features/admin/domain/entities/team_member.dart';
 import 'package:hetta/features/admin/domain/repositories/admin_repository.dart';
@@ -37,8 +38,9 @@ final class AdminRepositoryImpl implements AdminRepository {
   ) => _done(() => _source.setOrderStatus(orderId, status));
 
   @override
-  Future<Either<Failure, List<ManagedProduct>>> getProducts() =>
-      guardRequest(_source.getProducts);
+  Future<Either<Failure, List<ManagedProduct>>> getProducts({
+    String? storeId,
+  }) => guardRequest(() => _source.getProducts(storeId: storeId));
 
   @override
   Future<Either<Failure, List<Category>>> getCategories(String languageCode) =>
@@ -59,8 +61,26 @@ final class AdminRepositoryImpl implements AdminRepository {
   }) => guardRequest(() => _source.uploadPicture(bytes, extension: extension));
 
   @override
-  Future<Either<Failure, List<ManagedOffer>>> getOffers() =>
-      guardRequest(_source.getOffers);
+  Future<Either<Failure, List<ManagedOffer>>> getOffers({String? storeId}) =>
+      guardRequest(() => _source.getOffers(storeId: storeId));
+
+  @override
+  Future<Either<Failure, List<PromoCode>>> getPromos({String? storeId}) =>
+      guardRequest(() => _source.getPromos(storeId: storeId));
+
+  @override
+  Future<Either<Failure, Unit>> savePromo(PromoCode promo) =>
+      _done(() => _source.savePromo(promo));
+
+  @override
+  Future<Either<Failure, Unit>> deletePromo(String code) =>
+      _done(() => _source.deletePromo(code));
+
+  @override
+  Future<Either<Failure, Unit>> createStoreOwner(
+    String storeId,
+    NewStaffAccount account,
+  ) => _done(() => _source.createStoreOwner(storeId, account));
 
   @override
   Future<Either<Failure, Unit>> saveOffer(ManagedOffer offer) =>

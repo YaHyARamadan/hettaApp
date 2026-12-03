@@ -1,4 +1,6 @@
 import 'package:get_it/get_it.dart';
+import 'package:hetta/features/catalog/presentation/store/cubit/store_cubit.dart';
+import 'package:hetta/features/places/places.dart';
 import 'package:hetta/features/catalog/data/datasources/catalog_remote_datasource.dart';
 import 'package:hetta/features/catalog/data/datasources/catalog_supabase_datasource.dart';
 import 'package:hetta/features/catalog/data/repositories/catalog_repository_impl.dart';
@@ -43,5 +45,13 @@ void registerCatalogFeature(GetIt getIt, {required SupabaseClient supabase}) {
     )
     ..registerFactory(
       () => ProductDetailsCubit(getIt<GetProductDetailsUseCase>()),
+    )
+    ..registerFactoryParam<StoreCubit, String, String>(
+      (storeId, languageCode) => StoreCubit(
+        getIt<GetPlaceUseCase>(),
+        getIt<CatalogRepository>(),
+        storeId,
+        languageCode,
+      ),
     );
 }

@@ -9,6 +9,7 @@ import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_offers_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_orders_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_places_tab.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/promos_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_products_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_team_tab.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,7 +22,7 @@ class AdminDashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return DefaultTabController(
-      length: 6,
+      length: 7,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: AppGradientBackground(
@@ -53,6 +54,7 @@ class AdminDashboardView extends StatelessWidget {
                     Tab(text: l10n.adminTabProducts),
                     Tab(text: l10n.adminTabOffers),
                     Tab(text: l10n.adminTabPlaces),
+                    Tab(text: l10n.adminTabPromos),
                     Tab(text: l10n.adminTabTeam),
                     Tab(text: l10n.adminTabActivity),
                   ],
@@ -64,6 +66,7 @@ class AdminDashboardView extends StatelessWidget {
                       AdminProductsTab(),
                       AdminOffersTab(),
                       AdminPlacesTab(),
+                      PromosTab(),
                       AdminTeamTab(),
                       AdminActivityTab(),
                     ],

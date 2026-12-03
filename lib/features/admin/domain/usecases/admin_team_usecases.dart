@@ -57,3 +57,20 @@ class GetActivityUseCase {
   Future<Either<Failure, List<ActivityEntry>>> call() =>
       _repository.getActivity();
 }
+
+class CreateStoreOwnerUseCase {
+  const CreateStoreOwnerUseCase(this._repository);
+
+  final AdminRepository _repository;
+
+  Future<Either<Failure, Unit>> call(String storeId, NewStaffAccount account) {
+    if (account.name.trim().isEmpty ||
+        !account.email.contains('@') ||
+        account.password.length < 6) {
+      return Future.value(
+        const Left(ValidationFailure('Name, email and a 6+ password.')),
+      );
+    }
+    return _repository.createStoreOwner(storeId, account);
+  }
+}

@@ -11,6 +11,7 @@ import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/core/widgets/app_swipe_to_delete.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/place_editor_sheet.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/staff_list_skeleton.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/store_owner_sheet.dart';
 import 'package:hetta/features/places/places.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,6 +86,16 @@ class AdminPlacesTab extends StatelessWidget {
                                       onTap: () => PlaceEditorSheet.show(
                                         context,
                                         place: place,
+                                      ),
+                                      trailing: IconButton(
+                                        tooltip: l10n.storeCreateOwner,
+                                        icon: const Icon(
+                                          Icons.person_add_alt_1,
+                                        ),
+                                        onPressed: () => StoreOwnerSheet.show(
+                                          context,
+                                          storeId: place.id,
+                                        ),
                                       ),
                                     ),
                                   ),

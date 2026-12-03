@@ -8,7 +8,8 @@ import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:hetta/shared/domain/entities/user_role.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// For admins and riders: the way into their dashboard.
+/// For staff (admins, riders, customer service, stores): the way into their
+/// dashboard.
 class StaffDashboardCard extends StatelessWidget {
   const StaffDashboardCard({super.key, required this.role});
 
@@ -17,51 +18,58 @@ class StaffDashboardCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final bool admin = role == UserRole.admin;
-    final bool support = role == UserRole.support;
+    final (
+      String route,
+      IconData icon,
+      String title,
+      String hint,
+    ) = switch (role) {
+      UserRole.admin => (
+        RouteNames.admin,
+        AppIcons.shield,
+        l10n.adminDashboard,
+        l10n.adminDashboardHint,
+      ),
+      UserRole.support => (
+        RouteNames.reports,
+        AppIcons.support,
+        l10n.supportDesk,
+        l10n.supportDeskHint,
+      ),
+      UserRole.merchant => (
+        RouteNames.storeDashboard,
+        AppIcons.storefront,
+        l10n.storeDashboard,
+        l10n.storeDashboardHint,
+      ),
+      _ => (
+        RouteNames.rider,
+        AppIcons.delivery,
+        l10n.riderDashboard,
+        l10n.riderDashboardHint,
+      ),
+    };
     return AppSurfaceCard(
       borderRadius: 16,
       color: AppColors.onSurface,
-      onTap: () => context.pushNamed(
-        admin
-            ? RouteNames.admin
-            : support
-            ? RouteNames.reports
-            : RouteNames.rider,
-      ),
+      onTap: () => context.pushNamed(route),
       child: Row(
         children: [
-          Icon(
-            admin
-                ? AppIcons.storefront
-                : support
-                ? AppIcons.support
-                : AppIcons.delivery,
-            color: AppColors.primary,
-            size: 32,
-          ),
+          Icon(icon, color: AppColors.primary, size: 32),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  admin
-                      ? l10n.adminDashboard
-                      : support
-                      ? l10n.supportDesk
-                      : l10n.riderDashboard,
+                  title,
                   style: AppTextStyles.title.copyWith(
                     color: AppColors.onSecondary,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 Text(
-                  admin
-                      ? l10n.adminDashboardHint
-                      : support
-                      ? l10n.supportDeskHint
-                      : l10n.riderDashboardHint,
+                  hint,
                   style: AppTextStyles.caption.copyWith(
                     color: AppColors.onSecondary.withValues(alpha: 0.8),
                   ),

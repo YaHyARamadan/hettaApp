@@ -5,6 +5,7 @@ import 'package:hetta/core/routing/app_router.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/admin/admin_injection.dart';
 import 'package:hetta/features/chat/chat_injection.dart';
+import 'package:hetta/features/merchant/merchant_injection.dart';
 import 'package:hetta/features/places/places_injection.dart';
 import 'package:hetta/features/reports/reports_injection.dart';
 import 'package:hetta/features/requests/requests_injection.dart';
@@ -78,4 +79,5 @@ Future<void> configureDependencies({
   registerReportsFeature(getIt, supabase: supabase);
   registerPlacesFeature(getIt, supabase: supabase);
   registerRequestsFeature(getIt, supabase: supabase);
+  registerMerchantFeature(getIt, supabase: supabase);
 }

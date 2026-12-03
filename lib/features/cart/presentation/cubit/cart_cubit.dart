@@ -1,3 +1,4 @@
+import 'package:hetta/features/cart/domain/entities/promo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
 import 'package:hetta/features/cart/domain/repositories/cart_repository.dart';
@@ -27,6 +28,12 @@ final class CartCubit extends Cubit<CartState> {
     if (isClosed) return;
     result.fold((_) {}, (pricing) => emit(state.copyWith(pricing: pricing)));
   }
+
+  /// True when [product] comes from another store than what is in the cart;
+  /// one order is delivered from one store.
+  bool isFromAnotherStore(Product product) =>
+      state.items.isNotEmpty &&
+      state.items.first.product.storeId != product.storeId;
 
   Future<void> add(
     Product product, {
@@ -85,10 +92,10 @@ final class CartCubit extends Cubit<CartState> {
           pricing: state.pricing,
         ),
       ),
-      (int percent) => emit(
+      (Promo promo) => emit(
         state.copyWith(
           promoCode: normalized,
-          promoPercent: percent,
+          promo: promo,
           promoStatus: PromoStatus.applied,
         ),
       ),

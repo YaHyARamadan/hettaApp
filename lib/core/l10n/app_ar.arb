@@ -1731,5 +1731,123 @@
         "type": "String"
       }
     }
+  },
+  "storeDashboard": "لوحة المحل",
+  "@storeDashboard": {
+    "description": "storeDashboard"
+  },
+  "storeDashboardHint": "الطلبات والمنتجات والأسعار والعروض وفريقك",
+  "@storeDashboardHint": {
+    "description": "storeDashboardHint"
+  },
+  "storeOrderAnything": "مش لاقيه؟ اطلب أي حاجة من المحل ده",
+  "@storeOrderAnything": {
+    "description": "storeOrderAnything"
+  },
+  "storeOpen": "فاتح دلوقتي",
+  "@storeOpen": {
+    "description": "storeOpen"
+  },
+  "storeClosed": "مش بياخد طلبات دلوقتي",
+  "@storeClosed": {
+    "description": "storeClosed"
+  },
+  "cartOtherStore": "السلة فيها حاجات من محل تاني. كمّل الطلب ده أو فضّي السلة الأول.",
+  "@cartOtherStore": {
+    "description": "cartOtherStore"
+  },
+  "roleMerchant": "محل",
+  "@roleMerchant": {
+    "description": "roleMerchant"
+  },
+  "adminTabPromos": "أكواد الخصم",
+  "@adminTabPromos": {
+    "description": "adminTabPromos"
+  },
+  "promoAdd": "ضيف كود",
+  "@promoAdd": {
+    "description": "promoAdd"
+  },
+  "promoEmpty": "مفيش أكواد خصم لسه.",
+  "@promoEmpty": {
+    "description": "promoEmpty"
+  },
+  "promoCode": "الكود (حروف وأرقام)",
+  "@promoCode": {
+    "description": "promoCode"
+  },
+  "promoPercent": "نسبة الخصم %",
+  "@promoPercent": {
+    "description": "promoPercent"
+  },
+  "promoMaxUses": "أقصى عدد استخدام (اختياري)",
+  "@promoMaxUses": {
+    "description": "promoMaxUses"
+  },
+  "promoOnDelivery": "الخصم على رسوم التوصيل",
+  "@promoOnDelivery": {
+    "description": "promoOnDelivery"
+  },
+  "promoInvalid": "استخدم من 3 لـ 20 حرف أو رقم ونسبة من 1 لـ 100.",
+  "@promoInvalid": {
+    "description": "promoInvalid"
+  },
+  "storeCreateOwner": "اعمل حساب صاحب المحل",
+  "@storeCreateOwner": {
+    "description": "storeCreateOwner"
+  },
+  "storeNone": "الحساب ده مش مربوط بمحل لسه. كلّم أدمن حتّة.",
+  "@storeNone": {
+    "description": "storeNone"
+  },
+  "storeAccept": "اقبل",
+  "@storeAccept": {
+    "description": "storeAccept"
+  },
+  "storeProfile": "المحل",
+  "@storeProfile": {
+    "description": "storeProfile"
+  },
+  "storeOpensAt": "بيفتح الساعة",
+  "@storeOpensAt": {
+    "description": "storeOpensAt"
+  },
+  "storeClosesAt": "بيقفل الساعة",
+  "@storeClosesAt": {
+    "description": "storeClosesAt"
+  },
+  "storeAcceptsOrders": "بياخد طلبات دلوقتي",
+  "@storeAcceptsOrders": {
+    "description": "storeAcceptsOrders"
+  },
+  "storeHours": "مفتوح من {from} لـ {to}",
+  "@storeHours": {
+    "description": "storeHours",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "promoOffItems": "خصم {percent}% على المنتجات",
+  "@promoOffItems": {
+    "description": "promoOffItems",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "promoOffDelivery": "خصم {percent}% على التوصيل",
+  "@promoOffDelivery": {
+    "description": "promoOffDelivery",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   }
 }

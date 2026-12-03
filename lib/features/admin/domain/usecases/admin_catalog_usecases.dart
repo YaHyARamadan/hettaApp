@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
+import 'package:hetta/features/admin/domain/entities/promo_code.dart';
 import 'package:hetta/features/admin/domain/repositories/admin_repository.dart';
 import 'package:hetta/shared/domain/entities/category.dart';
 
@@ -12,8 +13,8 @@ class GetManagedProductsUseCase {
 
   final AdminRepository _repository;
 
-  Future<Either<Failure, List<ManagedProduct>>> call() =>
-      _repository.getProducts();
+  Future<Either<Failure, List<ManagedProduct>>> call({String? storeId}) =>
+      _repository.getProducts(storeId: storeId);
 }
 
 class GetAdminCategoriesUseCase {
@@ -69,7 +70,8 @@ class GetManagedOffersUseCase {
 
   final AdminRepository _repository;
 
-  Future<Either<Failure, List<ManagedOffer>>> call() => _repository.getOffers();
+  Future<Either<Failure, List<ManagedOffer>>> call({String? storeId}) =>
+      _repository.getOffers(storeId: storeId);
 }
 
 /// Checks the offer, then saves it.
@@ -95,4 +97,40 @@ class DeleteOfferUseCase {
 
   Future<Either<Failure, Unit>> call(String offerId) =>
       _repository.deleteOffer(offerId);
+}
+
+class GetPromosUseCase {
+  const GetPromosUseCase(this._repository);
+
+  final AdminRepository _repository;
+
+  Future<Either<Failure, List<PromoCode>>> call({String? storeId}) =>
+      _repository.getPromos(storeId: storeId);
+}
+
+/// A code of 3-20 letters or digits and a percent from 1 to 100.
+class SavePromoUseCase {
+  const SavePromoUseCase(this._repository);
+
+  final AdminRepository _repository;
+
+  static final RegExp _code = RegExp(r'^[A-Z0-9]{3,20}$');
+
+  Future<Either<Failure, Unit>> call(PromoCode promo) {
+    if (!_code.hasMatch(promo.code) ||
+        promo.percentOff < 1 ||
+        promo.percentOff > 100) {
+      return Future.value(const Left(ValidationFailure('Invalid promo code.')));
+    }
+    return _repository.savePromo(promo);
+  }
+}
+
+class DeletePromoUseCase {
+  const DeletePromoUseCase(this._repository);
+
+  final AdminRepository _repository;
+
+  Future<Either<Failure, Unit>> call(String code) =>
+      _repository.deletePromo(code);
 }

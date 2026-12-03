@@ -7,6 +7,8 @@ abstract interface class PlacesRepository {
   /// get the hidden ones.
   Future<Either<Failure, List<PartnerPlace>>> list({String? categoryId});
 
+  Future<Either<Failure, PartnerPlace>> byId(String id);
+
   Future<Either<Failure, Unit>> save(PartnerPlace place);
 
   Future<Either<Failure, Unit>> delete(String placeId);

@@ -1078,5 +1078,123 @@
         "type": "String"
       }
     }
+  },
+  "storeDashboard": "Store dashboard",
+  "@storeDashboard": {
+    "description": "storeDashboard"
+  },
+  "storeDashboardHint": "Orders, products, prices, offers and your team",
+  "@storeDashboardHint": {
+    "description": "storeDashboardHint"
+  },
+  "storeOrderAnything": "Can't find it? Order anything from this store",
+  "@storeOrderAnything": {
+    "description": "storeOrderAnything"
+  },
+  "storeOpen": "Open now",
+  "@storeOpen": {
+    "description": "storeOpen"
+  },
+  "storeClosed": "Not taking orders now",
+  "@storeClosed": {
+    "description": "storeClosed"
+  },
+  "cartOtherStore": "Your cart has items from another store. Finish or clear that order first.",
+  "@cartOtherStore": {
+    "description": "cartOtherStore"
+  },
+  "roleMerchant": "Store",
+  "@roleMerchant": {
+    "description": "roleMerchant"
+  },
+  "adminTabPromos": "Promo codes",
+  "@adminTabPromos": {
+    "description": "adminTabPromos"
+  },
+  "promoAdd": "Add code",
+  "@promoAdd": {
+    "description": "promoAdd"
+  },
+  "promoEmpty": "No promo codes yet.",
+  "@promoEmpty": {
+    "description": "promoEmpty"
+  },
+  "promoCode": "Code (letters and digits)",
+  "@promoCode": {
+    "description": "promoCode"
+  },
+  "promoPercent": "Percent off",
+  "@promoPercent": {
+    "description": "promoPercent"
+  },
+  "promoMaxUses": "Max uses (optional)",
+  "@promoMaxUses": {
+    "description": "promoMaxUses"
+  },
+  "promoOnDelivery": "Discount on the delivery fee",
+  "@promoOnDelivery": {
+    "description": "promoOnDelivery"
+  },
+  "promoInvalid": "Use 3-20 letters or digits and a percent from 1 to 100.",
+  "@promoInvalid": {
+    "description": "promoInvalid"
+  },
+  "storeCreateOwner": "Create the store owner's account",
+  "@storeCreateOwner": {
+    "description": "storeCreateOwner"
+  },
+  "storeNone": "This account isn't linked to a store yet. Ask Hetta's admin.",
+  "@storeNone": {
+    "description": "storeNone"
+  },
+  "storeAccept": "Accept",
+  "@storeAccept": {
+    "description": "storeAccept"
+  },
+  "storeProfile": "Store",
+  "@storeProfile": {
+    "description": "storeProfile"
+  },
+  "storeOpensAt": "Opens at",
+  "@storeOpensAt": {
+    "description": "storeOpensAt"
+  },
+  "storeClosesAt": "Closes at",
+  "@storeClosesAt": {
+    "description": "storeClosesAt"
+  },
+  "storeAcceptsOrders": "Taking orders now",
+  "@storeAcceptsOrders": {
+    "description": "storeAcceptsOrders"
+  },
+  "storeHours": "Open {from} – {to}",
+  "@storeHours": {
+    "description": "storeHours",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "promoOffItems": "{percent}% off the items",
+  "@promoOffItems": {
+    "description": "promoOffItems",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "promoOffDelivery": "{percent}% off delivery",
+  "@promoOffDelivery": {
+    "description": "promoOffDelivery",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   }
 }

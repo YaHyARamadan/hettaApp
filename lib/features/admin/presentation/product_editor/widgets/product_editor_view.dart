@@ -78,6 +78,7 @@ class _ProductEditorViewState extends State<ProductEditorView> {
         priceInPiasters: _piasters(_price.text) ?? 0,
         originalPriceInPiasters: _piasters(_oldPrice.text),
         isPopular: _popular,
+        storeId: _p.storeId,
       ),
     );
   }

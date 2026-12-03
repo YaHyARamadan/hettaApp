@@ -1,3 +1,4 @@
+import 'package:hetta/features/cart/domain/entities/promo.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
@@ -25,9 +26,9 @@ final class _FakeCartRepository implements CartRepository {
   Future<void> saveCart(List<CartItem> items) async => stored = items;
 
   @override
-  Future<Either<Failure, int>> validatePromo(String code) async =>
+  Future<Either<Failure, Promo>> validatePromo(String code) async =>
       code.toUpperCase() == 'HETTA10'
-      ? const Right(10)
+      ? const Right(Promo(percent: 10))
       : const Left(ServerFailure('invalid'));
 
   @override

@@ -10,6 +10,7 @@ final class Product extends Equatable {
     this.categoryId = '',
     this.originalPriceInPiasters,
     this.rating,
+    this.storeId,
   });
 
   final String id;
@@ -22,6 +23,9 @@ final class Product extends Equatable {
   /// The price before a discount, when the product is on sale.
   final int? originalPriceInPiasters;
   final double? rating;
+
+  /// The partner store selling it; null for Hetta's own catalog.
+  final String? storeId;
 
   /// The discount as a whole percentage, or null when not on sale.
   int? get discountPercent {
@@ -40,5 +44,6 @@ final class Product extends Equatable {
     categoryId,
     originalPriceInPiasters,
     rating,
+    storeId,
   ];
 }

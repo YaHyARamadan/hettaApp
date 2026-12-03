@@ -17,6 +17,7 @@ void registerPlacesFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(() => GetPlacesUseCase(getIt<PlacesRepository>()))
     ..registerLazySingleton(() => SavePlaceUseCase(getIt<PlacesRepository>()))
     ..registerLazySingleton(() => DeletePlaceUseCase(getIt<PlacesRepository>()))
+    ..registerLazySingleton(() => GetPlaceUseCase(getIt<PlacesRepository>()))
     ..registerFactoryParam<PlacesCubit, String?, void>(
       (categoryId, _) => PlacesCubit(
         getIt<GetPlacesUseCase>(),

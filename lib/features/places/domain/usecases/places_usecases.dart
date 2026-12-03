@@ -38,3 +38,11 @@ class DeletePlaceUseCase {
   Future<Either<Failure, Unit>> call(String placeId) =>
       _repository.delete(placeId);
 }
+
+class GetPlaceUseCase {
+  const GetPlaceUseCase(this._repository);
+
+  final PlacesRepository _repository;
+
+  Future<Either<Failure, PartnerPlace>> call(String id) => _repository.byId(id);
+}

@@ -43,6 +43,8 @@ abstract final class RouteNames {
   static const String reportThread = 'reportThread';
   static const String newRequest = 'newRequest';
   static const String myRequests = 'myRequests';
+  static const String store = 'store';
+  static const String storeDashboard = 'storeDashboard';
   static const String addAddress = 'addAddress';
   static const String payment = 'payment';
 }

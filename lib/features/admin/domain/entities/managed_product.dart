@@ -14,6 +14,7 @@ final class ManagedProduct extends Equatable {
     this.originalPriceInPiasters,
     this.imageUrl = '',
     this.isPopular = false,
+    this.storeId,
   });
 
   final String id;
@@ -29,6 +30,9 @@ final class ManagedProduct extends Equatable {
   final String imageUrl;
   final bool isPopular;
 
+  /// The partner store it belongs to; null for Hetta's own catalog.
+  final String? storeId;
+
   bool get isNew => id.isEmpty;
 
   ManagedProduct copyWith({String? imageUrl}) => ManagedProduct(
@@ -42,6 +46,7 @@ final class ManagedProduct extends Equatable {
     originalPriceInPiasters: originalPriceInPiasters,
     imageUrl: imageUrl ?? this.imageUrl,
     isPopular: isPopular,
+    storeId: storeId,
   );
 
   @override
@@ -56,5 +61,6 @@ final class ManagedProduct extends Equatable {
     originalPriceInPiasters,
     imageUrl,
     isPopular,
+    storeId,
   ];
 }

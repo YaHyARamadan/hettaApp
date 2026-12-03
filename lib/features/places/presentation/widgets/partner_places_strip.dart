@@ -47,8 +47,8 @@ class PartnerPlacesStrip extends StatelessWidget {
                   itemBuilder: (context, index) => PartnerPlaceCard(
                     place: state.data[index],
                     onTap: () => context.pushNamed(
-                      RouteNames.newRequest,
-                      extra: state.data[index],
+                      RouteNames.store,
+                      pathParameters: {'storeId': state.data[index].id},
                     ),
                   ),
                 ),

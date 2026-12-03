@@ -13,6 +13,11 @@ final class PartnerPlace extends Equatable {
     this.phone = '',
     this.email = '',
     this.active = true,
+    this.descriptionEn = '',
+    this.descriptionAr = '',
+    this.opensAt = '',
+    this.closesAt = '',
+    this.acceptsOrders = true,
   });
 
   final String id;
@@ -24,6 +29,15 @@ final class PartnerPlace extends Equatable {
   final String phone;
   final String email;
   final bool active;
+  final String descriptionEn;
+  final String descriptionAr;
+
+  /// Opening hours as `HH:mm`; empty when not set.
+  final String opensAt;
+  final String closesAt;
+
+  /// The store takes orders right now (the owner can pause it).
+  final bool acceptsOrders;
 
   bool get isNew => id.isEmpty;
 
@@ -40,5 +54,10 @@ final class PartnerPlace extends Equatable {
     phone,
     email,
     active,
+    descriptionEn,
+    descriptionAr,
+    opensAt,
+    closesAt,
+    acceptsOrders,
   ];
 }

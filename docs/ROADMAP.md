@@ -45,6 +45,34 @@ The customer's tracking screen re-reads every 15 s; staff lists every 15-20 s.
 - [x] List order bug (Supabase `order()` defaults to descending)
 - [x] Text buttons readable on yellow (Create account was invisible)
 
+## Marketplace (stores, customer service, order anything)
+
+Modelled on Talabat/Glovo partner portals and Mrsool's offer flow:
+
+- **Roles:** customer, admin, rider, support (customer service), merchant
+  (store owner or staff). Set by the admin; enforced by RLS and
+  security-definer functions (migrations 0008-0014).
+- **Stores:** an admin adds a partner place (map location, category) and
+  opens its owner account. The owner edits the store (names, description,
+  phone, email, location, hours, taking orders on/off), adds staff, manages
+  products and prices, offers and store promo codes, and accepts or rejects
+  incoming orders. Customers see the store under its category and on its
+  page, add its products to the cart (one store per order), or "order
+  anything" from it.
+- **Order anything:** the customer writes what they want, picks a partner
+  store or any point on the map and an address; riders send prices (items +
+  delivery); the customer accepts one and it becomes an order with chat and
+  live tracking. A delivery promo code cuts the rider's delivery price.
+- **Promo codes:** Hetta's (items or delivery, limits, uses) and store codes
+  (items, that store only). The server applies them in `place_order` /
+  `accept_request_offer`; the cart only previews.
+- **Riders:** accept or reject, optional extra fee the customer approves,
+  live location, chat, directions.
+- **Customer service:** reports with a live thread; support and admins
+  answer and set the status.
+- **Admin:** orders, products, offers, places + owner accounts, promo codes,
+  team (create accounts for any role), activity log, rider totals.
+
 ## Next
 
 1. Pixel pass per screen against the design references, on a signed-in

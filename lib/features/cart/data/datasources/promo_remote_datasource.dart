@@ -1,11 +1,11 @@
 import 'package:hetta/core/errors/exceptions.dart';
 import 'package:hetta/core/supabase/supabase_guard.dart';
+import 'package:hetta/features/cart/domain/entities/promo.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
-/// API contract: GET /promo-codes/{code} → {percentOff}; 404 when invalid.
 abstract interface class PromoRemoteDataSource {
-  /// The discount percentage for [code]. Throws when the code isn't valid.
-  Future<int> percentOff(String code);
+  /// The code's discount. Throws when the code isn't valid.
+  Future<Promo> lookup(String code);
 }
 
 final class PromoSupabaseDataSource implements PromoRemoteDataSource {
@@ -14,14 +14,18 @@ final class PromoSupabaseDataSource implements PromoRemoteDataSource {
   final SupabaseClient _client;
 
   @override
-  Future<int> percentOff(String code) => supabaseGuard(() async {
-    final Object? percent = await _client.rpc(
-      'promo_percent',
+  Future<Promo> lookup(String code) => supabaseGuard(() async {
+    final Object? info = await _client.rpc<Object?>(
+      'promo_info',
       params: {'code': code},
     );
-    if (percent is! int) {
+    if (info is! Map) {
       throw const ServerException('Invalid promo code.', code: 404);
     }
-    return percent;
+    return Promo(
+      percent: int.tryParse('${info['percent']}') ?? 0,
+      onDelivery: info['kind'] == 'delivery',
+      storeId: info['store_id']?.toString(),
+    );
   });
 }

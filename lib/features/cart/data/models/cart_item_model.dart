@@ -13,6 +13,7 @@ abstract final class CartItemModel {
       'priceInPiasters': item.product.priceInPiasters,
       'imageUrl': item.product.imageUrl,
       'categoryId': item.product.categoryId,
+      'storeId': item.product.storeId,
     },
     'size': item.size == null ? null : _optionToJson(item.size!),
     'addOns': [for (final addOn in item.addOns) _optionToJson(addOn)],
@@ -31,6 +32,7 @@ abstract final class CartItemModel {
         priceInPiasters: product['priceInPiasters'] as int? ?? 0,
         imageUrl: '${product['imageUrl'] ?? ''}',
         categoryId: '${product['categoryId'] ?? ''}',
+        storeId: product['storeId'] as String?,
       ),
       size: size is Map
           ? _optionFromJson(Map<String, dynamic>.from(size))

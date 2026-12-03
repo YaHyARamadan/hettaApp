@@ -32,7 +32,12 @@ final class CatalogSupabaseDataSource implements CatalogRemoteDataSource {
     final rows = await _client
         .from('products')
         .select(SupabaseColumns.product(languageCode))
-        .eq('category_id', categoryId)
+        .eq(
+          categoryId.startsWith('store:') ? 'store_id' : 'category_id',
+          categoryId.startsWith('store:')
+              ? categoryId.substring(6)
+              : categoryId,
+        )
         .order('sort', ascending: true);
     return rows.map(ProductModel.fromJson).toList();
   });

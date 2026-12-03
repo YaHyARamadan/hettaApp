@@ -4,6 +4,7 @@ import 'package:hetta/core/supabase/supabase_guard.dart';
 import 'package:hetta/features/admin/domain/entities/activity_entry.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
+import 'package:hetta/features/admin/domain/entities/promo_code.dart';
 import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
 import 'package:hetta/features/admin/domain/entities/team_member.dart';
 import 'package:hetta/shared/data/models/category_model.dart';
@@ -18,12 +19,16 @@ import 'package:supabase_flutter/supabase_flutter.dart'
 abstract interface class AdminRemoteDataSource {
   Future<List<StaffOrder>> getOrders();
   Future<void> setOrderStatus(String orderId, OrderStatus status);
-  Future<List<ManagedProduct>> getProducts();
+  Future<List<ManagedProduct>> getProducts({String? storeId});
   Future<List<Category>> getCategories(String languageCode);
   Future<void> saveProduct(ManagedProduct product);
   Future<void> deleteProduct(String productId);
   Future<String> uploadPicture(Uint8List bytes, {required String extension});
-  Future<List<ManagedOffer>> getOffers();
+  Future<List<ManagedOffer>> getOffers({String? storeId});
+  Future<List<PromoCode>> getPromos({String? storeId});
+  Future<void> savePromo(PromoCode promo);
+  Future<void> deletePromo(String code);
+  Future<void> createStoreOwner(String storeId, NewStaffAccount account);
   Future<void> saveOffer(ManagedOffer offer);
   Future<void> deleteOffer(String offerId);
   Future<List<TeamMember>> getTeam();
@@ -72,31 +77,39 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
       );
 
   @override
-  Future<List<ManagedProduct>> getProducts() => supabaseGuard(() async {
-    final rows = await _client
-        .from('products')
-        .select(
-          'id,category_id,name_en,name_ar,description_en,description_ar,'
-          'price_piasters,original_price_piasters,image_url,is_popular',
-        )
-        .order('category_id', ascending: true)
-        .order('sort', ascending: true);
-    return [
-      for (final json in rows)
-        ManagedProduct(
-          id: '${json['id']}',
-          categoryId: '${json['category_id'] ?? ''}',
-          nameEn: '${json['name_en'] ?? ''}',
-          nameAr: '${json['name_ar'] ?? ''}',
-          descriptionEn: '${json['description_en'] ?? ''}',
-          descriptionAr: '${json['description_ar'] ?? ''}',
-          priceInPiasters: _intOrNull(json['price_piasters']) ?? 0,
-          originalPriceInPiasters: _intOrNull(json['original_price_piasters']),
-          imageUrl: '${json['image_url'] ?? ''}',
-          isPopular: json['is_popular'] == true,
-        ),
-    ];
-  });
+  Future<List<ManagedProduct>> getProducts({String? storeId}) =>
+      supabaseGuard(() async {
+        var query = _client
+            .from('products')
+            .select(
+              'id,category_id,name_en,name_ar,description_en,description_ar,'
+              'price_piasters,original_price_piasters,image_url,is_popular,store_id',
+            );
+        query = storeId == null
+            ? query.isFilter('store_id', null)
+            : query.eq('store_id', storeId);
+        final rows = await query
+            .order('category_id', ascending: true)
+            .order('sort', ascending: true);
+        return [
+          for (final json in rows)
+            ManagedProduct(
+              id: '${json['id']}',
+              categoryId: '${json['category_id'] ?? ''}',
+              nameEn: '${json['name_en'] ?? ''}',
+              nameAr: '${json['name_ar'] ?? ''}',
+              descriptionEn: '${json['description_en'] ?? ''}',
+              descriptionAr: '${json['description_ar'] ?? ''}',
+              priceInPiasters: _intOrNull(json['price_piasters']) ?? 0,
+              originalPriceInPiasters: _intOrNull(
+                json['original_price_piasters'],
+              ),
+              imageUrl: '${json['image_url'] ?? ''}',
+              isPopular: json['is_popular'] == true,
+              storeId: json['store_id']?.toString(),
+            ),
+        ];
+      });
 
   @override
   Future<List<Category>> getCategories(String languageCode) => supabaseGuard(
@@ -123,6 +136,7 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
       'original_price_piasters': product.originalPriceInPiasters,
       'image_url': product.imageUrl,
       'is_popular': product.isPopular,
+      'store_id': product.storeId,
     });
   });
 
@@ -149,24 +163,31 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
       });
 
   @override
-  Future<List<ManagedOffer>> getOffers() => supabaseGuard(() async {
-    final rows = await _client
-        .from('offers')
-        .select('id,title_en,title_ar,subtitle_en,subtitle_ar,image_url,active')
-        .order('sort', ascending: true);
-    return [
-      for (final json in rows)
-        ManagedOffer(
-          id: '${json['id']}',
-          titleEn: '${json['title_en'] ?? ''}',
-          titleAr: '${json['title_ar'] ?? ''}',
-          subtitleEn: '${json['subtitle_en'] ?? ''}',
-          subtitleAr: '${json['subtitle_ar'] ?? ''}',
-          imageUrl: '${json['image_url'] ?? ''}',
-          active: json['active'] == true,
-        ),
-    ];
-  });
+  Future<List<ManagedOffer>> getOffers({String? storeId}) =>
+      supabaseGuard(() async {
+        var query = _client
+            .from('offers')
+            .select(
+              'id,title_en,title_ar,subtitle_en,subtitle_ar,image_url,active,store_id',
+            );
+        query = storeId == null
+            ? query.isFilter('store_id', null)
+            : query.eq('store_id', storeId);
+        final rows = await query.order('sort', ascending: true);
+        return [
+          for (final json in rows)
+            ManagedOffer(
+              id: '${json['id']}',
+              titleEn: '${json['title_en'] ?? ''}',
+              titleAr: '${json['title_ar'] ?? ''}',
+              subtitleEn: '${json['subtitle_en'] ?? ''}',
+              subtitleAr: '${json['subtitle_ar'] ?? ''}',
+              imageUrl: '${json['image_url'] ?? ''}',
+              active: json['active'] == true,
+              storeId: json['store_id']?.toString(),
+            ),
+        ];
+      });
 
   @override
   Future<void> saveOffer(ManagedOffer offer) => supabaseGuard(() async {
@@ -178,12 +199,69 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
       'subtitle_ar': offer.subtitleAr.trim(),
       'image_url': offer.imageUrl,
       'active': offer.active,
+      'store_id': offer.storeId,
     });
   });
 
   @override
   Future<void> deleteOffer(String offerId) =>
       supabaseGuard(() => _client.from('offers').delete().eq('id', offerId));
+
+  @override
+  Future<List<PromoCode>> getPromos({String? storeId}) =>
+      supabaseGuard(() async {
+        var query = _client.from('promo_codes').select();
+        query = storeId == null
+            ? query.isFilter('store_id', null)
+            : query.eq('store_id', storeId);
+        final rows = await query.order('code', ascending: true);
+        return [
+          for (final row in rows)
+            PromoCode(
+              code: '${row['code']}',
+              percentOff: _intOrNull(row['percent_off']) ?? 0,
+              onDelivery: row['kind'] == 'delivery',
+              storeId: row['store_id']?.toString(),
+              expiresAt: DateTime.tryParse('${row['expires_at']}')?.toLocal(),
+              maxUses: _intOrNull(row['max_uses']),
+              used: _intOrNull(row['used']) ?? 0,
+              active: row['active'] == true,
+            ),
+        ];
+      });
+
+  @override
+  Future<void> savePromo(PromoCode promo) => supabaseGuard(
+    () => _client.from('promo_codes').upsert({
+      'code': promo.code,
+      'percent_off': promo.percentOff,
+      'kind': promo.onDelivery ? 'delivery' : 'order',
+      'store_id': promo.storeId,
+      'expires_at': promo.expiresAt?.toUtc().toIso8601String(),
+      'max_uses': promo.maxUses,
+      'active': promo.active,
+    }),
+  );
+
+  @override
+  Future<void> deletePromo(String code) => supabaseGuard(
+    () => _client.from('promo_codes').delete().eq('code', code),
+  );
+
+  @override
+  Future<void> createStoreOwner(String storeId, NewStaffAccount account) =>
+      supabaseGuard(
+        () => _client.rpc<dynamic>(
+          'admin_create_store_owner',
+          params: {
+            'store': storeId,
+            'email': account.email.trim(),
+            'password': account.password,
+            'full_name': account.name.trim(),
+            'phone': account.phone.trim(),
+          },
+        ),
+      );
 
   @override
   Future<List<TeamMember>> getTeam() => supabaseGuard(() async {

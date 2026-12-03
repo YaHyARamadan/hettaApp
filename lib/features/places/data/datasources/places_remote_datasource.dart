@@ -4,9 +4,14 @@ import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 abstract interface class PlacesRemoteDataSource {
-  Future<List<PartnerPlace>> list({String? categoryId});
+  Future<List<PartnerPlace>> list({String? categoryId, String? id});
   Future<void> save(PartnerPlace place);
   Future<void> delete(String placeId);
+}
+
+String _hhmm(Object? value) {
+  final String text = '${value ?? ''}';
+  return text.length >= 5 ? text.substring(0, 5) : '';
 }
 
 final class PlacesSupabaseDataSource implements PlacesRemoteDataSource {
@@ -15,10 +20,11 @@ final class PlacesSupabaseDataSource implements PlacesRemoteDataSource {
   final SupabaseClient _client;
 
   @override
-  Future<List<PartnerPlace>> list({String? categoryId}) =>
+  Future<List<PartnerPlace>> list({String? categoryId, String? id}) =>
       supabaseGuard(() async {
         var query = _client.from('partner_places').select();
         if (categoryId != null) query = query.eq('category_id', categoryId);
+        if (id != null) query = query.eq('id', id);
         final rows = await query.order('name_en', ascending: true);
         return [
           for (final row in rows)
@@ -35,6 +41,11 @@ final class PlacesSupabaseDataSource implements PlacesRemoteDataSource {
               phone: '${row['phone'] ?? ''}',
               email: '${row['email'] ?? ''}',
               active: row['active'] == true,
+              descriptionEn: '${row['description_en'] ?? ''}',
+              descriptionAr: '${row['description_ar'] ?? ''}',
+              opensAt: _hhmm(row['opens_at']),
+              closesAt: _hhmm(row['closes_at']),
+              acceptsOrders: row['accepts_orders'] != false,
             ),
         ];
       });
@@ -51,6 +62,11 @@ final class PlacesSupabaseDataSource implements PlacesRemoteDataSource {
       'phone': place.phone.trim(),
       'email': place.email.trim(),
       'active': place.active,
+      'description_en': place.descriptionEn.trim(),
+      'description_ar': place.descriptionAr.trim(),
+      'opens_at': place.opensAt.isEmpty ? null : place.opensAt,
+      'closes_at': place.closesAt.isEmpty ? null : place.closesAt,
+      'accepts_orders': place.acceptsOrders,
     };
     if (place.isNew) {
       await _client.from('partner_places').insert(row);

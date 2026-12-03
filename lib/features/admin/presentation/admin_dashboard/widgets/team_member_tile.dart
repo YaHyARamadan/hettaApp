@@ -83,6 +83,7 @@ class TeamMemberTile extends StatelessWidget {
                       UserRole.admin => l10n.adminMakeAdmin,
                       UserRole.rider => l10n.adminMakeRider,
                       UserRole.support => l10n.adminMakeSupport,
+                      UserRole.merchant => l10n.roleMerchant,
                       UserRole.customer => l10n.adminRemoveFromTeam,
                     }),
                   ),

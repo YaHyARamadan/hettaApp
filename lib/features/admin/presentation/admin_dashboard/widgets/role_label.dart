@@ -6,5 +6,6 @@ String roleLabel(AppLocalizations l10n, UserRole role) => switch (role) {
   UserRole.admin => l10n.roleAdmin,
   UserRole.rider => l10n.roleRider,
   UserRole.support => l10n.roleSupport,
+  UserRole.merchant => l10n.roleMerchant,
   UserRole.customer => l10n.adminRemoveFromTeam,
 };

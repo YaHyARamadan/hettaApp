@@ -10,6 +10,7 @@ final class ProductModel {
     this.categoryId = '',
     this.originalPriceInPiasters,
     this.rating,
+    this.storeId,
   });
 
   final String id;
@@ -20,6 +21,7 @@ final class ProductModel {
   final String categoryId;
   final int? originalPriceInPiasters;
   final double? rating;
+  final String? storeId;
 
   /// Reads the REST shape (camelCase) and the Supabase row shape
   /// (snake_case), so both backends share one model.
@@ -34,6 +36,7 @@ final class ProductModel {
       json['originalPriceInPiasters'] ?? json['original_price_piasters'],
     ),
     rating: double.tryParse('${json['rating']}'),
+    storeId: (json['storeId'] ?? json['store_id'])?.toString(),
   );
 
   Product toEntity() => Product(
@@ -45,6 +48,7 @@ final class ProductModel {
     categoryId: categoryId,
     originalPriceInPiasters: originalPriceInPiasters,
     rating: rating,
+    storeId: storeId,
   );
 
   static int _int(Object? value) => int.tryParse('${value ?? 0}') ?? 0;

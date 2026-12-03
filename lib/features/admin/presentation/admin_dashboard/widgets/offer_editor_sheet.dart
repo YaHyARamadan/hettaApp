@@ -70,6 +70,7 @@ class _OfferEditorSheetState extends State<OfferEditorSheet> {
             ? 'assets/images/home/offer_pizza.png'
             : _start.imageUrl,
         active: _active,
+        storeId: context.read<AdminOffersCubit>().storeId,
       ),
     );
     if (!mounted) return;

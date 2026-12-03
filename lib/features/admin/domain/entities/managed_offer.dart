@@ -10,6 +10,7 @@ final class ManagedOffer extends Equatable {
     this.subtitleAr = '',
     this.imageUrl = '',
     this.active = true,
+    this.storeId,
   });
 
   final String id;
@@ -19,6 +20,7 @@ final class ManagedOffer extends Equatable {
   final String subtitleAr;
   final String imageUrl;
   final bool active;
+  final String? storeId;
 
   bool get isNew => id.isEmpty;
 
@@ -31,5 +33,6 @@ final class ManagedOffer extends Equatable {
     subtitleAr,
     imageUrl,
     active,
+    storeId,
   ];
 }

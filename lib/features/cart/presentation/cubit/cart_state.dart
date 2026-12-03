@@ -1,3 +1,4 @@
+import 'package:hetta/features/cart/domain/entities/promo.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
 import 'package:hetta/features/cart/domain/entities/cart_summary.dart';
@@ -9,14 +10,14 @@ final class CartState extends Equatable {
   const CartState({
     this.items = const [],
     this.promoCode,
-    this.promoPercent = 0,
+    this.promo = Promo.none,
     this.promoStatus = PromoStatus.none,
     this.pricing = Pricing.none,
   });
 
   final List<CartItem> items;
   final String? promoCode;
-  final int promoPercent;
+  final Promo promo;
   final PromoStatus promoStatus;
   final Pricing pricing;
 
@@ -26,28 +27,22 @@ final class CartState extends Equatable {
       items.fold(0, (int sum, CartItem item) => sum + item.quantity);
 
   CartSummary get summary =>
-      CartSummary.of(items, pricing: pricing, promoPercent: promoPercent);
+      CartSummary.of(items, pricing: pricing, promo: promo);
 
   CartState copyWith({
     List<CartItem>? items,
     String? promoCode,
-    int? promoPercent,
+    Promo? promo,
     PromoStatus? promoStatus,
     Pricing? pricing,
   }) => CartState(
     items: items ?? this.items,
     promoCode: promoCode ?? this.promoCode,
-    promoPercent: promoPercent ?? this.promoPercent,
+    promo: promo ?? this.promo,
     promoStatus: promoStatus ?? this.promoStatus,
     pricing: pricing ?? this.pricing,
   );
 
   @override
-  List<Object?> get props => [
-    items,
-    promoCode,
-    promoPercent,
-    promoStatus,
-    pricing,
-  ];
+  List<Object?> get props => [items, promoCode, promo, promoStatus, pricing];
 }
