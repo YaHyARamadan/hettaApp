@@ -4,14 +4,14 @@
 
 -- ───────────── Categories
 update public.categories set image_url = 'assets/images/products/burger.png' where id = 'food';
-update public.categories set image_url = 'assets/images/products/basket.png' where id = 'groceries';
-update public.categories set image_url = 'assets/images/products/drink.png' where id = 'drinks';
-update public.categories set image_url = 'assets/images/products/essentials.png' where id = 'essentials';
+update public.categories set image_url = 'assets/images/products/grocery_bag.png' where id = 'groceries';
+update public.categories set image_url = 'assets/images/products/orange_soda.png' where id = 'drinks';
+update public.categories set image_url = 'assets/images/products/milk.png' where id = 'essentials';
 
 insert into public.categories (id, name_en, name_ar, image_url, sort) values
-  ('pizza', 'Pizza', 'بيتزا', 'assets/images/products/pizza_slice.png', 5),
-  ('chicken', 'Chicken', 'فراخ', 'assets/images/products/chicken_bucket.png', 6),
-  ('sweets', 'Sweets', 'حلويات', 'assets/images/products/cake.png', 7),
+  ('pizza', 'Pizza', 'بيتزا', 'assets/images/products/pizza.png', 5),
+  ('chicken', 'Chicken', 'فراخ', 'assets/images/products/sandwich.png', 6),
+  ('sweets', 'Sweets', 'حلويات', 'assets/images/products/donuts.png', 7),
   ('fruits', 'Fruits', 'فاكهة', 'assets/images/products/fruits.png', 8),
   ('snacks', 'Snacks', 'سناكس', 'assets/images/products/chips.png', 9)
 on conflict (id) do nothing;
@@ -19,7 +19,7 @@ on conflict (id) do nothing;
 -- ───────────── Pictures for the products that exist
 update public.products set image_url = 'assets/images/products/burger.png' where id = 'classic-burger';
 update public.products set image_url = 'assets/images/products/pizza.png' where id = 'margherita-pizza';
-update public.products set image_url = 'assets/images/products/chicken_bucket.png' where id = 'fried-chicken-bucket';
+update public.products set image_url = 'assets/images/products/sandwich.png' where id = 'fried-chicken-bucket';
 update public.products set image_url = 'assets/images/products/sandwich.png' where id = 'chicken-sandwich';
 update public.products set image_url = 'assets/images/products/fries.png' where id = 'french-fries';
 update public.products set image_url = 'assets/images/products/cola.png' where id = 'coca-cola';
@@ -35,13 +35,13 @@ insert into public.products
    17000, 'assets/images/products/pizza.png', 4.7, false, 1),
   ('pizza-slice', 'pizza', 'Pizza Slice', 'شريحة بيتزا',
    'One hot slice, ready now.', 'شريحة سخنة وجاهزة.',
-   4500, 'assets/images/products/pizza_slice.png', 4.5, false, 2),
+   4500, 'assets/images/products/pizza.png', 4.5, false, 2),
   ('chicken-bucket-large', 'chicken', 'Family Chicken Bucket', 'باكت فراخ عائلي',
    'Twelve golden pieces for the family.', 'اتناشر قطعة دهبي للعيلة.',
-   24000, 'assets/images/products/chicken_bucket.png', 4.8, false, 1),
+   24000, 'assets/images/products/sandwich.png', 4.8, false, 1),
   ('chocolate-cake', 'sweets', 'Chocolate Cake', 'تورتة شوكولاتة',
    'A rich slice with a cherry on top.', 'شريحة غنية بالشوكولاتة وعليها كرزة.',
-   6500, 'assets/images/products/cake.png', 4.9, true, 1),
+   6500, 'assets/images/products/donuts.png', 4.9, true, 1),
   ('donuts', 'sweets', 'Fresh Donuts', 'دوناتس فريش',
    'Three glazed donuts.', 'تلات دوناتس بالجلازور.',
    5500, 'assets/images/products/donuts.png', 4.6, false, 2),
@@ -56,7 +56,7 @@ insert into public.products
    1500, 'assets/images/products/chips.png', 4.4, true, 1),
   ('iced-coffee', 'drinks', 'Iced Coffee', 'آيس كوفي',
    'Cold coffee over ice.', 'قهوة ساقعة على تلج.',
-   3500, 'assets/images/products/drink.png', 4.6, true, 2),
+   3500, 'assets/images/products/orange_soda.png', 4.6, true, 2),
   ('orange-soda', 'drinks', 'Orange Soda', 'مشروب برتقال',
    'Ice-cold can.', 'كانز ساقع.',
    1500, 'assets/images/products/orange_soda.png', null, false, 3),
@@ -65,7 +65,7 @@ insert into public.products
    25000, 'assets/images/products/grocery_bag.png', null, false, 3),
   ('paper-towels', 'essentials', 'Paper Towels', 'مناديل مطبخ',
    'A roll of kitchen towels.', 'رول مناديل للمطبخ.',
-   4500, 'assets/images/products/essentials.png', null, false, 1)
+   4500, 'assets/images/products/milk.png', null, false, 1)
 on conflict (id) do nothing;
 
 -- ───────────── Offers
