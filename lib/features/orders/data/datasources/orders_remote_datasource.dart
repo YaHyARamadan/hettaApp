@@ -179,14 +179,14 @@ final class OrdersMockDataSource implements OrdersRemoteDataSource {
     OrderLine(
       productId: 'classic-burger',
       name: 'Classic Burger',
-      imageUrl: '',
+      imageUrl: 'assets/images/products/burger.png',
       quantity: 1,
       unitPriceInPiasters: 12000,
     ),
     OrderLine(
       productId: 'margherita-pizza',
       name: 'Margherita Pizza',
-      imageUrl: 'assets/images/home/offer_pizza.png',
+      imageUrl: 'assets/images/products/pizza.png',
       quantity: 1,
       unitPriceInPiasters: 15000,
     ),

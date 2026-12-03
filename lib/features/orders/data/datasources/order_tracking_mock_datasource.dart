@@ -30,22 +30,22 @@ final class OrderTrackingMockDataSource
         OrderItemModel(
           id: 'burger',
           name: isArabic ? 'برجر كلاسيك' : 'Classic Burger',
-          imageUrl: '',
+          imageUrl: 'assets/images/products/burger.png',
         ),
         OrderItemModel(
           id: 'fries',
           name: isArabic ? 'بطاطس' : 'French Fries',
-          imageUrl: '',
+          imageUrl: 'assets/images/products/chips.png',
         ),
         OrderItemModel(
           id: 'cola',
           name: isArabic ? 'كوكا كولا' : 'Coca Cola',
-          imageUrl: '',
+          imageUrl: 'assets/images/products/cola.png',
         ),
         OrderItemModel(
           id: 'pizza',
           name: isArabic ? 'بيتزا مارجريتا' : 'Margherita Pizza',
-          imageUrl: '',
+          imageUrl: 'assets/images/products/pizza.png',
         ),
       ],
     );
