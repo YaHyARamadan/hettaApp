@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hetta/features/addresses/domain/entities/geo_point.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 
 /// A named place on the map: what the reverse geocoder returns for a point,
 /// or what a search suggests.

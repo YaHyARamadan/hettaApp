@@ -44,6 +44,13 @@ abstract final class AppTheme {
         textStyle: const TextStyle(fontWeight: FontWeight.w700),
       ),
     ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.onSurface,
+        side: const BorderSide(color: AppColors.onSurface),
+        textStyle: const TextStyle(fontWeight: FontWeight.w700),
+      ),
+    ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.onSurface,

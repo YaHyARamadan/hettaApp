@@ -54,6 +54,21 @@ class StaffOrderDetails extends StatelessWidget {
               Expanded(child: Text(order.addressText)),
             ],
           ),
+        if (order.hasPickup)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(AppIcons.storefront, size: 16),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l10n.staffBuyFrom(
+                    order.pickupLabel.isEmpty ? '—' : order.pickupLabel,
+                  ),
+                ),
+              ),
+            ],
+          ),
         const SizedBox(height: 8),
         Row(
           children: [

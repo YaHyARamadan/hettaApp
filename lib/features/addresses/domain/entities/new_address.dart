@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:hetta/features/addresses/domain/entities/address.dart';
-import 'package:hetta/features/addresses/domain/entities/geo_point.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 
 /// An address the user is adding, before the backend gives it an id.
 final class NewAddress extends Equatable {

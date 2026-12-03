@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/addresses/domain/entities/address.dart';
 import 'package:hetta/features/payment/domain/entities/payment_method.dart';
+import 'package:hetta/shared/domain/entities/pickup_point.dart';
 
 sealed class CheckoutState extends Equatable {
   const CheckoutState();
@@ -34,6 +35,7 @@ final class CheckoutReady extends CheckoutState {
     this.isPlacing = false,
     this.placedOrderId,
     this.placeFailure,
+    this.pickup,
   });
 
   final List<Address> addresses;
@@ -43,6 +45,9 @@ final class CheckoutReady extends CheckoutState {
   final bool isPlacing;
   final String? placedOrderId;
   final Failure? placeFailure;
+
+  /// A shop the customer wants the order bought from, if they chose one.
+  final PickupPoint? pickup;
 
   Address? get selectedAddress =>
       addresses.where((a) => a.id == selectedAddressId).firstOrNull;
@@ -56,6 +61,8 @@ final class CheckoutReady extends CheckoutState {
     bool? isPlacing,
     String? placedOrderId,
     Failure? placeFailure,
+    PickupPoint? pickup,
+    bool clearPickup = false,
   }) => CheckoutReady(
     addresses: addresses,
     methods: methods,
@@ -64,6 +71,7 @@ final class CheckoutReady extends CheckoutState {
     isPlacing: isPlacing ?? this.isPlacing,
     placedOrderId: placedOrderId,
     placeFailure: placeFailure,
+    pickup: clearPickup ? null : pickup ?? this.pickup,
   );
 
   @override
@@ -75,5 +83,6 @@ final class CheckoutReady extends CheckoutState {
     isPlacing,
     placedOrderId,
     placeFailure,
+    pickup,
   ];
 }

@@ -7,6 +7,7 @@ import 'package:hetta/features/checkout/domain/usecases/place_order_usecase.dart
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_state.dart';
 import 'package:hetta/features/payment/domain/entities/payment_method.dart';
 import 'package:hetta/features/payment/domain/usecases/payment_usecases.dart';
+import 'package:hetta/shared/domain/entities/pickup_point.dart';
 
 /// ViewModel for checkout: delivery address, payment method and placing the
 /// order. The cart's lines come from CartCubit through the screen.
@@ -69,6 +70,13 @@ final class CheckoutCubit extends Cubit<CheckoutState> {
     }
   }
 
+  /// Sets (or with null clears) the shop to buy the order from.
+  void setPickup(PickupPoint? pickup) {
+    if (state case final CheckoutReady ready when !ready.isPlacing) {
+      emit(ready.copyWith(pickup: pickup, clearPickup: pickup == null));
+    }
+  }
+
   Future<void> placeOrder(List<CartItem> items, {String? promoCode}) async {
     final CheckoutState current = state;
     if (current is! CheckoutReady || !current.canPlace || items.isEmpty) {
@@ -81,6 +89,7 @@ final class CheckoutCubit extends Cubit<CheckoutState> {
         addressId: current.selectedAddressId!,
         paymentMethodId: current.selectedMethodId!,
         promoCode: promoCode,
+        pickup: current.pickup,
       ),
     );
     if (isClosed) return;

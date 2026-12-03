@@ -4,7 +4,7 @@ import 'package:hetta/core/errors/guard_request.dart';
 import 'package:hetta/features/addresses/data/datasources/device_location_datasource.dart';
 import 'package:hetta/features/addresses/data/datasources/geocoding_datasource.dart';
 import 'package:hetta/features/addresses/data/models/place_model.dart';
-import 'package:hetta/features/addresses/domain/entities/geo_point.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/features/addresses/domain/entities/place.dart';
 import 'package:hetta/features/addresses/domain/repositories/location_repository.dart';
 

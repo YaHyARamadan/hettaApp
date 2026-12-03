@@ -3,3 +3,4 @@
 library;
 
 export 'presentation/addresses/widgets/address_type_icon.dart';
+export 'presentation/pick_place/pick_place_screen.dart';

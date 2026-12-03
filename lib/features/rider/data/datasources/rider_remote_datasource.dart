@@ -7,6 +7,7 @@ abstract interface class RiderRemoteDataSource {
   Future<List<StaffOrder>> getOrders();
   Future<void> claim(String orderId);
   Future<void> updateStatus(String orderId, String status);
+  Future<void> shareLocation(double latitude, double longitude);
 }
 
 final class RiderSupabaseDataSource implements RiderRemoteDataSource {
@@ -42,4 +43,13 @@ final class RiderSupabaseDataSource implements RiderRemoteDataSource {
       params: {'order_id': int.tryParse(orderId) ?? -1, 'new_status': status},
     ),
   );
+
+  @override
+  Future<void> shareLocation(double latitude, double longitude) =>
+      supabaseGuard(
+        () => _client.rpc<void>(
+          'rider_update_location',
+          params: {'lat': latitude, 'lng': longitude},
+        ),
+      );
 }

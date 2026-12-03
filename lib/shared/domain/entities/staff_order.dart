@@ -19,6 +19,9 @@ final class StaffOrder extends Equatable {
     this.riderName = '',
     this.hasRider = false,
     this.assignedToMe = false,
+    this.pickupLatitude,
+    this.pickupLongitude,
+    this.pickupLabel = '',
   });
 
   final String id;
@@ -38,6 +41,13 @@ final class StaffOrder extends Equatable {
   /// True when the signed-in rider carries this order.
   final bool assignedToMe;
 
+  /// Where the customer asked the order to be bought, when they did.
+  final double? pickupLatitude;
+  final double? pickupLongitude;
+  final String pickupLabel;
+
+  bool get hasPickup => pickupLatitude != null && pickupLongitude != null;
+
   bool get hasLocation => latitude != null && longitude != null;
 
   @override
@@ -56,5 +66,8 @@ final class StaffOrder extends Equatable {
     riderName,
     hasRider,
     assignedToMe,
+    pickupLatitude,
+    pickupLongitude,
+    pickupLabel,
   ];
 }

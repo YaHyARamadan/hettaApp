@@ -11,6 +11,7 @@ import 'package:hetta/features/rider/domain/repositories/rider_repository.dart';
 import 'package:hetta/features/rider/domain/usecases/rider_usecases.dart';
 import 'package:hetta/features/rider/presentation/rider_home/cubit/rider_orders_cubit.dart';
 import 'package:hetta/shared/data/models/staff_order_model.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/shared/domain/entities/staff_order.dart';
 import 'package:hetta/shared/domain/entities/user_role.dart';
@@ -79,6 +80,10 @@ final class _Rider implements RiderRepository {
     orders[orderId] = _order(orderId, OrderStatus.onTheWay, mine: true);
     return const Right(unit);
   }
+
+  @override
+  Future<Either<Failure, Unit>> shareLocation(GeoPoint point) async =>
+      const Right(unit);
 
   @override
   Future<Either<Failure, Unit>> deliver(String orderId) async {

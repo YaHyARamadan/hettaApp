@@ -1285,5 +1285,46 @@
         "type": "int"
       }
     }
+  },
+  "riderDirectionsToShop": "الاتجاهات للمحل",
+  "@riderDirectionsToShop": {
+    "description": "riderDirectionsToShop"
+  },
+  "trackingMapLive": "مباشر: المندوب على الخريطة",
+  "@trackingMapLive": {
+    "description": "trackingMapLive"
+  },
+  "trackingMapWaiting": "طلبك على الخريطة",
+  "@trackingMapWaiting": {
+    "description": "trackingMapWaiting"
+  },
+  "checkoutBuyFrom": "اشتري من مكان معيّن (اختياري)",
+  "@checkoutBuyFrom": {
+    "description": "checkoutBuyFrom"
+  },
+  "checkoutBuyFromHint": "حدد محل على الخريطة والمندوب يشتري منه",
+  "@checkoutBuyFromHint": {
+    "description": "checkoutBuyFromHint"
+  },
+  "checkoutBuyFromClear": "شيل المكان",
+  "@checkoutBuyFromClear": {
+    "description": "checkoutBuyFromClear"
+  },
+  "pickPlaceHint": "حرّك الخريطة لحد ما الدبوس يبقى على المحل",
+  "@pickPlaceHint": {
+    "description": "pickPlaceHint"
+  },
+  "pickPlaceConfirm": "اشتري من هنا",
+  "@pickPlaceConfirm": {
+    "description": "pickPlaceConfirm"
+  },
+  "staffBuyFrom": "يشتري من: {place}",
+  "@staffBuyFrom": {
+    "description": "staffBuyFrom",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

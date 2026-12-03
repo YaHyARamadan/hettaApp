@@ -24,6 +24,9 @@ abstract final class StaffOrderModel {
       riderName: '${json['rider_name'] ?? ''}',
       hasRider: riderId.isNotEmpty,
       assignedToMe: myId != null && riderId == myId,
+      pickupLatitude: (json['pickup_lat'] as num?)?.toDouble(),
+      pickupLongitude: (json['pickup_lng'] as num?)?.toDouble(),
+      pickupLabel: '${json['pickup_label'] ?? ''}',
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:hetta/features/addresses/domain/entities/geo_point.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/features/addresses/domain/entities/place.dart';
 
 /// A place as the geocoder returns it (OpenStreetMap Nominatim, jsonv2).

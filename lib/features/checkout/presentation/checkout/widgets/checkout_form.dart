@@ -10,6 +10,7 @@ import 'package:hetta/features/checkout/presentation/checkout/widgets/address_pi
 import 'package:hetta/features/checkout/presentation/checkout/widgets/delivery_address_card.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/delivery_time_card.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/order_summary_card.dart';
+import 'package:hetta/features/checkout/presentation/checkout/widgets/pickup_place_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Address, delivery time, payment method and the order summary.
@@ -36,6 +37,8 @@ class CheckoutForm extends StatelessWidget {
                   onSelected: cubit.selectAddress,
                 ),
         ),
+        const SizedBox(height: 12),
+        PickupPlaceCard(pickup: state.pickup, onChanged: cubit.setPickup),
         const SizedBox(height: 12),
         const DeliveryTimeCard(),
         const SizedBox(height: 16),

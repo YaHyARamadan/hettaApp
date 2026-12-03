@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/addresses/domain/entities/address.dart';
-import 'package:hetta/features/addresses/domain/entities/geo_point.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/features/addresses/domain/entities/new_address.dart';
 import 'package:hetta/features/addresses/domain/entities/place.dart';
 import 'package:hetta/features/addresses/domain/usecases/add_address_usecase.dart';

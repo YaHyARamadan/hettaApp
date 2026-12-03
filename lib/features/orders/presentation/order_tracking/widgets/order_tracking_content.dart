@@ -8,6 +8,7 @@ import 'package:hetta/features/orders/presentation/order_tracking/widgets/delive
 import 'package:hetta/features/orders/presentation/order_tracking/widgets/order_details_card.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/widgets/rider_card.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/widgets/tracking_hero.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/tracking_map_card.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/widgets/tracking_timeline.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,7 +33,13 @@ class OrderTrackingContent extends StatelessWidget {
     children: [
       TrackingTimeline(status: tracking.status),
       const SizedBox(height: 8),
-      const TrackingHero(),
+      if (tracking.map.isEmpty)
+        const TrackingHero()
+      else ...[
+        const SizedBox(height: 8),
+        TrackingMapCard(map: tracking.map),
+        const SizedBox(height: 12),
+      ],
       DeliveryEstimateCard(
         etaMinutes: tracking.etaMinutes,
         delivered: tracking.status == OrderStatus.delivered,

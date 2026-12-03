@@ -40,6 +40,17 @@ final class CheckoutSupabaseDataSource implements CheckoutRemoteDataSource {
             'promo_code': request.promoCode,
           },
         );
+        if (request.pickup case final pickup?) {
+          await _client.rpc<void>(
+            'set_order_pickup',
+            params: {
+              'order_id': int.tryParse('$orderId') ?? -1,
+              'lat': pickup.point.latitude,
+              'lng': pickup.point.longitude,
+              'label': pickup.label,
+            },
+          );
+        }
         return '$orderId';
       });
 }

@@ -80,6 +80,20 @@ class RiderOrderActions extends StatelessWidget {
             ),
           ],
         ),
+        if (order.hasPickup && !onTheWay && !done) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => _open(
+              context,
+              ExternalLinks.directions(
+                latitude: order.pickupLatitude,
+                longitude: order.pickupLongitude,
+              ),
+            ),
+            icon: const Icon(AppIcons.storefront),
+            label: Text(l10n.riderDirectionsToShop),
+          ),
+        ],
         if (!done) ...[
           const SizedBox(height: 8),
           AppButton(

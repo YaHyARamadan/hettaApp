@@ -2,6 +2,8 @@ import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/data/models/order_item_model.dart';
 import 'package:hetta/features/orders/data/models/rider_model.dart';
 import 'package:hetta/features/orders/domain/entities/order_tracking.dart';
+import 'package:hetta/features/orders/domain/entities/tracking_map.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 
 final class OrderTrackingModel {
   const OrderTrackingModel({
@@ -10,6 +12,7 @@ final class OrderTrackingModel {
     required this.etaMinutes,
     required this.rider,
     required this.items,
+    this.map = const TrackingMap(),
   });
 
   final String orderId;
@@ -17,6 +20,25 @@ final class OrderTrackingModel {
   final int etaMinutes;
   final RiderModel? rider;
   final List<OrderItemModel> items;
+  final TrackingMap map;
+
+  /// Reads a row of the `order_live_map` function.
+  static TrackingMap mapFromJson(Map<String, dynamic>? row) {
+    GeoPoint? point(String lat, String lng) {
+      final num? a = row?[lat] as num?;
+      final num? b = row?[lng] as num?;
+      return a == null || b == null
+          ? null
+          : GeoPoint(a.toDouble(), b.toDouble());
+    }
+
+    return TrackingMap(
+      destination: point('dest_lat', 'dest_lng'),
+      pickup: point('pickup_lat', 'pickup_lng'),
+      pickupLabel: '${row?['pickup_label'] ?? ''}',
+      rider: point('rider_lat', 'rider_lng'),
+    );
+  }
 
   factory OrderTrackingModel.fromJson(Map<String, dynamic> json) {
     final Object? rider = json['rider'];
@@ -43,5 +65,6 @@ final class OrderTrackingModel {
     etaMinutes: etaMinutes,
     rider: rider?.toEntity(),
     items: [for (final item in items) item.toEntity()],
+    map: map,
   );
 }

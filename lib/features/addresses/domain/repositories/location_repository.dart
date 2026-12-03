@@ -1,6 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
-import 'package:hetta/features/addresses/domain/entities/geo_point.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/features/addresses/domain/entities/place.dart';
 
 /// The device location and place lookup behind the address map.

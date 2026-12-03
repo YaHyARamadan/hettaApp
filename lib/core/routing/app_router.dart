@@ -9,6 +9,7 @@ import 'package:hetta/features/admin/presentation/product_editor/product_editor_
 import 'package:hetta/features/rider/presentation/rider_home/rider_home_screen.dart';
 import 'package:hetta/features/addresses/presentation/add_address/add_address_screen.dart';
 import 'package:hetta/features/addresses/presentation/addresses/addresses_screen.dart';
+import 'package:hetta/features/addresses/presentation/pick_place/pick_place_screen.dart';
 import 'package:hetta/features/auth/presentation/forgot_password/forgot_password_screen.dart';
 import 'package:hetta/features/auth/presentation/login/login_screen.dart';
 import 'package:hetta/features/auth/presentation/reset_password/reset_password_screen.dart';
@@ -126,6 +127,11 @@ GoRouter createAppRouter(
       name: RouteNames.adminProduct,
       builder: (context, state) =>
           ProductEditorScreen(product: state.extra as ManagedProduct?),
+    ),
+    GoRoute(
+      path: '/pick-place',
+      name: RouteNames.pickPlace,
+      builder: (context, state) => const PickPlaceScreen(),
     ),
     GoRoute(
       path: '/rider',

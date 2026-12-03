@@ -632,5 +632,46 @@
         "type": "int"
       }
     }
+  },
+  "riderDirectionsToShop": "Directions to the shop",
+  "@riderDirectionsToShop": {
+    "description": "riderDirectionsToShop"
+  },
+  "trackingMapLive": "Live: your rider on the map",
+  "@trackingMapLive": {
+    "description": "trackingMapLive"
+  },
+  "trackingMapWaiting": "Your order on the map",
+  "@trackingMapWaiting": {
+    "description": "trackingMapWaiting"
+  },
+  "checkoutBuyFrom": "Buy from a specific place (optional)",
+  "@checkoutBuyFrom": {
+    "description": "checkoutBuyFrom"
+  },
+  "checkoutBuyFromHint": "Pick a shop on the map and the rider buys from it",
+  "@checkoutBuyFromHint": {
+    "description": "checkoutBuyFromHint"
+  },
+  "checkoutBuyFromClear": "Remove the place",
+  "@checkoutBuyFromClear": {
+    "description": "checkoutBuyFromClear"
+  },
+  "pickPlaceHint": "Move the map to put the pin on the shop",
+  "@pickPlaceHint": {
+    "description": "pickPlaceHint"
+  },
+  "pickPlaceConfirm": "Buy from here",
+  "@pickPlaceConfirm": {
+    "description": "pickPlaceConfirm"
+  },
+  "staffBuyFrom": "Buy from: {place}",
+  "@staffBuyFrom": {
+    "description": "staffBuyFrom",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -27,6 +27,10 @@ final class OrderTrackingSupabaseDataSource
         .maybeSingle();
     if (row == null) throw ServerException('Order $orderId not found.');
 
+    final List<dynamic> mapRows = await _client.rpc<List<dynamic>>(
+      'order_live_map',
+      params: {'order_id': int.tryParse(orderId) ?? -1},
+    );
     final Object? riderName = row['rider_name'];
     final List<dynamic> items = row['order_items'] as List<dynamic>? ?? [];
     return OrderTrackingModel(
@@ -41,6 +45,11 @@ final class OrderTrackingSupabaseDataSource
               phone: '${row['rider_phone'] ?? ''}',
               imageUrl: '${row['rider_image_url'] ?? ''}',
             ),
+      map: OrderTrackingModel.mapFromJson(
+        mapRows.isEmpty
+            ? null
+            : Map<String, dynamic>.from(mapRows.first as Map),
+      ),
       items: [
         for (final Object? item in items)
           if (item is Map)

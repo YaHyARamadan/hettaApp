@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/rider/domain/repositories/rider_repository.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/shared/domain/entities/staff_order.dart';
 
 class GetRiderOrdersUseCase {
@@ -36,4 +37,13 @@ class DeliverOrderUseCase {
 
   Future<Either<Failure, Unit>> call(String orderId) =>
       _repository.deliver(orderId);
+}
+
+class ShareRiderLocationUseCase {
+  const ShareRiderLocationUseCase(this._repository);
+
+  final RiderRepository _repository;
+
+  Future<Either<Failure, Unit>> call(GeoPoint point) =>
+      _repository.shareLocation(point);
 }
