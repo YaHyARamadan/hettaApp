@@ -131,3 +131,30 @@ These cannot be built or verified from code alone:
   preparing -> on the way -> delivered. Plan: a small admin view, or the
   Supabase dashboard, backed by a status-transition function and Realtime so
   the tracking screen updates live.
+
+## 5. Status (checklist)
+
+Done
+- [x] Every mock and the REST fake backend removed from `lib/`; Supabase only
+- [x] Test fakes in `test/fakes`, one seam in `test/helpers/test_dependencies.dart`
+- [x] Architecture test: layers, one widget per file, no mock in `lib/`
+- [x] Cash only (card/wallet inactive in the database)
+- [x] Delivery fee, free-delivery threshold, ETA, support contacts from `app_settings`
+- [x] No invented rider; "assigning a rider" until the shop assigns one
+- [x] Admin-only `set_order_status`, customer `cancel_order`, `set_default_address`
+- [x] HETTA Plus from `profiles.is_plus` (free delivery in `place_order`)
+- [x] Change password, profile photo (Storage), About, Help and support, call rider
+- [x] Addresses: map picker, set default, delete
+- [x] Search adds to cart; fake filter and "add card" removed
+- [x] Release config: `com.hetta.app`, key.properties signing, shrink, icon
+
+Next
+- [ ] Apply migration 0006 (catalog content) and add the new product pictures
+- [ ] Order tracking: live status (Realtime) instead of a one-time read
+- [ ] Orders screen: clear-history action, status badges, per-order picture
+- [ ] Pixel pass on each of the 15 screens against the designs
+- [ ] Order cancel button in order details
+- [ ] Notifications read state
+- [ ] Forgot password (needs SMTP with a code template), Google sign-in (needs
+      an OAuth client), push (Firebase), card and wallet payment (provider)
+
