@@ -1,3 +1,6 @@
+import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +14,7 @@ class HomeHeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
       child: SizedBox(
@@ -33,6 +37,35 @@ class HomeHeroSection extends StatelessWidget {
                     alignment: Alignment.bottomCenter,
                   ),
                 ),
+              ),
+            ),
+            PositionedDirectional(
+              start: 0,
+              top: 20,
+              width: 180,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.homeHeroLine1,
+                    style: AppTextStyles.headline,
+                  ),
+                  Text(
+                    l10n.homeHeroLine2,
+                    style: AppTextStyles.headline.copyWith(
+                      color: AppColors.accent,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Container(
+                    width: 64,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ],
               ),
             ),
             PositionedDirectional(
