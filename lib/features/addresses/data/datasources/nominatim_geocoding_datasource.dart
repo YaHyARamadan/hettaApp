@@ -15,6 +15,9 @@ final class NominatimGeocodingDataSource implements GeocodingDataSource {
               baseUrl: 'https://nominatim.openstreetmap.org',
               connectTimeout: const Duration(seconds: 10),
               receiveTimeout: const Duration(seconds: 10),
+              // Nominatim refuses requests without an app-specific agent
+              // (Dart's default one is blocked).
+              headers: {'User-Agent': 'HettaApp/1.0 (com.hetta.app)'},
             ),
           );
 

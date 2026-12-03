@@ -1,12 +1,10 @@
 import 'package:hetta/features/cart/cart.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
-import 'package:hetta/core/theme/app_colors.dart';
-import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
 import 'package:hetta/features/home/domain/entities/home_content.dart';
+import 'package:hetta/features/home/presentation/home/widgets/home_location_chip.dart';
+import 'package:hetta/features/home/presentation/home/widgets/home_notifications_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -53,74 +51,9 @@ class HomeHeader extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Semantics(
-                button: true,
-                label: l10n.homeLocationLabel,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(22),
-                  onTap: () {},
-                  child: Container(
-                    constraints: const BoxConstraints(maxWidth: 170),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceCream.withValues(alpha: 0.9),
-                      borderRadius: BorderRadius.circular(22),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(AppIcons.location, size: 18),
-                        const SizedBox(width: 4),
-                        Flexible(
-                          child: Text(
-                            city,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.caption.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        const Icon(AppIcons.chevronDown, size: 18),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+              HomeLocationChip(city: city),
               const CartIconButton(),
-              Semantics(
-                button: true,
-                label: l10n.homeNotificationsLabel,
-                child: InkWell(
-                  onTap: () => context.pushNamed(RouteNames.notifications),
-                  borderRadius: BorderRadius.circular(24),
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.all(4),
-                        child: Icon(AppIcons.notification, size: 26),
-                      ),
-                      if (unread)
-                        PositionedDirectional(
-                          top: 1,
-                          end: 1,
-                          child: Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: AppColors.accent,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+              HomeNotificationsButton(unread: unread),
             ],
           ),
         ],

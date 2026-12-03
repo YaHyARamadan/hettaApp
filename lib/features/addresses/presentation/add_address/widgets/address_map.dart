@@ -20,7 +20,10 @@ class AddressMap extends StatefulWidget {
 
 class _AddressMapState extends State<AddressMap> {
   static const double _zoom = 16;
-  static const String _tiles = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  // CARTO's Voyager tiles (OpenStreetMap data). The OSM tile servers block
+  // app traffic, so they are not used directly.
+  static const String _tiles =
+      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
 
   final MapController _controller = MapController();
 
@@ -75,6 +78,8 @@ class _AddressMapState extends State<AddressMap> {
               children: [
                 TileLayer(
                   urlTemplate: _tiles,
+                  subdomains: const ['a', 'b', 'c', 'd'],
+                  retinaMode: RetinaMode.isHighDensity(context),
                   userAgentPackageName: 'com.hetta.app',
                   // A failed tile must not break the screen.
                   errorTileCallback: (tile, error, stackTrace) {},

@@ -14,7 +14,7 @@ class MapAttribution extends StatelessWidget {
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       child: Text(
-        '© OpenStreetMap contributors',
+        '© OpenStreetMap contributors © CARTO',
         style: AppTextStyles.caption.copyWith(fontSize: 10),
       ),
     ),
