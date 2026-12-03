@@ -149,7 +149,7 @@ Done
 - [x] Release config: `com.hetta.app`, key.properties signing, shrink, icon
 
 Next
-- [ ] Apply migration 0006 (catalog content) and add the new product pictures
+- [x] Migration 0006 applied (9 categories, 20 products, pictures)
 - [ ] Order tracking: live status (Realtime) instead of a one-time read
 - [ ] Orders screen: clear-history action, status badges, per-order picture
 - [ ] Pixel pass on each of the 15 screens against the designs
