@@ -151,7 +151,7 @@ Done
 Next
 - [x] Migration 0006 applied (9 categories, 20 products, pictures)
 - [x] Order tracking refreshes every 15 s while active
-- [ ] Orders screen: clear-history action, status badges, per-order picture
+- [x] Orders: clear history (migration 0007), picture per order, status badges
 - [ ] Pixel pass on each of the 15 screens against the designs
 - [x] Order cancel button (pending or preparing)
 - [ ] Notifications read state

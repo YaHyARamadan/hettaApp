@@ -32,6 +32,14 @@ class RateOrderUseCase {
       _repository.rateOrder(orderId, stars);
 }
 
+class ClearOrderHistoryUseCase {
+  const ClearOrderHistoryUseCase(this._repository);
+
+  final OrdersRepository _repository;
+
+  Future<Either<Failure, int>> call() => _repository.clearHistory();
+}
+
 class CancelOrderUseCase {
   const CancelOrderUseCase(this._repository);
 

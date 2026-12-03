@@ -60,6 +60,9 @@ final class _FakeOrders implements OrdersRepository {
       details;
 
   @override
+  Future<Either<Failure, int>> clearHistory() async => const Right(0);
+
+  @override
   Future<Either<Failure, Unit>> cancelOrder(String id) async =>
       const Right(unit);
 
@@ -129,6 +132,7 @@ void main() {
             ]),
           ),
         ),
+        ClearOrderHistoryUseCase(_FakeOrders()),
       );
       await cubit.load();
     });
@@ -160,6 +164,7 @@ void main() {
         GetOrdersUseCase(
           _FakeOrders(orders: const Left(NetworkFailure('offline'))),
         ),
+        ClearOrderHistoryUseCase(_FakeOrders()),
       );
       addTearDown(failing.close);
 

@@ -939,5 +939,21 @@
   "orderCancelConfirm": "أيوه، إلغي",
   "@orderCancelConfirm": {
     "description": "orderCancelConfirm"
+  },
+  "ordersClear": "مسح السجل",
+  "@ordersClear": {
+    "description": "ordersClear"
+  },
+  "ordersClearTitle": "تمسح سجل الطلبات؟",
+  "@ordersClearTitle": {
+    "description": "ordersClearTitle"
+  },
+  "ordersClearBody": "هتتمسح الطلبات اللي اتسلمت واللي اتلغت. الطلبات الجارية هتفضل.",
+  "@ordersClearBody": {
+    "description": "ordersClearBody"
+  },
+  "ordersClearConfirm": "امسح",
+  "@ordersClearConfirm": {
+    "description": "ordersClearConfirm"
   }
 }

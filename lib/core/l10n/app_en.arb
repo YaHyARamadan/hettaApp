@@ -286,5 +286,21 @@
   "orderCancelConfirm": "Yes, cancel",
   "@orderCancelConfirm": {
     "description": "orderCancelConfirm"
+  },
+  "ordersClear": "Clear history",
+  "@ordersClear": {
+    "description": "ordersClear"
+  },
+  "ordersClearTitle": "Clear order history?",
+  "@ordersClearTitle": {
+    "description": "ordersClearTitle"
+  },
+  "ordersClearBody": "Delivered and cancelled orders will be deleted. Orders in progress stay.",
+  "@ordersClearBody": {
+    "description": "ordersClearBody"
+  },
+  "ordersClearConfirm": "Clear",
+  "@ordersClearConfirm": {
+    "description": "ordersClearConfirm"
   }
 }

@@ -104,6 +104,9 @@ final class OrdersMockDataSource implements OrdersRemoteDataSource {
   }
 
   @override
+  Future<int> clearHistory() async => 0;
+
+  @override
   Future<void> cancelOrder(String orderId) async {
     _cancelled.add(orderId);
   }

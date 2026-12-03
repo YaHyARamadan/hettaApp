@@ -4,6 +4,7 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_icon_circle.dart';
+import 'package:hetta/core/widgets/app_network_image.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:hetta/features/orders/domain/entities/order_summary.dart';
 import 'package:hetta/features/orders/presentation/orders/widgets/order_status_chip.dart';
@@ -26,11 +27,21 @@ class OrderCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       child: Row(
         children: [
-          AppIconCircle(
-            icon: AppIcons.receipt,
-            size: 56,
-            backgroundColor: AppColors.primarySoft,
-          ),
+          if (order.imageUrl.isEmpty)
+            AppIconCircle(
+              icon: AppIcons.receipt,
+              size: 56,
+              backgroundColor: AppColors.primarySoft,
+            )
+          else
+            SizedBox(
+              width: 56,
+              height: 56,
+              child: AppNetworkImage(
+                source: order.imageUrl,
+                fit: BoxFit.contain,
+              ),
+            ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

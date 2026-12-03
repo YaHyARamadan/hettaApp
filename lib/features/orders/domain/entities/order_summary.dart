@@ -9,6 +9,7 @@ final class OrderSummary extends Equatable {
     required this.createdAt,
     required this.totalInPiasters,
     required this.itemCount,
+    this.imageUrl = '',
   });
 
   final String id;
@@ -17,6 +18,9 @@ final class OrderSummary extends Equatable {
   final int totalInPiasters;
   final int itemCount;
 
+  /// Picture of the first product in the order, empty when it has none.
+  final String imageUrl;
+
   @override
   List<Object?> get props => [
     id,
@@ -24,5 +28,6 @@ final class OrderSummary extends Equatable {
     createdAt,
     totalInPiasters,
     itemCount,
+    imageUrl,
   ];
 }

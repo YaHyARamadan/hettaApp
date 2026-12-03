@@ -22,6 +22,8 @@ abstract interface class OrdersRemoteDataSource {
   Future<void> rateOrder(String orderId, int stars);
 
   Future<void> cancelOrder(String orderId);
+
+  Future<int> clearHistory();
 }
 
 OrderStatus _status(Object? value) =>
@@ -64,7 +66,7 @@ final class OrdersSupabaseDataSource implements OrdersRemoteDataSource {
   Future<List<OrderSummary>> getOrders() => supabaseGuard(() async {
     final rows = await _client
         .from('orders')
-        .select('id,status,created_at,total_piasters,order_items(quantity)')
+        .select('id,status,created_at,total_piasters,order_items(quantity,image_url)')
         .order('created_at', ascending: false);
     return [
       for (final json in rows)
@@ -75,6 +77,9 @@ final class OrdersSupabaseDataSource implements OrdersRemoteDataSource {
           totalInPiasters: _int(json['total_piasters']),
           itemCount: _maps(json['order_items'])
               .fold(0, (int sum, item) => sum + _int(item['quantity'])),
+          imageUrl: _maps(json['order_items'])
+              .map((item) => '${item['image_url'] ?? ''}')
+              .firstWhere((url) => url.isNotEmpty, orElse: () => ''),
         ),
     ];
   });
@@ -122,5 +127,10 @@ final class OrdersSupabaseDataSource implements OrdersRemoteDataSource {
       'cancel_order',
       params: {'order_id': int.tryParse(orderId) ?? -1},
     ),
+  );
+
+  @override
+  Future<int> clearHistory() => supabaseGuard(
+    () async => _int(await _client.rpc<dynamic>('clear_order_history')),
   );
 }

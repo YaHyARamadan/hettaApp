@@ -32,4 +32,8 @@ final class OrdersRepositoryImpl implements OrdersRepository {
         await _dataSource.cancelOrder(orderId);
         return unit;
       });
+
+  @override
+  Future<Either<Failure, int>> clearHistory() =>
+      guardRequest(_dataSource.clearHistory);
 }

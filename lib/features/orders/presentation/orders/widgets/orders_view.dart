@@ -30,7 +30,11 @@ class OrdersView extends StatelessWidget {
             builder: (BuildContext context, OrdersState state) => ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
-                const OrdersHeader(),
+                OrdersHeader(
+                  onClear: state.orders.any((o) => !o.status.isActive)
+                      ? cubit.clearHistory
+                      : null,
+                ),
                 const SizedBox(height: 16),
                 OrderFilterBar(
                   selected: state.filter,
