@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/config/app_config.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/features/auth/presentation/otp/cubit/otp_cubit.dart';
@@ -23,11 +22,10 @@ class OtpCodeField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Supabase sends at least six digits; the mock backend uses four.
-    final int length = AppConfig.useSupabase ? 6 : 4;
-    final double pinWidth = length == 4 ? 58 : 36;
+    // Supabase sends six-digit codes.
+    const int length = 6;
     final PinTheme pinTheme = PinTheme(
-      width: pinWidth,
+      width: 36,
       height: 58,
       textStyle: const TextStyle(
         fontSize: 24,

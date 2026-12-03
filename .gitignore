@@ -52,3 +52,4 @@ lib/core/l10n/app_localizations*.dart
 
 # Local build configuration with real keys. Copy env.example.json.
 env.json
+release/

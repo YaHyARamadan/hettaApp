@@ -1,5 +1,3 @@
-import 'package:hetta/core/network/api_client.dart';
-import 'package:hetta/core/network/api_endpoints.dart';
 import 'package:hetta/core/supabase/supabase_guard.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
 import 'package:hetta/features/checkout/domain/entities/place_order_request.dart';
@@ -24,38 +22,6 @@ List<Map<String, dynamic>> _itemsJson(List<CartItem> items) => [
     },
 ];
 
-final class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
-  const CheckoutRemoteDataSourceImpl(this._apiClient);
-
-  final ApiClient _apiClient;
-
-  @override
-  Future<String> placeOrder(PlaceOrderRequest request) async {
-    final response = await _apiClient.post<Map<String, dynamic>>(
-      ApiEndpoints.orders,
-      data: {
-        'items': [
-          for (final item in _itemsJson(request.items))
-            {
-              'productId': item['product_id'],
-              'sizeId': item['size_id'],
-              'addOnIds': item['addon_ids'],
-              'quantity': item['quantity'],
-            },
-        ],
-        'addressId': request.addressId,
-        'paymentMethodId': request.paymentMethodId,
-        'promoCode': request.promoCode,
-      },
-    );
-    final Object? orderId = response.data?['orderId'];
-    if (orderId == null) {
-      throw const FormatException('Place order response has no orderId.');
-    }
-    return '$orderId';
-  }
-}
-
 /// Calls the place_order function, which prices the order on the server.
 final class CheckoutSupabaseDataSource implements CheckoutRemoteDataSource {
   const CheckoutSupabaseDataSource(this._client);
@@ -76,15 +42,4 @@ final class CheckoutSupabaseDataSource implements CheckoutRemoteDataSource {
         );
         return '$orderId';
       });
-}
-
-/// Dev-only: accepts every order.
-final class CheckoutMockDataSource implements CheckoutRemoteDataSource {
-  const CheckoutMockDataSource();
-
-  @override
-  Future<String> placeOrder(PlaceOrderRequest request) async {
-    await Future<void>.delayed(const Duration(milliseconds: 800));
-    return '12345';
-  }
 }

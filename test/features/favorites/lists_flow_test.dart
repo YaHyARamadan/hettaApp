@@ -4,7 +4,7 @@ import 'package:hetta/core/di/injection_container.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../helpers/memory_secure_storage.dart';
+import '../../helpers/test_dependencies.dart';
 
 /// Waits for the mock data sources' delays, then for animations to finish.
 Future<void> _settle(WidgetTester tester) async {
@@ -15,11 +15,7 @@ Future<void> _settle(WidgetTester tester) async {
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
-    await configureDependencies(
-      showSplash: false,
-      hasAccessToken: true,
-      secureStorage: MemorySecureStorage(),
-    );
+    await configureTestDependencies(signedIn: true);
   });
 
   tearDown(getIt.reset);

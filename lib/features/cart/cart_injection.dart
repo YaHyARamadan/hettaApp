@@ -7,12 +7,10 @@ import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 /// The cart is app-wide, so its cubit is a singleton provided at the root.
-void registerCartFeature(GetIt getIt, {SupabaseClient? supabase}) {
+void registerCartFeature(GetIt getIt, {required SupabaseClient supabase}) {
   getIt
     ..registerLazySingleton<PromoRemoteDataSource>(
-      () => supabase == null
-          ? const PromoMockDataSource()
-          : PromoSupabaseDataSource(supabase),
+      () => PromoSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<CartRepository>(
       () => CartRepositoryImpl(

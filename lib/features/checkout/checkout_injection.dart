@@ -10,12 +10,10 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 /// Checkout reuses the addresses and payment use cases, so register it after
 /// those features.
-void registerCheckoutFeature(GetIt getIt, {SupabaseClient? supabase}) {
+void registerCheckoutFeature(GetIt getIt, {required SupabaseClient supabase}) {
   getIt
     ..registerLazySingleton<CheckoutRemoteDataSource>(
-      () => supabase == null
-          ? const CheckoutMockDataSource()
-          : CheckoutSupabaseDataSource(supabase),
+      () => CheckoutSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<CheckoutRepository>(
       () => CheckoutRepositoryImpl(getIt<CheckoutRemoteDataSource>()),

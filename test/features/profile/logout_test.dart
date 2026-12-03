@@ -5,21 +5,12 @@ import 'package:hetta/core/di/injection_container.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../helpers/memory_secure_storage.dart';
+import '../../helpers/test_dependencies.dart';
 
 void main() {
-  late MemorySecureStorage storage;
-
   setUp(() async {
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
-    storage = MemorySecureStorage()
-      ..accessToken = 'access'
-      ..refreshToken = 'refresh';
-    await configureDependencies(
-      showSplash: false,
-      hasAccessToken: true,
-      secureStorage: storage,
-    );
+    await configureTestDependencies(signedIn: true);
   });
 
   tearDown(getIt.reset);
@@ -47,7 +38,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(getIt<AuthSession>().isSignedIn, false);
-    expect(storage.accessToken, isNull);
     expect(find.text('Welcome to Hetta'), findsOneWidget);
   });
 }

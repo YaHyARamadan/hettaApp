@@ -4,7 +4,6 @@ import 'package:hetta/app.dart';
 import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
-import 'package:hetta/core/storage/secure_storage.dart';
 import 'package:hetta/core/theme/app_theme.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/home/domain/entities/home_content.dart';
@@ -16,7 +15,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fpdart/fpdart.dart';
 
-final class _MemorySecureStorage extends SecureStorage {}
+import '../../../helpers/test_dependencies.dart';
 
 final class _FailingHomeRepository implements HomeRepository {
   @override
@@ -28,11 +27,7 @@ final class _FailingHomeRepository implements HomeRepository {
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
-    await configureDependencies(
-      showSplash: false,
-      hasAccessToken: true,
-      secureStorage: _MemorySecureStorage(),
-    );
+    await configureTestDependencies(signedIn: true);
   });
 
   tearDown(getIt.reset);

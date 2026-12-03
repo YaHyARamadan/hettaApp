@@ -1,18 +1,18 @@
 /// Build-time configuration, passed with
 /// `flutter run --dart-define-from-file=env.json` (see env.example.json).
-///
-/// Without Supabase values the app runs on the dev mock data sources.
 abstract final class AppConfig {
   static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const String supabasePublishableKey = String.fromEnvironment(
     'SUPABASE_PUBLISHABLE_KEY',
   );
 
-  static bool get useSupabase =>
-      supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
-
-  /// Design capture: starts signed in on the mock data with onboarding done,
-  /// so each screen can be opened by its URL and screenshotted. Never set in
-  /// a release build.
-  static const bool designPreview = bool.fromEnvironment('DESIGN_PREVIEW');
+  /// Stops the app at start-up when the Supabase settings are missing.
+  static void requireSupabase() {
+    if (supabaseUrl.isEmpty || supabasePublishableKey.isEmpty) {
+      throw StateError(
+        'SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are not set. Run with '
+        '--dart-define-from-file=env.json (copy env.example.json).',
+      );
+    }
+  }
 }

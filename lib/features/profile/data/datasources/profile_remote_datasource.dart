@@ -1,6 +1,4 @@
 import 'package:hetta/core/errors/exceptions.dart';
-import 'package:hetta/core/network/api_client.dart';
-import 'package:hetta/core/network/api_endpoints.dart';
 import 'package:hetta/core/supabase/supabase_guard.dart';
 import 'package:hetta/features/profile/domain/entities/user_profile.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
@@ -16,44 +14,6 @@ abstract interface class ProfileRemoteDataSource {
     required String fullName,
     required String phone,
   });
-}
-
-UserProfile _fromJson(Map<String, dynamic> json) => UserProfile(
-  id: '${json['id'] ?? ''}',
-  fullName: '${json['fullName'] ?? ''}',
-  email: '${json['email'] ?? ''}',
-  phone: '${json['phone'] ?? ''}',
-  avatarUrl: '${json['avatarUrl'] ?? ''}',
-);
-
-final class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
-  const ProfileRemoteDataSourceImpl(this._apiClient);
-
-  final ApiClient _apiClient;
-
-  @override
-  Future<UserProfile> getProfile() async {
-    final response = await _apiClient.get<Map<String, dynamic>>(
-      ApiEndpoints.profile,
-    );
-    final Map<String, dynamic>? json = response.data;
-    if (json == null) throw const FormatException('Profile response is empty.');
-    return _fromJson(json);
-  }
-
-  @override
-  Future<UserProfile> updateProfile({
-    required String fullName,
-    required String phone,
-  }) async {
-    final response = await _apiClient.put<Map<String, dynamic>>(
-      ApiEndpoints.profile,
-      data: {'fullName': fullName, 'phone': phone},
-    );
-    final Map<String, dynamic>? json = response.data;
-    if (json == null) throw const FormatException('Profile response is empty.');
-    return _fromJson(json);
-  }
 }
 
 /// The profile row (created by the sign-up trigger) plus the account email.
@@ -95,34 +55,4 @@ final class ProfileSupabaseDataSource implements ProfileRemoteDataSource {
         .eq('id', user.id);
     return _read();
   });
-}
-
-/// Dev-only profile, kept in memory so an edit survives navigation.
-final class ProfileMockDataSource implements ProfileRemoteDataSource {
-  ProfileMockDataSource({this.delay = const Duration(milliseconds: 300)});
-
-  final Duration delay;
-
-  UserProfile _profile = const UserProfile(
-    id: 'mock-user-id',
-    fullName: 'Yahya Ramadan',
-    email: 'yahyaramadan@gmail.com',
-    phone: '01012345678',
-    avatarUrl: 'assets/images/profile.png',
-  );
-
-  @override
-  Future<UserProfile> getProfile() async {
-    await Future<void>.delayed(delay);
-    return _profile;
-  }
-
-  @override
-  Future<UserProfile> updateProfile({
-    required String fullName,
-    required String phone,
-  }) async {
-    await Future<void>.delayed(delay);
-    return _profile = _profile.copyWith(fullName: fullName, phone: phone);
-  }
 }

@@ -1,5 +1,7 @@
 import 'package:hetta/features/catalog/data/models/product_details_model.dart';
-import 'package:hetta/shared/data/mock_catalog.dart';
+
+import 'fake_catalog.dart';
+
 import 'package:hetta/shared/data/models/product_model.dart';
 
 /// The sizes and add-ons of the mock products, for the product page. Only

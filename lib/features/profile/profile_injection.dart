@@ -9,12 +9,10 @@ import 'package:hetta/features/profile/presentation/profile/cubit/profile_cubit.
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 /// Profile, editing it, and logging out (through the auth feature).
-void registerProfileFeature(GetIt getIt, {SupabaseClient? supabase}) {
+void registerProfileFeature(GetIt getIt, {required SupabaseClient supabase}) {
   getIt
     ..registerLazySingleton<ProfileRemoteDataSource>(
-      () => supabase == null
-          ? ProfileMockDataSource()
-          : ProfileSupabaseDataSource(supabase),
+      () => ProfileSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<ProfileRepository>(
       () => ProfileRepositoryImpl(getIt<ProfileRemoteDataSource>()),

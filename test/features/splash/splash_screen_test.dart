@@ -3,10 +3,12 @@ import 'package:hetta/app.dart';
 import 'package:hetta/core/di/injection_container.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/test_dependencies.dart';
+
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'locale': 'en'});
-    await configureDependencies(hasAccessToken: false);
+    await configureTestDependencies(showSplash: true);
   });
 
   tearDown(getIt.reset);

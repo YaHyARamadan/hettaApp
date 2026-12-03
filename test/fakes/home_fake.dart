@@ -1,5 +1,7 @@
 import 'package:hetta/features/home/data/datasources/home_remote_datasource.dart';
-import 'package:hetta/shared/data/mock_catalog.dart';
+
+import 'fake_catalog.dart';
+
 import 'package:hetta/features/home/data/models/home_content_model.dart';
 import 'package:hetta/shared/data/models/offer_model.dart';
 import 'package:hetta/shared/data/models/product_model.dart';

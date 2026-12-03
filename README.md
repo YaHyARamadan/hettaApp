@@ -6,42 +6,25 @@ injection and `go_router` for navigation.
 
 ## Run it
 
-Without any setup the app runs on **built-in mock data**, so every screen
-works offline:
+The app talks to Supabase and nothing else: there is no mock data in `lib/`.
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Run `supabase/migrations/*.sql` in order in the SQL editor (or with
+   `supabase db push`).
+3. Copy `env.example.json` to `env.json` and fill in the project URL and the
+   publishable key. `env.json` is git-ignored.
+4. Run:
 
 ```powershell
 flutter pub get
-flutter run
-```
-
-Mock logins: `test@hetta.com` / `123456`, and the verification code `7878`.
-
-### Run it on Supabase
-
-1. Create a project at [supabase.com](https://supabase.com).
-2. Run `supabase/migrations/0001_init.sql`, then `0002_security.sql`, in the
-   SQL editor (or with `supabase db push`). They create the tables, row level
-   security, the `place_order`, `rate_order` and `promo_percent` functions and
-   seed data.
-3. In **Authentication → Providers → Email**, keep "Confirm email" on and
-   make the confirmation email send a 4-digit code (the OTP screen verifies
-   it right after sign-up).
-4. Copy `env.example.json` to `env.json` and fill in the project URL and the
-   publishable key. `env.json` is git-ignored.
-5. Run with the file:
-
-```powershell
 flutter run --dart-define-from-file=env.json
 ```
 
-With `env.json` the app reads from Supabase; without it, from the mocks.
-Prices are computed on the server inside `place_order`, never sent by the
-client.
+Without `env.json` the app stops at start-up with a clear error.
 
-Any other backend works too: every feature talks to its data source through
-an interface, with the expected REST contract documented on it. Implement
-the `*RemoteDataSourceImpl` classes against your API and register them in the
-feature's `<feature>_injection.dart`.
+Prices are computed on the server inside `place_order`, never sent by the
+client. Widget tests run the real dependency graph with in-memory fakes from
+`test/fakes` (see `test/helpers/test_dependencies.dart`).
 
 ## Structure
 

@@ -1,36 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hetta/app.dart';
 import 'package:hetta/core/di/injection_container.dart';
-import 'package:hetta/core/storage/secure_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pinput/pinput.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final class _MemorySecureStorage extends SecureStorage {
-  String? _accessToken;
-  String? _refreshToken;
-
-  @override
-  Future<String?> getAccessToken() async => _accessToken;
-
-  @override
-  Future<void> setAccessToken(String token) async => _accessToken = token;
-
-  @override
-  Future<String?> getRefreshToken() async => _refreshToken;
-
-  @override
-  Future<void> setRefreshToken(String token) async => _refreshToken = token;
-}
+import '../../../helpers/test_dependencies.dart';
 
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
-    await configureDependencies(
-      showSplash: false,
-      hasAccessToken: false,
-      secureStorage: _MemorySecureStorage(),
-    );
+    await configureTestDependencies();
   });
 
   tearDown(getIt.reset);
@@ -81,7 +61,7 @@ void main() {
       of: find.byType(Pinput),
       matching: find.byType(EditableText),
     );
-    await tester.enterText(otpEditor.first, '7878');
+    await tester.enterText(otpEditor.first, '787878');
     final Finder verifyButton = find.text('Verify');
     await tester.ensureVisible(verifyButton);
     await tester.tap(verifyButton);

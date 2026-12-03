@@ -6,12 +6,13 @@ import 'package:hetta/features/notifications/domain/usecases/get_notifications_u
 import 'package:hetta/features/notifications/presentation/notifications/cubit/notifications_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
-void registerNotificationsFeature(GetIt getIt, {SupabaseClient? supabase}) {
+void registerNotificationsFeature(
+  GetIt getIt, {
+  required SupabaseClient supabase,
+}) {
   getIt
     ..registerLazySingleton<NotificationsRemoteDataSource>(
-      () => supabase == null
-          ? const NotificationsMockDataSource()
-          : NotificationsSupabaseDataSource(supabase),
+      () => NotificationsSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<NotificationsRepository>(
       () => NotificationsRepositoryImpl(getIt<NotificationsRemoteDataSource>()),

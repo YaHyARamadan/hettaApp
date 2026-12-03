@@ -1,6 +1,5 @@
 import 'package:get_it/get_it.dart';
 import 'package:hetta/features/catalog/domain/repositories/catalog_repository.dart';
-import 'package:hetta/features/orders/data/datasources/order_tracking_mock_datasource.dart';
 import 'package:hetta/features/orders/data/datasources/order_tracking_remote_datasource.dart';
 import 'package:hetta/features/orders/data/datasources/order_tracking_supabase_datasource.dart';
 import 'package:hetta/features/orders/data/datasources/orders_remote_datasource.dart';
@@ -17,13 +16,11 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 /// Orders, their details and tracking. Reorder uses the catalog, so register
 /// it as well.
-void registerOrdersFeature(GetIt getIt, {SupabaseClient? supabase}) {
+void registerOrdersFeature(GetIt getIt, {required SupabaseClient supabase}) {
   getIt
     // Tracking.
     ..registerLazySingleton<OrderTrackingRemoteDataSource>(
-      () => supabase == null
-          ? const OrderTrackingMockDataSource()
-          : OrderTrackingSupabaseDataSource(supabase),
+      () => OrderTrackingSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<OrderTrackingRepository>(
       () => OrderTrackingRepositoryImpl(getIt<OrderTrackingRemoteDataSource>()),
@@ -36,9 +33,7 @@ void registerOrdersFeature(GetIt getIt, {SupabaseClient? supabase}) {
     )
     // The list and the details.
     ..registerLazySingleton<OrdersRemoteDataSource>(
-      () => supabase == null
-          ? OrdersMockDataSource()
-          : OrdersSupabaseDataSource(supabase),
+      () => OrdersSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<OrdersRepository>(
       () => OrdersRepositoryImpl(getIt<OrdersRemoteDataSource>()),

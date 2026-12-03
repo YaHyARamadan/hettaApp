@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hetta/features/catalog/data/datasources/catalog_mock_datasource.dart';
+
+import '../../fakes/catalog_fake.dart';
+
 import 'package:hetta/features/catalog/data/repositories/catalog_repository_impl.dart';
 import 'package:hetta/features/catalog/domain/usecases/catalog_usecases.dart';
 import 'package:hetta/features/catalog/presentation/product_details/cubit/product_details_cubit.dart';

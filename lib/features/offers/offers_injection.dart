@@ -6,12 +6,10 @@ import 'package:hetta/features/offers/domain/usecases/get_offers_usecase.dart';
 import 'package:hetta/features/offers/presentation/offers/cubit/offers_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
-void registerOffersFeature(GetIt getIt, {SupabaseClient? supabase}) {
+void registerOffersFeature(GetIt getIt, {required SupabaseClient supabase}) {
   getIt
     ..registerLazySingleton<OffersRemoteDataSource>(
-      () => supabase == null
-          ? const OffersMockDataSource()
-          : OffersSupabaseDataSource(supabase),
+      () => OffersSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<OffersRepository>(
       () => OffersRepositoryImpl(getIt<OffersRemoteDataSource>()),

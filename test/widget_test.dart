@@ -5,11 +5,13 @@ import 'package:hetta/core/storage/local_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/test_dependencies.dart';
+
 void main() {
   setUp(() async {
     // The app opens on home only once the onboarding has been seen.
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
-    await configureDependencies(showSplash: false, hasAccessToken: false);
+    await configureTestDependencies();
   });
 
   tearDown(getIt.reset);

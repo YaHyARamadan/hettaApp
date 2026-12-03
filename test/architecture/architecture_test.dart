@@ -108,4 +108,21 @@ void main() {
     ];
     expect(privateWidgets, isEmpty, reason: privateWidgets.join('\n'));
   });
+
+  test('no mock or fake data ships in lib', () {
+    final List<File> dart = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'))
+        .toList();
+    final found = [
+      for (final File f in dart)
+        for (final String line in f.readAsLinesSync())
+          if (RegExp(r'class \w*(Mock|Fake)\w*').hasMatch(line) ||
+              (line.contains('Future<void>.delayed') &&
+                  !f.path.endsWith('splash_screen.dart')))
+            '${norm(f.path)}: ${line.trim()}',
+    ];
+    expect(found, isEmpty, reason: found.join('\n'));
+  });
 }

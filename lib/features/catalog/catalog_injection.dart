@@ -1,5 +1,4 @@
 import 'package:get_it/get_it.dart';
-import 'package:hetta/features/catalog/data/datasources/catalog_mock_datasource.dart';
 import 'package:hetta/features/catalog/data/datasources/catalog_remote_datasource.dart';
 import 'package:hetta/features/catalog/data/datasources/catalog_supabase_datasource.dart';
 import 'package:hetta/features/catalog/data/repositories/catalog_repository_impl.dart';
@@ -10,12 +9,10 @@ import 'package:hetta/features/catalog/presentation/category_products/cubit/cate
 import 'package:hetta/features/catalog/presentation/product_details/cubit/product_details_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
-void registerCatalogFeature(GetIt getIt, {SupabaseClient? supabase}) {
+void registerCatalogFeature(GetIt getIt, {required SupabaseClient supabase}) {
   getIt
     ..registerLazySingleton<CatalogRemoteDataSource>(
-      () => supabase == null
-          ? const CatalogMockDataSource()
-          : CatalogSupabaseDataSource(supabase),
+      () => CatalogSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<CatalogRepository>(
       () => CatalogRepositoryImpl(getIt<CatalogRemoteDataSource>()),

@@ -5,11 +5,13 @@ import 'package:hetta/core/storage/local_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/test_dependencies.dart';
+
 void main() {
   setUp(() async {
     // Nothing saved yet, so the onboarding has not been seen.
     SharedPreferences.setMockInitialValues({});
-    await configureDependencies(showSplash: false, hasAccessToken: false);
+    await configureTestDependencies();
   });
 
   tearDown(getIt.reset);

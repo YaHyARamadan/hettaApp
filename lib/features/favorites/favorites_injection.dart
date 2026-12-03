@@ -8,12 +8,10 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 /// Favorites are app-wide (a heart on the product page and the favorites
 /// screen share them), so the cubit is a singleton provided at the root.
-void registerFavoritesFeature(GetIt getIt, {SupabaseClient? supabase}) {
+void registerFavoritesFeature(GetIt getIt, {required SupabaseClient supabase}) {
   getIt
     ..registerLazySingleton<FavoritesRemoteDataSource>(
-      () => supabase == null
-          ? FavoritesMockDataSource()
-          : FavoritesSupabaseDataSource(supabase),
+      () => FavoritesSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<FavoritesRepository>(
       () => FavoritesRepositoryImpl(getIt<FavoritesRemoteDataSource>()),
