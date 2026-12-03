@@ -16,17 +16,17 @@ abstract final class MockCatalog {
       CategoryModel(
         id: 'groceries',
         name: ar ? 'بقالة' : 'Groceries',
-        imageUrl: '',
+        imageUrl: 'assets/images/products/eggs.png',
       ),
       CategoryModel(
         id: 'drinks',
         name: ar ? 'مشروبات' : 'Drinks',
-        imageUrl: '',
+        imageUrl: 'assets/images/products/cola.png',
       ),
       CategoryModel(
         id: 'essentials',
         name: ar ? 'مستلزمات' : 'Essentials',
-        imageUrl: '',
+        imageUrl: 'assets/images/products/milk.png',
       ),
     ];
   }
@@ -84,7 +84,7 @@ abstract final class MockCatalog {
         description: ar ? 'بطاطس دهبي مقرمش.' : 'Crispy golden fries.',
         priceInPiasters: 2500,
         rating: 4.4,
-        imageUrl: '',
+        imageUrl: 'assets/images/products/chips.png',
       ),
       ProductModel(
         id: 'coca-cola',
@@ -92,7 +92,7 @@ abstract final class MockCatalog {
         name: ar ? 'كوكا كولا' : 'Coca Cola',
         description: ar ? 'كانز ساقع.' : 'Ice-cold can.',
         priceInPiasters: 1500,
-        imageUrl: '',
+        imageUrl: 'assets/images/products/cola.png',
       ),
       ProductModel(
         id: 'milk',
@@ -100,7 +100,7 @@ abstract final class MockCatalog {
         name: ar ? 'لبن' : 'Milk',
         description: ar ? 'لبن كامل الدسم.' : 'Fresh full-cream milk.',
         priceInPiasters: 2500,
-        imageUrl: '',
+        imageUrl: 'assets/images/products/milk.png',
       ),
       ProductModel(
         id: 'eggs',
@@ -108,7 +108,7 @@ abstract final class MockCatalog {
         name: ar ? 'بيض' : 'Eggs',
         description: ar ? 'كرتونة 30 بيضة.' : 'A tray of 30 eggs.',
         priceInPiasters: 6000,
-        imageUrl: '',
+        imageUrl: 'assets/images/products/eggs.png',
       ),
     ];
   }
