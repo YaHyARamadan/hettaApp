@@ -964,7 +964,7 @@
   "@forgotTitle": {
     "description": "forgotTitle"
   },
-  "forgotEmailSubtitle": "اكتب إيميلك وهنبعتلك كود.",
+  "forgotEmailSubtitle": "اكتب إيميلك وهنبعتلك لينك تغيّر منه كلمة السر.",
   "@forgotEmailSubtitle": {
     "description": "forgotEmailSubtitle"
   },

@@ -311,7 +311,7 @@
   "@forgotTitle": {
     "description": "forgotTitle"
   },
-  "forgotEmailSubtitle": "Enter your email and we'll send you a code.",
+  "forgotEmailSubtitle": "Enter your email and we'll send you a link to reset it.",
   "@forgotEmailSubtitle": {
     "description": "forgotEmailSubtitle"
   },

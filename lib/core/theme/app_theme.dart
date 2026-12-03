@@ -36,6 +36,14 @@ abstract final class AppTheme {
         TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
       },
     ),
+    // The brand yellow is the page color on the auth screens, so a text button
+    // in the default (primary) color would vanish there.
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.onSurface,
+        textStyle: const TextStyle(fontWeight: FontWeight.w700),
+      ),
+    ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.onSurface,

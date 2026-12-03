@@ -155,6 +155,7 @@ Next
 - [ ] Pixel pass on each of the 15 screens against the designs
 - [x] Order cancel button (pending or preparing)
 - [ ] Notifications read state
-- [ ] Forgot password (needs SMTP with a code template), Google sign-in (needs
-      an OAuth client), push (Firebase), card and wallet payment (provider)
+- [x] Forgot password by emailed link (deep link `com.hetta.app://reset-callback`)
+- [ ] Google sign-in (needs an OAuth client), push (Firebase), card and wallet
+      payment (provider), custom SMTP (the built-in sender allows ~2 emails/hour)
 
