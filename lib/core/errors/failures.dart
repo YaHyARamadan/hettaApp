@@ -26,6 +26,11 @@ final class NetworkFailure extends Failure {
   const NetworkFailure(super.message);
 }
 
+/// The input was rejected before reaching the server.
+final class ValidationFailure extends Failure {
+  const ValidationFailure(super.message);
+}
+
 final class CacheFailure extends Failure {
   const CacheFailure(super.message);
 }

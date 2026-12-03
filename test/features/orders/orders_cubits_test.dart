@@ -6,7 +6,7 @@ import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/features/catalog/domain/entities/product_details.dart';
 import 'package:hetta/features/catalog/domain/repositories/catalog_repository.dart';
 import 'package:hetta/features/orders/domain/entities/order_details.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/domain/entities/order_summary.dart';
 import 'package:hetta/features/orders/domain/repositories/orders_repository.dart';
 import 'package:hetta/features/orders/domain/usecases/orders_usecases.dart';

@@ -1,0 +1,71 @@
+import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_icons.dart';
+import 'package:hetta/core/theme/app_text_styles.dart';
+import 'package:hetta/core/widgets/app_surface_card.dart';
+import 'package:hetta/features/admin/domain/entities/team_member.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/role_label.dart';
+import 'package:hetta/shared/domain/entities/user_role.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A team member with their role and a menu to change or remove it.
+class TeamMemberTile extends StatelessWidget {
+  const TeamMemberTile({super.key, required this.member, required this.onRole});
+
+  final TeamMember member;
+  final ValueChanged<UserRole> onRole;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return AppSurfaceCard(
+      borderRadius: 16,
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 4, 10),
+      child: Row(
+        children: [
+          Icon(
+            member.role == UserRole.admin ? AppIcons.shield : AppIcons.delivery,
+            color: AppColors.accent,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  member.name.isEmpty ? member.email : member.name,
+                  style: AppTextStyles.body.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  '${roleLabel(l10n, member.role)} · ${member.email}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          PopupMenuButton<UserRole>(
+            onSelected: onRole,
+            itemBuilder: (context) => [
+              for (final UserRole role in UserRole.values)
+                if (role != member.role)
+                  PopupMenuItem(
+                    value: role,
+                    child: Text(switch (role) {
+                      UserRole.admin => l10n.adminMakeAdmin,
+                      UserRole.rider => l10n.adminMakeRider,
+                      UserRole.customer => l10n.adminRemoveFromTeam,
+                    }),
+                  ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

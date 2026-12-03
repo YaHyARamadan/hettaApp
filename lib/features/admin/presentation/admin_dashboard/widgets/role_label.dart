@@ -1,0 +1,9 @@
+import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/shared/domain/entities/user_role.dart';
+
+/// The role's name in the app's language.
+String roleLabel(AppLocalizations l10n, UserRole role) => switch (role) {
+  UserRole.admin => l10n.roleAdmin,
+  UserRole.rider => l10n.roleRider,
+  UserRole.customer => l10n.adminRemoveFromTeam,
+};

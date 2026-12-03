@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:hetta/core/errors/failures.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/domain/entities/order_summary.dart';
 
 enum OrdersFilter { all, pending, onTheWay, delivered }

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:hetta/shared/domain/entities/user_role.dart';
 
 final class UserProfile extends Equatable {
   const UserProfile({
@@ -8,6 +9,7 @@ final class UserProfile extends Equatable {
     this.phone = '',
     this.avatarUrl = '',
     this.isPlus = false,
+    this.role = UserRole.customer,
   });
 
   final String id;
@@ -19,6 +21,9 @@ final class UserProfile extends Equatable {
   /// A HETTA Plus member: free delivery on every order.
   final bool isPlus;
 
+  /// Customer, admin or rider; staff get their dashboard from the profile.
+  final UserRole role;
+
   UserProfile copyWith({String? fullName, String? phone, String? avatarUrl}) =>
       UserProfile(
         id: id,
@@ -27,8 +32,17 @@ final class UserProfile extends Equatable {
         phone: phone ?? this.phone,
         avatarUrl: avatarUrl ?? this.avatarUrl,
         isPlus: isPlus,
+        role: role,
       );
 
   @override
-  List<Object?> get props => [id, fullName, email, phone, avatarUrl, isPlus];
+  List<Object?> get props => [
+    id,
+    fullName,
+    email,
+    phone,
+    avatarUrl,
+    isPlus,
+    role,
+  ];
 }

@@ -16,6 +16,22 @@ abstract final class ExternalLinks {
     mode: LaunchMode.externalApplication,
   );
 
+  /// Turn-by-turn directions in Google Maps (the app when installed).
+  static Future<bool> directions({
+    double? latitude,
+    double? longitude,
+    String address = '',
+  }) => _open(
+    Uri.https('www.google.com', '/maps/dir/', {
+      'api': '1',
+      'destination': latitude != null && longitude != null
+          ? '$latitude,$longitude'
+          : address,
+      'travelmode': 'driving',
+    }),
+    mode: LaunchMode.externalApplication,
+  );
+
   static Future<bool> _open(
     Uri uri, {
     LaunchMode mode = LaunchMode.platformDefault,

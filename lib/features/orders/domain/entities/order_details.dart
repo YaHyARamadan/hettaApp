@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 
 /// One product line of a placed order, with the price it was bought at.
 final class OrderLine extends Equatable {

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 
 /// An order as a row in the orders list.
 final class OrderSummary extends Equatable {

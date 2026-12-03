@@ -10,6 +10,8 @@ import 'package:hetta/features/profile/presentation/profile/widgets/profile_head
 import 'package:hetta/features/profile/presentation/profile/widgets/profile_member_card.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/profile_menu.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/profile_skeleton.dart';
+import 'package:hetta/features/profile/presentation/profile/widgets/staff_dashboard_card.dart';
+import 'package:hetta/shared/domain/entities/user_role.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfileView extends StatelessWidget {
@@ -40,6 +42,10 @@ class ProfileView extends StatelessWidget {
                         // Reload after editing, so the card shows the new name.
                         onEditFinished: () => cubit.load(silent: true),
                       ),
+                      if (profile.role != UserRole.customer) ...[
+                        const SizedBox(height: 12),
+                        StaffDashboardCard(role: profile.role),
+                      ],
                       if (profile.isPlus) ...[
                         const SizedBox(height: 12),
                         const ProfileMemberCard(),

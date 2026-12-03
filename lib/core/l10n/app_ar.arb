@@ -996,5 +996,246 @@
         "type": "String"
       }
     }
+  },
+  "adminDashboard": "لوحة الإدارة",
+  "@adminDashboard": {
+    "description": "adminDashboard"
+  },
+  "adminDashboardHint": "الطلبات والمنتجات والعروض والفريق",
+  "@adminDashboardHint": {
+    "description": "adminDashboardHint"
+  },
+  "riderDashboard": "لوحة المندوب",
+  "@riderDashboard": {
+    "description": "riderDashboard"
+  },
+  "riderDashboardHint": "استلم الطلبات ووصّلها",
+  "@riderDashboardHint": {
+    "description": "riderDashboardHint"
+  },
+  "adminTabOrders": "الطلبات",
+  "@adminTabOrders": {
+    "description": "adminTabOrders"
+  },
+  "adminTabProducts": "المنتجات",
+  "@adminTabProducts": {
+    "description": "adminTabProducts"
+  },
+  "adminTabOffers": "العروض",
+  "@adminTabOffers": {
+    "description": "adminTabOffers"
+  },
+  "adminTabTeam": "الفريق",
+  "@adminTabTeam": {
+    "description": "adminTabTeam"
+  },
+  "adminChangeStatus": "غيّر الحالة",
+  "@adminChangeStatus": {
+    "description": "adminChangeStatus"
+  },
+  "adminNoOrders": "مفيش طلبات لسه.",
+  "@adminNoOrders": {
+    "description": "adminNoOrders"
+  },
+  "adminNoProducts": "مفيش منتجات لسه. ضيف أول منتج.",
+  "@adminNoProducts": {
+    "description": "adminNoProducts"
+  },
+  "adminAddProduct": "ضيف منتج",
+  "@adminAddProduct": {
+    "description": "adminAddProduct"
+  },
+  "adminEditProduct": "عدّل المنتج",
+  "@adminEditProduct": {
+    "description": "adminEditProduct"
+  },
+  "adminDeleteProductTitle": "تمسح المنتج ده؟",
+  "@adminDeleteProductTitle": {
+    "description": "adminDeleteProductTitle"
+  },
+  "adminDeleteBody": "هيختفي من التطبيق على طول.",
+  "@adminDeleteBody": {
+    "description": "adminDeleteBody"
+  },
+  "adminDelete": "امسح",
+  "@adminDelete": {
+    "description": "adminDelete"
+  },
+  "adminNameEn": "الاسم (إنجليزي)",
+  "@adminNameEn": {
+    "description": "adminNameEn"
+  },
+  "adminNameAr": "الاسم (عربي)",
+  "@adminNameAr": {
+    "description": "adminNameAr"
+  },
+  "adminDescriptionEn": "الوصف (إنجليزي)",
+  "@adminDescriptionEn": {
+    "description": "adminDescriptionEn"
+  },
+  "adminDescriptionAr": "الوصف (عربي)",
+  "@adminDescriptionAr": {
+    "description": "adminDescriptionAr"
+  },
+  "adminPrice": "السعر (ج.م)",
+  "@adminPrice": {
+    "description": "adminPrice"
+  },
+  "adminOldPrice": "السعر قبل الخصم (اختياري)",
+  "@adminOldPrice": {
+    "description": "adminOldPrice"
+  },
+  "adminCategory": "الفئة",
+  "@adminCategory": {
+    "description": "adminCategory"
+  },
+  "adminPopular": "يظهر في الأكثر طلباً",
+  "@adminPopular": {
+    "description": "adminPopular"
+  },
+  "adminChoosePicture": "اختار صورة",
+  "@adminChoosePicture": {
+    "description": "adminChoosePicture"
+  },
+  "adminSave": "احفظ",
+  "@adminSave": {
+    "description": "adminSave"
+  },
+  "adminSaved": "اتحفظ",
+  "@adminSaved": {
+    "description": "adminSaved"
+  },
+  "adminInvalidProduct": "اكتب الاسمين واختار الفئة والسعر.",
+  "@adminInvalidProduct": {
+    "description": "adminInvalidProduct"
+  },
+  "adminNoOffers": "مفيش عروض لسه.",
+  "@adminNoOffers": {
+    "description": "adminNoOffers"
+  },
+  "adminAddOffer": "ضيف عرض",
+  "@adminAddOffer": {
+    "description": "adminAddOffer"
+  },
+  "adminTitleEn": "العنوان (إنجليزي)",
+  "@adminTitleEn": {
+    "description": "adminTitleEn"
+  },
+  "adminTitleAr": "العنوان (عربي)",
+  "@adminTitleAr": {
+    "description": "adminTitleAr"
+  },
+  "adminSubtitleEn": "الوصف (إنجليزي)",
+  "@adminSubtitleEn": {
+    "description": "adminSubtitleEn"
+  },
+  "adminSubtitleAr": "الوصف (عربي)",
+  "@adminSubtitleAr": {
+    "description": "adminSubtitleAr"
+  },
+  "adminOfferActive": "يظهر في التطبيق",
+  "@adminOfferActive": {
+    "description": "adminOfferActive"
+  },
+  "adminDeleteOfferTitle": "تمسح العرض ده؟",
+  "@adminDeleteOfferTitle": {
+    "description": "adminDeleteOfferTitle"
+  },
+  "adminInvalidOffer": "اكتب العنوان بالعربي والإنجليزي.",
+  "@adminInvalidOffer": {
+    "description": "adminInvalidOffer"
+  },
+  "adminTeamHint": "ضيف حد بالإيميل اللي سجّل بيه.",
+  "@adminTeamHint": {
+    "description": "adminTeamHint"
+  },
+  "adminTeamEmail": "الإيميل بتاعه",
+  "@adminTeamEmail": {
+    "description": "adminTeamEmail"
+  },
+  "adminMakeRider": "خليه مندوب",
+  "@adminMakeRider": {
+    "description": "adminMakeRider"
+  },
+  "adminMakeAdmin": "خليه أدمن",
+  "@adminMakeAdmin": {
+    "description": "adminMakeAdmin"
+  },
+  "adminRemoveFromTeam": "شيله من الفريق",
+  "@adminRemoveFromTeam": {
+    "description": "adminRemoveFromTeam"
+  },
+  "adminNoTeam": "مفيش حد في الفريق لسه.",
+  "@adminNoTeam": {
+    "description": "adminNoTeam"
+  },
+  "adminRoleUpdated": "الصلاحية اتغيرت",
+  "@adminRoleUpdated": {
+    "description": "adminRoleUpdated"
+  },
+  "adminInvalidEmail": "اكتب إيميل حساب موجود.",
+  "@adminInvalidEmail": {
+    "description": "adminInvalidEmail"
+  },
+  "roleAdmin": "أدمن",
+  "@roleAdmin": {
+    "description": "roleAdmin"
+  },
+  "roleRider": "مندوب",
+  "@roleRider": {
+    "description": "roleRider"
+  },
+  "riderTabAvailable": "متاحة",
+  "@riderTabAvailable": {
+    "description": "riderTabAvailable"
+  },
+  "riderTabMine": "توصيلاتي",
+  "@riderTabMine": {
+    "description": "riderTabMine"
+  },
+  "riderNoAvailable": "مفيش طلبات متاحة دلوقتي.",
+  "@riderNoAvailable": {
+    "description": "riderNoAvailable"
+  },
+  "riderNoMine": "معندكش توصيلات.",
+  "@riderNoMine": {
+    "description": "riderNoMine"
+  },
+  "riderClaim": "استلم الطلب",
+  "@riderClaim": {
+    "description": "riderClaim"
+  },
+  "riderPickedUp": "استلمته",
+  "@riderPickedUp": {
+    "description": "riderPickedUp"
+  },
+  "riderDelivered": "اتسلّم",
+  "@riderDelivered": {
+    "description": "riderDelivered"
+  },
+  "riderCallCustomer": "كلّم العميل",
+  "@riderCallCustomer": {
+    "description": "riderCallCustomer"
+  },
+  "riderDirections": "الاتجاهات",
+  "@riderDirections": {
+    "description": "riderDirections"
+  },
+  "staffCash": "كاش عند الاستلام",
+  "@staffCash": {
+    "description": "staffCash"
+  },
+  "staffCouldNotOpen": "مقدرناش نفتحه على الموبايل ده.",
+  "@staffCouldNotOpen": {
+    "description": "staffCouldNotOpen"
+  },
+  "staffItems": "{count, plural, =1{منتج واحد} =2{منتجين} few{{count} منتجات} other{{count} منتج}}",
+  "@staffItems": {
+    "description": "staffItems",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

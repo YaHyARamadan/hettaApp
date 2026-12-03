@@ -7,7 +7,7 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_bottom_action_bar.dart';
 import 'package:hetta/core/widgets/app_button.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/presentation/order_details/cubit/order_details_cubit.dart';
 import 'package:hetta/features/orders/presentation/order_details/cubit/order_details_state.dart';
 import 'package:hetta/features/orders/presentation/order_details/widgets/cancel_order_button.dart';

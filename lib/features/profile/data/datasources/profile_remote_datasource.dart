@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:hetta/core/errors/exceptions.dart';
 import 'package:hetta/core/supabase/supabase_guard.dart';
+import 'package:hetta/shared/domain/entities/user_role.dart';
 import 'package:hetta/features/profile/domain/entities/user_profile.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show FileOptions, SupabaseClient;
@@ -33,7 +34,7 @@ final class ProfileSupabaseDataSource implements ProfileRemoteDataSource {
     if (user == null) throw const UnauthorizedException('Not signed in.');
     final Map<String, dynamic>? row = await _client
         .from('profiles')
-        .select('full_name,phone,avatar_url,is_plus')
+        .select('full_name,phone,avatar_url,is_plus,role')
         .eq('id', user.id)
         .maybeSingle();
     return UserProfile(
@@ -43,6 +44,7 @@ final class ProfileSupabaseDataSource implements ProfileRemoteDataSource {
       phone: '${row?['phone'] ?? ''}',
       avatarUrl: '${row?['avatar_url'] ?? ''}',
       isPlus: row?['is_plus'] == true,
+      role: UserRole.parse(row?['role']),
     );
   }
 

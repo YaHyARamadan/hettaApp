@@ -7,7 +7,7 @@ import 'package:hetta/core/widgets/app_icon_circle.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:hetta/features/orders/domain/entities/order_summary.dart';
-import 'package:hetta/features/orders/presentation/orders/widgets/order_status_chip.dart';
+import 'package:hetta/shared/presentation/widgets/order_status_chip.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// An order row: number, date, total and its status. Tapping it opens the

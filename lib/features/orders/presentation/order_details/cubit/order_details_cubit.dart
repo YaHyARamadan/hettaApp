@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/domain/usecases/orders_usecases.dart';
 import 'package:hetta/features/orders/presentation/order_details/cubit/order_details_state.dart';
 

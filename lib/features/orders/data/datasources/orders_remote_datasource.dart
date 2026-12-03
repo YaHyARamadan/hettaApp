@@ -1,7 +1,7 @@
 import 'package:hetta/core/errors/exceptions.dart';
 import 'package:hetta/core/supabase/supabase_guard.dart';
 import 'package:hetta/features/orders/domain/entities/order_details.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/domain/entities/order_summary.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 

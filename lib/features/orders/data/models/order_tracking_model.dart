@@ -1,4 +1,4 @@
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/data/models/order_item_model.dart';
 import 'package:hetta/features/orders/data/models/rider_model.dart';
 import 'package:hetta/features/orders/domain/entities/order_tracking.dart';

@@ -1,7 +1,7 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
-import 'package:hetta/features/orders/presentation/order_status_style.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
+import 'package:hetta/shared/presentation/order_status_style.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A small pill with the status icon and label, tinted with its color.

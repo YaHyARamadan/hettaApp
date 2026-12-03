@@ -343,5 +343,246 @@
         "type": "String"
       }
     }
+  },
+  "adminDashboard": "Admin dashboard",
+  "@adminDashboard": {
+    "description": "adminDashboard"
+  },
+  "adminDashboardHint": "Orders, products, offers and team",
+  "@adminDashboardHint": {
+    "description": "adminDashboardHint"
+  },
+  "riderDashboard": "Rider dashboard",
+  "@riderDashboard": {
+    "description": "riderDashboard"
+  },
+  "riderDashboardHint": "Take orders and deliver them",
+  "@riderDashboardHint": {
+    "description": "riderDashboardHint"
+  },
+  "adminTabOrders": "Orders",
+  "@adminTabOrders": {
+    "description": "adminTabOrders"
+  },
+  "adminTabProducts": "Products",
+  "@adminTabProducts": {
+    "description": "adminTabProducts"
+  },
+  "adminTabOffers": "Offers",
+  "@adminTabOffers": {
+    "description": "adminTabOffers"
+  },
+  "adminTabTeam": "Team",
+  "@adminTabTeam": {
+    "description": "adminTabTeam"
+  },
+  "adminChangeStatus": "Change status",
+  "@adminChangeStatus": {
+    "description": "adminChangeStatus"
+  },
+  "adminNoOrders": "No orders yet.",
+  "@adminNoOrders": {
+    "description": "adminNoOrders"
+  },
+  "adminNoProducts": "No products yet. Add the first one.",
+  "@adminNoProducts": {
+    "description": "adminNoProducts"
+  },
+  "adminAddProduct": "Add product",
+  "@adminAddProduct": {
+    "description": "adminAddProduct"
+  },
+  "adminEditProduct": "Edit product",
+  "@adminEditProduct": {
+    "description": "adminEditProduct"
+  },
+  "adminDeleteProductTitle": "Delete this product?",
+  "@adminDeleteProductTitle": {
+    "description": "adminDeleteProductTitle"
+  },
+  "adminDeleteBody": "It disappears from the app right away.",
+  "@adminDeleteBody": {
+    "description": "adminDeleteBody"
+  },
+  "adminDelete": "Delete",
+  "@adminDelete": {
+    "description": "adminDelete"
+  },
+  "adminNameEn": "Name (English)",
+  "@adminNameEn": {
+    "description": "adminNameEn"
+  },
+  "adminNameAr": "Name (Arabic)",
+  "@adminNameAr": {
+    "description": "adminNameAr"
+  },
+  "adminDescriptionEn": "Description (English)",
+  "@adminDescriptionEn": {
+    "description": "adminDescriptionEn"
+  },
+  "adminDescriptionAr": "Description (Arabic)",
+  "@adminDescriptionAr": {
+    "description": "adminDescriptionAr"
+  },
+  "adminPrice": "Price (EGP)",
+  "@adminPrice": {
+    "description": "adminPrice"
+  },
+  "adminOldPrice": "Price before discount (optional)",
+  "@adminOldPrice": {
+    "description": "adminOldPrice"
+  },
+  "adminCategory": "Category",
+  "@adminCategory": {
+    "description": "adminCategory"
+  },
+  "adminPopular": "Show in Popular Now",
+  "@adminPopular": {
+    "description": "adminPopular"
+  },
+  "adminChoosePicture": "Choose picture",
+  "@adminChoosePicture": {
+    "description": "adminChoosePicture"
+  },
+  "adminSave": "Save",
+  "@adminSave": {
+    "description": "adminSave"
+  },
+  "adminSaved": "Saved",
+  "@adminSaved": {
+    "description": "adminSaved"
+  },
+  "adminInvalidProduct": "Fill both names, the category and a price.",
+  "@adminInvalidProduct": {
+    "description": "adminInvalidProduct"
+  },
+  "adminNoOffers": "No offers yet.",
+  "@adminNoOffers": {
+    "description": "adminNoOffers"
+  },
+  "adminAddOffer": "Add offer",
+  "@adminAddOffer": {
+    "description": "adminAddOffer"
+  },
+  "adminTitleEn": "Title (English)",
+  "@adminTitleEn": {
+    "description": "adminTitleEn"
+  },
+  "adminTitleAr": "Title (Arabic)",
+  "@adminTitleAr": {
+    "description": "adminTitleAr"
+  },
+  "adminSubtitleEn": "Subtitle (English)",
+  "@adminSubtitleEn": {
+    "description": "adminSubtitleEn"
+  },
+  "adminSubtitleAr": "Subtitle (Arabic)",
+  "@adminSubtitleAr": {
+    "description": "adminSubtitleAr"
+  },
+  "adminOfferActive": "Show in the app",
+  "@adminOfferActive": {
+    "description": "adminOfferActive"
+  },
+  "adminDeleteOfferTitle": "Delete this offer?",
+  "@adminDeleteOfferTitle": {
+    "description": "adminDeleteOfferTitle"
+  },
+  "adminInvalidOffer": "Add a title in both languages.",
+  "@adminInvalidOffer": {
+    "description": "adminInvalidOffer"
+  },
+  "adminTeamHint": "Add someone by the email they signed up with.",
+  "@adminTeamHint": {
+    "description": "adminTeamHint"
+  },
+  "adminTeamEmail": "Their email",
+  "@adminTeamEmail": {
+    "description": "adminTeamEmail"
+  },
+  "adminMakeRider": "Make rider",
+  "@adminMakeRider": {
+    "description": "adminMakeRider"
+  },
+  "adminMakeAdmin": "Make admin",
+  "@adminMakeAdmin": {
+    "description": "adminMakeAdmin"
+  },
+  "adminRemoveFromTeam": "Remove from team",
+  "@adminRemoveFromTeam": {
+    "description": "adminRemoveFromTeam"
+  },
+  "adminNoTeam": "No team members yet.",
+  "@adminNoTeam": {
+    "description": "adminNoTeam"
+  },
+  "adminRoleUpdated": "Role updated",
+  "@adminRoleUpdated": {
+    "description": "adminRoleUpdated"
+  },
+  "adminInvalidEmail": "Enter the email of an account.",
+  "@adminInvalidEmail": {
+    "description": "adminInvalidEmail"
+  },
+  "roleAdmin": "Admin",
+  "@roleAdmin": {
+    "description": "roleAdmin"
+  },
+  "roleRider": "Rider",
+  "@roleRider": {
+    "description": "roleRider"
+  },
+  "riderTabAvailable": "Available",
+  "@riderTabAvailable": {
+    "description": "riderTabAvailable"
+  },
+  "riderTabMine": "My deliveries",
+  "@riderTabMine": {
+    "description": "riderTabMine"
+  },
+  "riderNoAvailable": "No open orders right now.",
+  "@riderNoAvailable": {
+    "description": "riderNoAvailable"
+  },
+  "riderNoMine": "You have no deliveries.",
+  "@riderNoMine": {
+    "description": "riderNoMine"
+  },
+  "riderClaim": "Take order",
+  "@riderClaim": {
+    "description": "riderClaim"
+  },
+  "riderPickedUp": "Picked up",
+  "@riderPickedUp": {
+    "description": "riderPickedUp"
+  },
+  "riderDelivered": "Delivered",
+  "@riderDelivered": {
+    "description": "riderDelivered"
+  },
+  "riderCallCustomer": "Call customer",
+  "@riderCallCustomer": {
+    "description": "riderCallCustomer"
+  },
+  "riderDirections": "Directions",
+  "@riderDirections": {
+    "description": "riderDirections"
+  },
+  "staffCash": "Cash on delivery",
+  "@staffCash": {
+    "description": "staffCash"
+  },
+  "staffCouldNotOpen": "Couldn't open it on this phone.",
+  "@staffCouldNotOpen": {
+    "description": "staffCouldNotOpen"
+  },
+  "staffItems": "{count, plural, =1{1 item} other{{count} items}}",
+  "@staffItems": {
+    "description": "staffItems",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

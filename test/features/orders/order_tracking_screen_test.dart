@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hetta/features/orders/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/orders/domain/entities/order_item.dart';
 import 'package:hetta/features/orders/domain/entities/order_tracking.dart';
