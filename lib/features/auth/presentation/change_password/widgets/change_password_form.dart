@@ -9,7 +9,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// The two password fields and the save button of the change password sheet.
 class ChangePasswordForm extends StatefulWidget {
-  const ChangePasswordForm({super.key});
+  const ChangePasswordForm({super.key, this.onDone});
+
+  /// Called when the password was saved. Without it the sheet closes.
+  final VoidCallback? onDone;
 
   @override
   State<ChangePasswordForm> createState() => _ChangePasswordFormState();
@@ -39,7 +42,9 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
       listenWhen: (a, b) => b.done,
-      listener: (context, state) => Navigator.of(context).pop(true),
+      listener: (context, state) => widget.onDone != null
+          ? widget.onDone!()
+          : Navigator.of(context).pop(true),
       builder: (context, state) => Padding(
         padding: EdgeInsets.fromLTRB(
           20,

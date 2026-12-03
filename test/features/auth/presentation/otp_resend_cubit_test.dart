@@ -7,6 +7,10 @@ import 'package:hetta/features/auth/domain/usecases/resend_otp_usecase.dart';
 import 'package:hetta/features/auth/presentation/otp/cubit/otp_resend_cubit.dart';
 
 final class _FakeAuthRepository implements AuthRepository {
+  @override
+  Future<Either<Failure, Unit>> requestPasswordReset(String email) async =>
+      const Right(unit);
+
   Either<Failure, Unit> resendResult = const Right(unit);
   final List<String> resentTo = [];
 

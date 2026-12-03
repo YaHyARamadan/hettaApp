@@ -8,6 +8,10 @@ import 'package:hetta/features/auth/presentation/change_password/cubit/change_pa
 import 'package:hetta/features/auth/presentation/change_password/cubit/change_password_state.dart';
 
 final class _Repository implements AuthRepository {
+  @override
+  Future<Either<Failure, Unit>> requestPasswordReset(String email) async =>
+      const Right(unit);
+
   _Repository(this.result);
 
   final Either<Failure, Unit> result;

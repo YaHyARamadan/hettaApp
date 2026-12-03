@@ -8,6 +8,10 @@ import 'package:hetta/features/auth/presentation/login/cubit/login_cubit.dart';
 import 'package:hetta/features/auth/presentation/login/cubit/login_state.dart';
 
 final class _FakeRepository implements AuthRepository {
+  @override
+  Future<Either<Failure, Unit>> requestPasswordReset(String email) async =>
+      const Right(unit);
+
   _FakeRepository(this.result);
 
   final Either<Failure, User> result;

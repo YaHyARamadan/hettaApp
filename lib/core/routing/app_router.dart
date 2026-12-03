@@ -5,7 +5,9 @@ import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/addresses/presentation/add_address/add_address_screen.dart';
 import 'package:hetta/features/addresses/presentation/addresses/addresses_screen.dart';
+import 'package:hetta/features/auth/presentation/forgot_password/forgot_password_screen.dart';
 import 'package:hetta/features/auth/presentation/login/login_screen.dart';
+import 'package:hetta/features/auth/presentation/reset_password/reset_password_screen.dart';
 import 'package:hetta/features/auth/presentation/otp/otp_screen.dart';
 import 'package:hetta/features/splash/presentation/splash/splash_screen.dart';
 import 'package:hetta/features/auth/presentation/signup/signup_screen.dart';
@@ -35,12 +37,16 @@ String? authRedirect(
   String location, {
   required bool onboardingSeen,
   required bool signedIn,
+  bool recovering = false,
 }) {
   if (location == _splashPath) return null;
   if (!onboardingSeen) {
     return location == _onboardingPath ? null : _onboardingPath;
   }
   final bool onAuthPage = _authPaths.contains(location);
+  if (signedIn && recovering) {
+    return location == _resetPath ? null : _resetPath;
+  }
   if (!signedIn) return onAuthPage ? null : _loginPath;
   return onAuthPage || location == _onboardingPath ? _homePath : null;
 }
@@ -62,6 +68,7 @@ GoRouter createAppRouter(
     state.matchedLocation,
     onboardingSeen: localStorage.getOnboardingSeen(),
     signedIn: session.isSignedIn,
+    recovering: session.isRecovering,
   ),
   routes: [
     GoRoute(
@@ -83,6 +90,16 @@ GoRouter createAppRouter(
       path: _signupPath,
       name: RouteNames.signup,
       builder: (context, state) => const SignupScreen(),
+    ),
+    GoRoute(
+      path: _forgotPath,
+      name: RouteNames.forgotPassword,
+      builder: (context, state) => const ForgotPasswordScreen(),
+    ),
+    GoRoute(
+      path: _resetPath,
+      name: RouteNames.resetPassword,
+      builder: (context, state) => const ResetPasswordScreen(),
     ),
     GoRoute(
       path: _otpPath,
@@ -233,5 +250,7 @@ const String _onboardingPath = '/onboarding';
 const String _loginPath = '/login';
 const String _signupPath = '/signup';
 const String _otpPath = '/otp';
+const String _forgotPath = '/forgot-password';
+const String _resetPath = '/reset-password';
 const String _homePath = '/';
-const Set<String> _authPaths = {_loginPath, _signupPath, _otpPath};
+const Set<String> _authPaths = {_loginPath, _signupPath, _otpPath, _forgotPath};

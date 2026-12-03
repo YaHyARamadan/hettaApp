@@ -71,7 +71,7 @@
   "confirmPasswordRequired": "أكد كلمة المرور",
   "passwordMismatch": "كلمتا المرور غير متطابقتين",
   "otpTitle": "أدخل كود التحقق",
-  "otpSubtitle": "بعتنالك كود من 4 أرقام على الإيميل",
+  "otpSubtitle": "بعتنالك كود من 6 أرقام على الإيميل",
   "otpButton": "تأكيد",
   "otpInvalid": "الكود غير صحيح",
   "resendOtp": "إعادة إرسال الكود",
@@ -955,5 +955,46 @@
   "ordersClearConfirm": "امسح",
   "@ordersClearConfirm": {
     "description": "ordersClearConfirm"
+  },
+  "forgotLink": "نسيت كلمة السر؟",
+  "@forgotLink": {
+    "description": "forgotLink"
+  },
+  "forgotTitle": "إعادة تعيين كلمة السر",
+  "@forgotTitle": {
+    "description": "forgotTitle"
+  },
+  "forgotEmailSubtitle": "اكتب إيميلك وهنبعتلك كود.",
+  "@forgotEmailSubtitle": {
+    "description": "forgotEmailSubtitle"
+  },
+  "forgotChangeEmail": "استخدم إيميل تاني",
+  "@forgotChangeEmail": {
+    "description": "forgotChangeEmail"
+  },
+  "forgotSendLink": "ابعت لينك الاستعادة",
+  "@forgotSendLink": {
+    "description": "forgotSendLink"
+  },
+  "forgotSentTitle": "شوف إيميلك",
+  "@forgotSentTitle": {
+    "description": "forgotSentTitle"
+  },
+  "resetNewTitle": "كلمة سر جديدة",
+  "@resetNewTitle": {
+    "description": "resetNewTitle"
+  },
+  "resetNewSubtitle": "اختار كلمة سر جديدة لحسابك.",
+  "@resetNewSubtitle": {
+    "description": "resetNewSubtitle"
+  },
+  "forgotSentSubtitle": "بعتنا لينك على {email}. افتحه من الموبايل ده علشان تختار كلمة سر جديدة.",
+  "@forgotSentSubtitle": {
+    "description": "forgotSentSubtitle",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
   }
 }

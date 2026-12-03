@@ -41,7 +41,7 @@
   "confirmPasswordRequired": "Confirm your password",
   "passwordMismatch": "Passwords do not match",
   "otpTitle": "Enter OTP",
-  "otpSubtitle": "We've sent a 4-digit code to your email address",
+  "otpSubtitle": "We've sent a 6-digit code to your email address",
   "otpButton": "Verify",
   "otpInvalid": "Incorrect verification code",
   "resendOtp": "Resend code",
@@ -302,5 +302,46 @@
   "ordersClearConfirm": "Clear",
   "@ordersClearConfirm": {
     "description": "ordersClearConfirm"
+  },
+  "forgotLink": "Forgot password?",
+  "@forgotLink": {
+    "description": "forgotLink"
+  },
+  "forgotTitle": "Reset password",
+  "@forgotTitle": {
+    "description": "forgotTitle"
+  },
+  "forgotEmailSubtitle": "Enter your email and we'll send you a code.",
+  "@forgotEmailSubtitle": {
+    "description": "forgotEmailSubtitle"
+  },
+  "forgotChangeEmail": "Use a different email",
+  "@forgotChangeEmail": {
+    "description": "forgotChangeEmail"
+  },
+  "forgotSendLink": "Send reset link",
+  "@forgotSendLink": {
+    "description": "forgotSendLink"
+  },
+  "forgotSentTitle": "Check your email",
+  "@forgotSentTitle": {
+    "description": "forgotSentTitle"
+  },
+  "resetNewTitle": "New password",
+  "@resetNewTitle": {
+    "description": "resetNewTitle"
+  },
+  "resetNewSubtitle": "Choose a new password for your account.",
+  "@resetNewSubtitle": {
+    "description": "resetNewSubtitle"
+  },
+  "forgotSentSubtitle": "We sent a link to {email}. Open it on this phone to choose a new password.",
+  "@forgotSentSubtitle": {
+    "description": "forgotSentSubtitle",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -9,6 +9,8 @@ import 'package:hetta/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/register_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/resend_otp_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/verify_otp_usecase.dart';
+import 'package:hetta/features/auth/domain/usecases/password_reset_usecases.dart';
+import 'package:hetta/features/auth/presentation/forgot_password/cubit/forgot_password_cubit.dart';
 import 'package:hetta/features/auth/presentation/login/cubit/login_cubit.dart';
 import 'package:hetta/features/auth/presentation/otp/cubit/otp_cubit.dart';
 import 'package:hetta/features/auth/presentation/otp/cubit/otp_resend_cubit.dart';
@@ -29,6 +31,12 @@ void registerAuthFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(() => LogoutUseCase(getIt<AuthRepository>()))
     ..registerLazySingleton(
       () => ChangePasswordUseCase(getIt<AuthRepository>()),
+    )
+    ..registerLazySingleton(
+      () => RequestPasswordResetUseCase(getIt<AuthRepository>()),
+    )
+    ..registerFactory(
+      () => ForgotPasswordCubit(getIt<RequestPasswordResetUseCase>()),
     )
     ..registerFactory(() => ChangePasswordCubit(getIt<ChangePasswordUseCase>()))
     ..registerFactory(() => LoginCubit(getIt<LoginUseCase>()))

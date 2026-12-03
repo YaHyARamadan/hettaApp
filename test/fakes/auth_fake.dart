@@ -11,6 +11,10 @@ import 'package:hetta/features/auth/domain/repositories/auth_repository.dart';
 /// does not start the session, the verified code does, so the OTP step can be
 /// exercised.
 final class FakeAuthRepository implements AuthRepository {
+  @override
+  Future<Either<Failure, Unit>> requestPasswordReset(String email) async =>
+      const Right(unit);
+
   FakeAuthRepository(this._session);
 
   final AuthSession _session;

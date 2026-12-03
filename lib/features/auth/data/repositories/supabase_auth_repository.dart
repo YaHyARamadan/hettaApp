@@ -16,6 +16,9 @@ import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 final class SupabaseAuthRepository implements AuthRepository {
   SupabaseAuthRepository(this._client, this._session) {
     _client.auth.onAuthStateChange.listen((supabase.AuthState state) {
+      if (state.event == supabase.AuthChangeEvent.passwordRecovery) {
+        _session.markRecovering();
+      }
       if (state.session == null) {
         _session.markSignedOut();
       } else {
@@ -23,6 +26,10 @@ final class SupabaseAuthRepository implements AuthRepository {
       }
     });
   }
+
+  /// The app link the reset email opens. It must also be listed under
+  /// Authentication > URL Configuration > Redirect URLs in Supabase.
+  static const String recoveryRedirectUrl = 'com.hetta.app://reset-callback';
 
   final supabase.SupabaseClient _client;
   final AuthSession _session;
@@ -90,6 +97,18 @@ final class SupabaseAuthRepository implements AuthRepository {
         () => supabaseGuard(() async {
           await _client.auth.updateUser(
             supabase.UserAttributes(password: newPassword),
+          );
+          return unit;
+        }),
+      );
+
+  @override
+  Future<Either<Failure, Unit>> requestPasswordReset(String email) =>
+      guardRequest(
+        () => supabaseGuard(() async {
+          await _client.auth.resetPasswordForEmail(
+            email,
+            redirectTo: recoveryRedirectUrl,
           );
           return unit;
         }),

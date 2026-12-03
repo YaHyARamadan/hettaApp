@@ -7,8 +7,25 @@ class AuthSession extends ChangeNotifier {
   AuthSession({required bool signedIn}) : _isSignedIn = signedIn;
 
   bool _isSignedIn;
+  bool _isRecovering = false;
 
   bool get isSignedIn => _isSignedIn;
+
+  /// True after the user opened a password reset link, until they have
+  /// chosen the new password.
+  bool get isRecovering => _isRecovering;
+
+  void markRecovering() {
+    if (_isRecovering) return;
+    _isRecovering = true;
+    notifyListeners();
+  }
+
+  void finishRecovery() {
+    if (!_isRecovering) return;
+    _isRecovering = false;
+    notifyListeners();
+  }
 
   void markSignedIn() {
     if (_isSignedIn) return;
@@ -19,6 +36,7 @@ class AuthSession extends ChangeNotifier {
   void markSignedOut() {
     if (!_isSignedIn) return;
     _isSignedIn = false;
+    _isRecovering = false;
     notifyListeners();
   }
 }

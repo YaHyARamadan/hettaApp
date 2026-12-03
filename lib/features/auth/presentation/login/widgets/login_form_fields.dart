@@ -1,4 +1,6 @@
+import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_text_field.dart';
 import 'package:hetta/features/auth/presentation/auth_validators.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,6 +48,13 @@ class LoginFormFields extends StatelessWidget {
           autocorrect: false,
           enableSuggestions: false,
           onFieldSubmitted: (_) => onSubmit(),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: () => context.pushNamed(RouteNames.forgotPassword),
+            child: Text(l10n.forgotLink),
+          ),
         ),
       ],
     );

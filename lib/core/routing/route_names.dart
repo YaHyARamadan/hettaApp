@@ -7,6 +7,8 @@ abstract final class RouteNames {
   static const String login = 'login';
   static const String signup = 'signup';
   static const String otp = 'otp';
+  static const String forgotPassword = 'forgotPassword';
+  static const String resetPassword = 'resetPassword';
 
   // Tabs.
   static const String home = 'home';

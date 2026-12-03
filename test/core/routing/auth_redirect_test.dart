@@ -70,4 +70,34 @@ void main() {
       }
     });
   });
+
+  group('opening a password reset link', () {
+    test('sends the signed-in user to choose a new password', () {
+      expect(
+        authRedirect(
+          '/',
+          onboardingSeen: true,
+          signedIn: true,
+          recovering: true,
+        ),
+        '/reset-password',
+      );
+      expect(
+        authRedirect(
+          '/reset-password',
+          onboardingSeen: true,
+          signedIn: true,
+          recovering: true,
+        ),
+        isNull,
+      );
+    });
+
+    test('lets a signed-out user ask for the link', () {
+      expect(
+        authRedirect('/forgot-password', onboardingSeen: true, signedIn: false),
+        isNull,
+      );
+    });
+  });
 }

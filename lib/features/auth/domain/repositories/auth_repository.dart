@@ -25,6 +25,9 @@ abstract interface class AuthRepository {
   /// Sets a new password for the signed-in user.
   Future<Either<Failure, Unit>> changePassword(String newPassword);
 
+  /// Emails [email] a link that opens the app to choose a new password.
+  Future<Either<Failure, Unit>> requestPasswordReset(String email);
+
   /// Ends the session.
   Future<void> logout();
 }
