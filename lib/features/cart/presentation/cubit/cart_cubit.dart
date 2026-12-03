@@ -59,6 +59,13 @@ final class CartCubit extends Cubit<CartState> {
   Future<void> remove(String key) =>
       _update([...state.items.where((item) => item.key != key)]);
 
+  /// Puts back a line removed by mistake ("Undo"), where it was.
+  Future<void> restore(CartItem item, int index) {
+    final List<CartItem> items = [...state.items];
+    items.insert(index.clamp(0, items.length), item);
+    return _update(items);
+  }
+
   Future<void> clear() async {
     emit(CartState(pricing: state.pricing));
     await _repository.saveCart(const []);

@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_confirm_dialog.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -81,6 +82,19 @@ class AddressesView extends StatelessWidget {
                 AddressesLoaded(:final addresses) => AddressList(
                   addresses: addresses,
                   onAddressTap: (address) => _manage(context, address),
+                  confirmDelete: (address) => AppConfirmDialog.show(
+                    context,
+                    title: AppLocalizations.of(context).addressDeleteTitle,
+                    message: AppLocalizations.of(context)
+                        .addressDeleteMessage(address.label),
+                    confirmLabel: AppLocalizations.of(context).addressDelete,
+                    destructive: true,
+                  ),
+                  onAddressDelete: (address) =>
+                      context.read<AddressesCubit>().remove(
+                        address,
+                        Localizations.localeOf(context).languageCode,
+                      ),
                 ),
               },
               if (state is AddressesLoaded) ...[

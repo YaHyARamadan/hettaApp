@@ -1237,5 +1237,13 @@
         "type": "int"
       }
     }
+  },
+  "cartRemoved": "اتشال من السلة",
+  "@cartRemoved": {
+    "description": "cartRemoved"
+  },
+  "commonUndo": "تراجع",
+  "@commonUndo": {
+    "description": "commonUndo"
   }
 }

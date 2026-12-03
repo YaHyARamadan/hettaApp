@@ -1,5 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_price_summary.dart';
+import 'package:hetta/core/widgets/app_snack_bar.dart';
+import 'package:hetta/core/widgets/app_swipe_to_delete.dart';
+import 'package:hetta/features/cart/domain/entities/cart_item.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:hetta/features/cart/domain/entities/cart_summary.dart';
 import 'package:hetta/features/cart/presentation/cart/widgets/cart_item_tile.dart';
@@ -14,6 +18,20 @@ class CartContent extends StatelessWidget {
   const CartContent({super.key, required this.state});
 
   final CartState state;
+
+  /// Removes the line and offers to undo it.
+  void _remove(BuildContext context, CartItem item) {
+    final CartCubit cubit = context.read<CartCubit>();
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final int index = state.items.indexOf(item);
+    cubit.remove(item.key);
+    AppSnackBar.show(
+      context,
+      l10n.cartRemoved,
+      actionLabel: l10n.commonUndo,
+      onAction: () => cubit.restore(item, index),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,12 +48,16 @@ class CartContent extends StatelessWidget {
           child: Column(
             children: [
               for (final item in state.items)
-                CartItemTile(
+                AppSwipeToDelete(
                   key: ValueKey(item.key),
-                  item: item,
-                  onIncrement: () => cubit.increment(item.key),
-                  onDecrement: () => cubit.decrement(item.key),
-                  onRemove: () => cubit.remove(item.key),
+                  itemKey: ValueKey('swipe-${item.key}'),
+                  onDelete: () => _remove(context, item),
+                  child: CartItemTile(
+                    item: item,
+                    onIncrement: () => cubit.increment(item.key),
+                    onDecrement: () => cubit.decrement(item.key),
+                    onRemove: () => _remove(context, item),
+                  ),
                 ),
               const Divider(height: 24),
               AppPriceSummary(

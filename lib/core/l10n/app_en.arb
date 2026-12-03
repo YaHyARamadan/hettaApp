@@ -584,5 +584,13 @@
         "type": "int"
       }
     }
+  },
+  "cartRemoved": "Removed from cart",
+  "@cartRemoved": {
+    "description": "cartRemoved"
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "commonUndo"
   }
 }
