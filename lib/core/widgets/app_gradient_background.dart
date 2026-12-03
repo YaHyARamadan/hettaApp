@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:hetta/core/theme/app_gradients.dart';
+import 'package:hetta/core/widgets/app_ambient_motion.dart';
 import 'package:material_ui/material_ui.dart';
 
 const String _skylinePattern =
@@ -24,6 +25,7 @@ class AppGradientBackground extends StatelessWidget {
       decoration: BoxDecoration(gradient: AppGradients.primaryVertical),
       child: Stack(
         children: [
+          const Positioned.fill(child: AppAmbientMotion()),
           const PositionedDirectional(
             start: 0,
             end: 0,
