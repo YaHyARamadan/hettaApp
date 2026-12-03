@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/addresses/domain/entities/address.dart';
+import 'package:hetta/features/addresses/domain/entities/new_address.dart';
 import 'package:hetta/features/addresses/domain/repositories/address_repository.dart';
 import 'package:hetta/features/addresses/domain/usecases/get_addresses_usecase.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
@@ -41,6 +42,10 @@ final class _Addresses implements AddressRepository {
   Future<Either<Failure, List<Address>>> getAddresses({
     required String languageCode,
   }) async => result;
+
+  @override
+  Future<Either<Failure, Address>> addAddress(NewAddress address) async =>
+      throw UnimplementedError();
 }
 
 final class _Payments implements PaymentRepository {

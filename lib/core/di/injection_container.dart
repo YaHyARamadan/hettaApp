@@ -33,6 +33,7 @@ Future<void> configureDependencies({
   SecureStorage? secureStorage,
   SupabaseClient? supabase,
   bool showSplash = true,
+  bool useDeviceServices = false,
 }) async {
   final SharedPreferences sharedPreferences =
       await SharedPreferences.getInstance();
@@ -65,7 +66,11 @@ Future<void> configureDependencies({
   registerOnboardingFeature(getIt);
   registerAuthFeature(getIt, supabase: supabase);
   registerHomeFeature(getIt, supabase: supabase);
-  registerAddressesFeature(getIt, supabase: supabase);
+  registerAddressesFeature(
+    getIt,
+    supabase: supabase,
+    useDeviceServices: useDeviceServices,
+  );
   registerPaymentFeature(getIt, supabase: supabase);
   registerOrdersFeature(getIt, supabase: supabase);
   registerSearchFeature(getIt, supabase: supabase);

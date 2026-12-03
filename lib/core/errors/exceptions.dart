@@ -27,3 +27,12 @@ final class CacheException extends AppException {
 final class UnauthorizedException extends AppException {
   const UnauthorizedException(super.message);
 }
+
+/// Why the device location could not be read.
+enum LocationProblem { serviceDisabled, denied, deniedForever, unavailable }
+
+final class LocationException extends AppException {
+  const LocationException(super.message, this.problem);
+
+  final LocationProblem problem;
+}

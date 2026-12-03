@@ -10,4 +10,9 @@ abstract final class AppConfig {
 
   static bool get useSupabase =>
       supabaseUrl.isNotEmpty && supabasePublishableKey.isNotEmpty;
+
+  /// Design capture: starts signed in on the mock data with onboarding done,
+  /// so each screen can be opened by its URL and screenshotted. Never set in
+  /// a release build.
+  static const bool designPreview = bool.fromEnvironment('DESIGN_PREVIEW');
 }

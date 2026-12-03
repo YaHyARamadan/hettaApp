@@ -232,5 +232,22 @@
   "noInternetMessage": "Check your internet connection and try again.",
   "errorTitle": "Something went wrong!",
   "ordersEmptyTitle": "No Orders Yet",
-  "searchNoResultsTitle": "No Results Found"
+  "searchNoResultsTitle": "No Results Found",
+  "addAddressTitle": "Add address",
+  "addAddressSearchHint": "Search for a street or place",
+  "addAddressUseMyLocation": "Use my location",
+  "addAddressStreet": "Street and building",
+  "addAddressCity": "City",
+  "addAddressSave": "Save address",
+  "addAddressSaved": "Address saved",
+  "addAddressResolving": "Finding the address…",
+  "addAddressMoveMap": "Move the map to put the pin on your door",
+  "addAddressMapLabel": "Address map",
+  "locationServiceOff": "Location is turned off. Turn it on to use your position.",
+  "locationDenied": "Allow location access to use your position.",
+  "locationDeniedForever": "Location access is blocked. Allow it in the app settings.",
+  "locationUnavailable": "Couldn't get your position. Try again.",
+  "addressTypeHome": "Home",
+  "addressTypeWork": "Work",
+  "addressTypeOther": "Other"
 }

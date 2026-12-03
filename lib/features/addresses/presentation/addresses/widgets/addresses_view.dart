@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -22,6 +24,14 @@ class AddressesView extends StatelessWidget {
 
   void _showComingSoon(BuildContext context) {
     AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
+  }
+
+  Future<void> _addAddress(BuildContext context) async {
+    final AddressesCubit cubit = context.read<AddressesCubit>();
+    final String languageCode = Localizations.localeOf(context).languageCode;
+    final Object? added = await context.pushNamed(RouteNames.addAddress);
+    // A saved address shows up in the list.
+    if (added == true) await cubit.load(languageCode);
   }
 
   @override
@@ -61,7 +71,7 @@ class AddressesView extends StatelessWidget {
               },
               if (state is AddressesLoaded) ...[
                 const SizedBox(height: 24),
-                AddAddressButton(onPressed: () => _showComingSoon(context)),
+                AddAddressButton(onPressed: () => _addAddress(context)),
               ],
             ],
           ),

@@ -25,4 +25,17 @@ final class AddressRemoteDataSourceImpl implements AddressRemoteDataSource {
         if (item is Map) AddressModel.fromJson(Map<String, dynamic>.from(item)),
     ];
   }
+
+  @override
+  Future<AddressModel> addAddress(NewAddressModel address) async {
+    final response = await _apiClient.post<Map<String, dynamic>>(
+      ApiEndpoints.addresses,
+      data: address.toJson(),
+    );
+    final Map<String, dynamic>? data = response.data;
+    if (data == null) {
+      throw const FormatException('Address response is empty.');
+    }
+    return AddressModel.fromJson(data);
+  }
 }

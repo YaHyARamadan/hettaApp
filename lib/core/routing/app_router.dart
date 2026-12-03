@@ -3,6 +3,7 @@ import 'package:hetta/core/auth/auth_session.dart';
 import 'package:hetta/core/routing/main_shell.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/storage/local_storage.dart';
+import 'package:hetta/features/addresses/presentation/add_address/add_address_screen.dart';
 import 'package:hetta/features/addresses/presentation/addresses/addresses_screen.dart';
 import 'package:hetta/features/auth/presentation/login/login_screen.dart';
 import 'package:hetta/features/auth/presentation/otp/otp_screen.dart';
@@ -205,6 +206,13 @@ GoRouter createAppRouter(
                   path: 'addresses',
                   name: RouteNames.addresses,
                   builder: (context, state) => const AddressesScreen(),
+                  routes: [
+                    GoRoute(
+                      path: 'add',
+                      name: RouteNames.addAddress,
+                      builder: (context, state) => const AddAddressScreen(),
+                    ),
+                  ],
                 ),
                 GoRoute(
                   path: 'payment',

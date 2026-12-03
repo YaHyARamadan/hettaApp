@@ -32,5 +32,6 @@ abstract final class RouteNames {
   static const String orderTracking = 'orderTracking';
   static const String editProfile = 'editProfile';
   static const String addresses = 'addresses';
+  static const String addAddress = 'addAddress';
   static const String payment = 'payment';
 }

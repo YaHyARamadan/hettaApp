@@ -1,10 +1,12 @@
 import 'package:hetta/features/addresses/data/datasources/address_remote_datasource.dart';
 import 'package:hetta/features/addresses/data/models/address_model.dart';
 
-/// Dev-only data source. Replace it with AddressRemoteDataSourceImpl when the
-/// backend is available.
+/// Dev-only data source. It keeps added addresses in memory, so the add
+/// address flow can be tried without a backend.
 final class AddressMockDataSource implements AddressRemoteDataSource {
-  const AddressMockDataSource();
+  AddressMockDataSource();
+
+  final List<AddressModel> _added = [];
 
   @override
   Future<List<AddressModel>> getAddresses({
@@ -38,6 +40,22 @@ final class AddressMockDataSource implements AddressRemoteDataSource {
         city: city,
         isDefault: false,
       ),
+      ..._added,
     ];
+  }
+
+  @override
+  Future<AddressModel> addAddress(NewAddressModel address) async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final AddressModel created = AddressModel(
+      id: 'added-${_added.length + 1}',
+      type: address.type,
+      label: address.label,
+      street: address.street,
+      city: address.city,
+      isDefault: false,
+    );
+    _added.add(created);
+    return created;
   }
 }

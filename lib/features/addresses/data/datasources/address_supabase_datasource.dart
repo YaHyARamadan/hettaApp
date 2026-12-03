@@ -20,4 +20,16 @@ final class AddressSupabaseDataSource implements AddressRemoteDataSource {
             .order('created_at');
         return rows.map(AddressModel.fromJson).toList();
       });
+
+  @override
+  Future<AddressModel> addAddress(NewAddressModel address) =>
+      supabaseGuard(() async {
+        // user_id defaults to auth.uid(); row level security enforces it.
+        final row = await _client
+            .from('addresses')
+            .insert(address.toJson())
+            .select('id,type,label,street,city,is_default')
+            .single();
+        return AddressModel.fromJson(row);
+      });
 }

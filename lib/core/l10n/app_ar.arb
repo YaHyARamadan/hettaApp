@@ -868,5 +868,22 @@
   "searchNoResultsTitle": "مفيش نتايج",
   "@searchNoResultsTitle": {
     "description": "searchNoResultsTitle"
-  }
+  },
+  "addAddressTitle": "إضافة عنوان",
+  "addAddressSearchHint": "ابحث عن شارع أو مكان",
+  "addAddressUseMyLocation": "استخدم موقعي",
+  "addAddressStreet": "الشارع والمبنى",
+  "addAddressCity": "المدينة",
+  "addAddressSave": "حفظ العنوان",
+  "addAddressSaved": "تم حفظ العنوان",
+  "addAddressResolving": "جاري تحديد العنوان…",
+  "addAddressMoveMap": "حرّك الخريطة لتضع الدبوس على بابك",
+  "addAddressMapLabel": "خريطة اختيار العنوان",
+  "locationServiceOff": "خدمة الموقع مقفولة. شغّلها علشان نستخدم موقعك.",
+  "locationDenied": "اسمح بالوصول للموقع علشان نستخدم موقعك.",
+  "locationDeniedForever": "الوصول للموقع محظور. اسمح بيه من إعدادات التطبيق.",
+  "locationUnavailable": "مقدرناش نحدد موقعك. حاول تاني.",
+  "addressTypeHome": "البيت",
+  "addressTypeWork": "الشغل",
+  "addressTypeOther": "آخر"
 }

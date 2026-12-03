@@ -34,6 +34,17 @@ final class UnauthorizedFailure extends Failure {
   const UnauthorizedFailure(super.message);
 }
 
+/// The device location could not be read; [problem] says why, so the screen
+/// can offer the right fix (turn location on, allow it, open settings).
+final class LocationFailure extends Failure {
+  const LocationFailure(super.message, this.problem);
+
+  final LocationProblem problem;
+
+  @override
+  List<Object?> get props => [message, problem];
+}
+
 /// Maps a data-layer exception to the matching failure.
 extension AppExceptionX on AppException {
   Failure toFailure() => switch (this) {
@@ -41,5 +52,6 @@ extension AppExceptionX on AppException {
     NetworkException() => NetworkFailure(message),
     CacheException() => CacheFailure(message),
     UnauthorizedException() => UnauthorizedFailure(message),
+    LocationException(:final problem) => LocationFailure(message, problem),
   };
 }
