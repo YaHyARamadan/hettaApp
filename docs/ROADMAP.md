@@ -39,7 +39,7 @@ The customer's tracking screen re-reads every 15 s; staff lists every 15-20 s.
 - [x] Swipe to delete: cart (with Undo), addresses, admin products and offers
 - [x] Animated ambient background on every yellow screen (stops with
       reduced motion)
-- [x] Map tiles from CARTO (OSM tile servers block apps), Nominatim with a
+- [x] Map tiles from OpenStreetMap with the app user agent (CARTO needs a key), Nominatim with a
       proper User-Agent; directions open Google Maps without an API key
 - [x] Forgot password by email link + deep link `com.hetta.app://reset-callback`
 - [x] List order bug (Supabase `order()` defaults to descending)
