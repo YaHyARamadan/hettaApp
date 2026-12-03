@@ -28,4 +28,18 @@ final class AddressRepositoryImpl implements AddressRepository {
         );
         return model.toEntity();
       });
+
+  @override
+  Future<Either<Failure, Unit>> setDefaultAddress(String addressId) =>
+      guardRequest(() async {
+        await _dataSource.setDefaultAddress(addressId);
+        return unit;
+      });
+
+  @override
+  Future<Either<Failure, Unit>> deleteAddress(String addressId) =>
+      guardRequest(() async {
+        await _dataSource.deleteAddress(addressId);
+        return unit;
+      });
 }

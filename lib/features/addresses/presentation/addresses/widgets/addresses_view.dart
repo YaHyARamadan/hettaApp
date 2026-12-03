@@ -1,6 +1,5 @@
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/routing/route_names.dart';
-import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_icons.dart';
@@ -10,7 +9,9 @@ import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_hero_banner.dart';
+import 'package:hetta/features/addresses/domain/entities/address.dart';
 import 'package:hetta/features/addresses/presentation/addresses/cubit/addresses_cubit.dart';
+import 'package:hetta/features/addresses/presentation/addresses/widgets/address_actions_sheet.dart';
 import 'package:hetta/features/addresses/presentation/addresses/cubit/addresses_state.dart';
 import 'package:hetta/features/addresses/presentation/addresses/widgets/add_address_button.dart';
 import 'package:hetta/features/addresses/presentation/addresses/widgets/address_list.dart';
@@ -22,8 +23,21 @@ const String _heroAsset = AppIllustrations.mapMascot;
 class AddressesView extends StatelessWidget {
   const AddressesView({super.key});
 
-  void _showComingSoon(BuildContext context) {
-    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
+  Future<void> _manage(BuildContext context, Address address) async {
+    final AddressesCubit cubit = context.read<AddressesCubit>();
+    final String languageCode = Localizations.localeOf(context).languageCode;
+    final AddressAction? action = await AddressActionsSheet.show(
+      context,
+      address,
+    );
+    switch (action) {
+      case AddressAction.makeDefault:
+        await cubit.makeDefault(address, languageCode);
+      case AddressAction.delete:
+        await cubit.remove(address, languageCode);
+      case null:
+        break;
+    }
   }
 
   Future<void> _addAddress(BuildContext context) async {
@@ -66,7 +80,7 @@ class AddressesView extends StatelessWidget {
                   ),
                 AddressesLoaded(:final addresses) => AddressList(
                   addresses: addresses,
-                  onAddressTap: (_) => _showComingSoon(context),
+                  onAddressTap: (address) => _manage(context, address),
                 ),
               },
               if (state is AddressesLoaded) ...[

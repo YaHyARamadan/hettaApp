@@ -46,6 +46,14 @@ final class _Addresses implements AddressRepository {
   @override
   Future<Either<Failure, Address>> addAddress(NewAddress address) async =>
       throw UnimplementedError();
+
+  @override
+  Future<Either<Failure, Unit>> setDefaultAddress(String addressId) async =>
+      throw UnimplementedError();
+
+  @override
+  Future<Either<Failure, Unit>> deleteAddress(String addressId) async =>
+      throw UnimplementedError();
 }
 
 final class _Payments implements PaymentRepository {

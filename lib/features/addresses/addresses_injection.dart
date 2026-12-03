@@ -12,6 +12,7 @@ import 'package:hetta/features/addresses/data/datasources/nominatim_geocoding_da
 import 'package:hetta/features/addresses/data/repositories/location_repository_impl.dart';
 import 'package:hetta/features/addresses/domain/repositories/location_repository.dart';
 import 'package:hetta/features/addresses/domain/usecases/add_address_usecase.dart';
+import 'package:hetta/features/addresses/domain/usecases/manage_address_usecases.dart';
 import 'package:hetta/features/addresses/domain/usecases/location_usecases.dart';
 import 'package:hetta/features/addresses/presentation/add_address/cubit/add_address_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
@@ -49,7 +50,19 @@ void registerAddressesFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(
       () => SearchPlacesUseCase(getIt<LocationRepository>()),
     )
-    ..registerFactory(() => AddressesCubit(getIt<GetAddressesUseCase>()))
+    ..registerLazySingleton(
+      () => SetDefaultAddressUseCase(getIt<AddressRepository>()),
+    )
+    ..registerLazySingleton(
+      () => DeleteAddressUseCase(getIt<AddressRepository>()),
+    )
+    ..registerFactory(
+      () => AddressesCubit(
+        getIt<GetAddressesUseCase>(),
+        getIt<SetDefaultAddressUseCase>(),
+        getIt<DeleteAddressUseCase>(),
+      ),
+    )
     ..registerFactory(
       () => AddAddressCubit(
         getIt<GetCurrentPointUseCase>(),

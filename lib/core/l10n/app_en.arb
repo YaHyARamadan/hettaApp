@@ -262,5 +262,9 @@
   "supportCall": "Call us",
   "supportWhatsApp": "WhatsApp",
   "supportEmail": "Email",
-  "supportNotAvailable": "Contact details aren't available right now."
+  "supportNotAvailable": "Contact details aren't available right now.",
+  "addressMakeDefault": "Set as default",
+  "addressDelete": "Delete address",
+  "addressDeleteTitle": "Delete this address?",
+  "addressDeleteMessage": "\"{label}\" will be removed for good."
 }

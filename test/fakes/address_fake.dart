@@ -7,6 +7,8 @@ final class AddressMockDataSource implements AddressRemoteDataSource {
   AddressMockDataSource();
 
   final List<AddressModel> _added = [];
+  final Set<String> _removed = {};
+  String _defaultId = 'home';
 
   @override
   Future<List<AddressModel>> getAddresses({
@@ -15,14 +17,14 @@ final class AddressMockDataSource implements AddressRemoteDataSource {
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final bool isArabic = languageCode.toLowerCase().startsWith('ar');
     final String city = isArabic ? 'الإسكندرية، مصر' : 'Alexandria, Egypt';
-    return [
+    final List<AddressModel> all = [
       AddressModel(
         id: 'home',
         type: 'home',
         label: isArabic ? 'البيت' : 'Home',
         street: isArabic ? '123 شارع مين' : '123 Main Street',
         city: city,
-        isDefault: true,
+        isDefault: _defaultId == 'home',
       ),
       AddressModel(
         id: 'work',
@@ -30,7 +32,7 @@ final class AddressMockDataSource implements AddressRemoteDataSource {
         label: isArabic ? 'الشغل' : 'Work',
         street: isArabic ? '45 شارع البيزنس' : '45 Business Ave',
         city: city,
-        isDefault: false,
+        isDefault: _defaultId == 'work',
       ),
       AddressModel(
         id: 'grandma',
@@ -38,10 +40,25 @@ final class AddressMockDataSource implements AddressRemoteDataSource {
         label: isArabic ? 'بيت تيتة' : "Grandma's House",
         street: isArabic ? '12 شارع النصر' : '12 El-Nasr St',
         city: city,
-        isDefault: false,
+        isDefault: _defaultId == 'grandma',
       ),
       ..._added,
     ];
+    return [
+      for (final AddressModel a in all)
+        if (!_removed.contains(a.id)) a,
+    ];
+  }
+
+  @override
+  Future<void> setDefaultAddress(String addressId) async {
+    _defaultId = addressId;
+  }
+
+  @override
+  Future<void> deleteAddress(String addressId) async {
+    _removed.add(addressId);
+    _added.removeWhere((a) => a.id == addressId);
   }
 
   @override

@@ -5,6 +5,7 @@ import 'package:hetta/features/addresses/domain/entities/address.dart';
 import 'package:hetta/features/addresses/domain/entities/new_address.dart';
 import 'package:hetta/features/addresses/domain/repositories/address_repository.dart';
 import 'package:hetta/features/addresses/domain/usecases/get_addresses_usecase.dart';
+import 'package:hetta/features/addresses/domain/usecases/manage_address_usecases.dart';
 import 'package:hetta/features/addresses/presentation/addresses/addresses_screen.dart';
 import 'package:hetta/features/addresses/presentation/addresses/cubit/addresses_cubit.dart';
 
@@ -22,6 +23,14 @@ final class _FakeAddressRepository implements AddressRepository {
 
   @override
   Future<Either<Failure, Address>> addAddress(NewAddress address) async =>
+      throw UnimplementedError();
+
+  @override
+  Future<Either<Failure, Unit>> setDefaultAddress(String addressId) async =>
+      throw UnimplementedError();
+
+  @override
+  Future<Either<Failure, Unit>> deleteAddress(String addressId) async =>
       throw UnimplementedError();
 }
 
@@ -43,8 +52,13 @@ const Address _work = Address(
   isDefault: false,
 );
 
-AddressesScreen _screen(_FakeAddressRepository repository) =>
-    AddressesScreen(cubit: AddressesCubit(GetAddressesUseCase(repository)));
+AddressesScreen _screen(_FakeAddressRepository repository) => AddressesScreen(
+  cubit: AddressesCubit(
+    GetAddressesUseCase(repository),
+    SetDefaultAddressUseCase(repository),
+    DeleteAddressUseCase(repository),
+  ),
+);
 
 void main() {
   testWidgets('shows the addresses with the default badge', (tester) async {

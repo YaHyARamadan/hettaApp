@@ -1,5 +1,4 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
-import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_error_view.dart';
@@ -17,13 +16,11 @@ class SearchResultsSection extends StatelessWidget {
     super.key,
     required this.state,
     required this.onRetry,
-    required this.onFilter,
     required this.onAddToCart,
   });
 
   final SearchState state;
   final VoidCallback onRetry;
-  final VoidCallback onFilter;
   final ValueChanged<Product> onAddToCart;
 
   @override
@@ -34,14 +31,7 @@ class SearchResultsSection extends StatelessWidget {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 8, 4, 4),
           sliver: SliverToBoxAdapter(
-            child: AppSectionHeader(
-              title: l10n.searchResults,
-              trailing: IconButton(
-                onPressed: onFilter,
-                tooltip: l10n.searchFilter,
-                icon: const Icon(AppIcons.tune, color: AppColors.onSurface),
-              ),
-            ),
+            child: AppSectionHeader(title: l10n.searchResults),
           ),
         ),
         switch (state.resultsStatus) {

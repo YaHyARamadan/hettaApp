@@ -1,3 +1,5 @@
+import 'package:hetta/features/cart/cart.dart';
+import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -36,8 +38,9 @@ class SearchViewState extends State<SearchView> {
     context.read<SearchCubit>().submit(term);
   }
 
-  void _showComingSoon() {
-    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
+  void _addToCart(Product product) {
+    context.read<CartCubit>().add(product);
+    AppSnackBar.success(context, AppLocalizations.of(context).productAdded);
   }
 
   @override
@@ -78,8 +81,7 @@ class SearchViewState extends State<SearchView> {
                         SearchResultsSection(
                           state: state,
                           onRetry: cubit.retry,
-                          onFilter: _showComingSoon,
-                          onAddToCart: (_) => _showComingSoon(),
+                          onAddToCart: _addToCart,
                         ),
                         const SliverToBoxAdapter(child: SizedBox(height: 32)),
                       ],

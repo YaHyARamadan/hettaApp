@@ -30,7 +30,8 @@ void main() {
     expect(find.text('Choose Your Payment Method'), findsOneWidget);
     expect(find.text('Cash on Delivery'), findsOneWidget);
     expect(find.text('Visa / Mastercard'), findsOneWidget);
-    expect(find.text('Add New Card'), findsOneWidget);
+    // Adding a card needs a payment provider, so the row is not offered yet.
+    expect(find.text('Add New Card'), findsNothing);
     expect(find.text('Confirm Payment'), findsOneWidget);
     expect(_isSelected(tester, 'Cash on Delivery'), isTrue);
 

@@ -10,4 +10,8 @@ abstract interface class AddressRemoteDataSource {
   Future<List<AddressModel>> getAddresses({required String languageCode});
 
   Future<AddressModel> addAddress(NewAddressModel address);
+
+  Future<void> setDefaultAddress(String addressId);
+
+  Future<void> deleteAddress(String addressId);
 }

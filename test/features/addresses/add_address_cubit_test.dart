@@ -68,6 +68,14 @@ final class _FakeAddresses implements AddressRepository {
           ),
         );
   }
+
+  @override
+  Future<Either<Failure, Unit>> setDefaultAddress(String addressId) async =>
+      throw UnimplementedError();
+
+  @override
+  Future<Either<Failure, Unit>> deleteAddress(String addressId) async =>
+      throw UnimplementedError();
 }
 
 void main() {

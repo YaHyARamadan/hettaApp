@@ -32,4 +32,14 @@ final class AddressSupabaseDataSource implements AddressRemoteDataSource {
             .single();
         return AddressModel.fromJson(row);
       });
+
+  @override
+  Future<void> setDefaultAddress(String addressId) => supabaseGuard(
+    () => _client.rpc('set_default_address', params: {'address_id': addressId}),
+  );
+
+  @override
+  Future<void> deleteAddress(String addressId) => supabaseGuard(
+    () => _client.from('addresses').delete().eq('id', addressId),
+  );
 }

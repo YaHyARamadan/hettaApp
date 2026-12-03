@@ -30,10 +30,6 @@ class PaymentView extends StatelessWidget {
     if (context.canPop()) context.pop();
   }
 
-  void _showComingSoon(BuildContext context) {
-    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
-  }
-
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -73,7 +69,6 @@ class PaymentView extends StatelessWidget {
                           methods: methods,
                           selectedMethodId: selectedMethodId,
                           onSelect: context.read<PaymentCubit>().select,
-                          onAddCard: () => _showComingSoon(context),
                         ),
                     },
                     if (state is PaymentReady) ...[

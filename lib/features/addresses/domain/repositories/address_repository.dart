@@ -8,6 +8,12 @@ abstract interface class AddressRepository {
     required String languageCode,
   });
 
+  /// Makes [addressId] the only default address.
+  Future<Either<Failure, Unit>> setDefaultAddress(String addressId);
+
+  /// Removes [addressId].
+  Future<Either<Failure, Unit>> deleteAddress(String addressId);
+
   /// Saves [address] for the signed-in user and returns it with its id.
   Future<Either<Failure, Address>> addAddress(NewAddress address);
 }

@@ -908,5 +908,16 @@
   "supportCall": "اتصل بينا",
   "supportWhatsApp": "واتساب",
   "supportEmail": "إيميل",
-  "supportNotAvailable": "بيانات التواصل مش متاحة دلوقتي."
+  "supportNotAvailable": "بيانات التواصل مش متاحة دلوقتي.",
+  "addressMakeDefault": "خليه العنوان الأساسي",
+  "addressDelete": "حذف العنوان",
+  "addressDeleteTitle": "تحذف العنوان؟",
+  "addressDeleteMessage": "هيتم حذف \"{label}\" نهائياً.",
+  "@addressDeleteMessage": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  }
 }
