@@ -15,6 +15,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
     await configureDependencies(
+      showSplash: false,
       hasAccessToken: true,
       secureStorage: MemorySecureStorage(),
     );

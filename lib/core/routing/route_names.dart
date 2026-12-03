@@ -1,5 +1,7 @@
 /// Named-route identifiers, used with `context.goNamed` and `context.pushNamed`.
 abstract final class RouteNames {
+  static const String splash = 'splash';
+
   // Onboarding and auth.
   static const String onboarding = 'onboarding';
   static const String login = 'login';

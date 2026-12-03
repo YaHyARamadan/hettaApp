@@ -1,3 +1,5 @@
+import 'dart:ui' show Size;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hetta/app.dart';
 import 'package:hetta/core/di/injection_container.dart';
@@ -16,6 +18,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
     await configureDependencies(
+      showSplash: false,
       hasAccessToken: true,
       secureStorage: MemorySecureStorage(),
     );
@@ -24,6 +27,9 @@ void main() {
   tearDown(getIt.reset);
 
   Future<void> openOrders(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(480, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const HettaApp());
     await _settle(tester);
     await tester.tap(find.text('Orders').last);

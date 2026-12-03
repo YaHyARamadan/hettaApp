@@ -16,6 +16,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
     await configureDependencies(
+      showSplash: false,
       hasAccessToken: true,
       secureStorage: MemorySecureStorage(),
     );
@@ -24,6 +25,9 @@ void main() {
   tearDown(getIt.reset);
 
   Future<void> openBurger(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(480, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const HettaApp());
     await _settle(tester);
     // "Popular now" is below the fold, so it isn't built until scrolled to.
@@ -83,6 +87,9 @@ void main() {
   });
 
   testWidgets('an empty cart offers a way back to the menu', (tester) async {
+    tester.view.physicalSize = const Size(480, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const HettaApp());
     await _settle(tester);
 

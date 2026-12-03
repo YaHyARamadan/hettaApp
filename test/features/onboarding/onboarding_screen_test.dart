@@ -9,7 +9,7 @@ void main() {
   setUp(() async {
     // Nothing saved yet, so the onboarding has not been seen.
     SharedPreferences.setMockInitialValues({});
-    await configureDependencies(hasAccessToken: false);
+    await configureDependencies(showSplash: false, hasAccessToken: false);
   });
 
   tearDown(getIt.reset);

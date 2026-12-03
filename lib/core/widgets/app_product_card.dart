@@ -4,6 +4,7 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
+import 'package:hetta/core/widgets/app_pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A product tile: image, name, price and a quick-add button. Used on home
@@ -31,57 +32,60 @@ class AppProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String languageCode = Localizations.localeOf(context).languageCode;
-    return Material(
-      color: AppColors.surfaceCream,
-      borderRadius: BorderRadius.circular(16),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Center(
-                  child: AppNetworkImage(
-                    source: imageUrl,
-                    fit: BoxFit.contain,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.caption.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.onSurface,
-                ),
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      Formatters.formatCurrency(
-                        priceInPiasters / 100,
-                        languageCode,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.caption.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.onSurface,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
+    return AppPressable(
+      enabled: onTap != null,
+      child: Material(
+        color: AppColors.surfaceCream,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Center(
+                    child: AppNetworkImage(
+                      source: imageUrl,
+                      fit: BoxFit.contain,
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  _QuickAddButton(label: addLabel, onTap: onAdd),
-                ],
-              ),
-            ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.caption.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.onSurface,
+                  ),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        Formatters.formatCurrency(
+                          priceInPiasters / 100,
+                          languageCode,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.caption.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.onSurface,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                    _QuickAddButton(label: addLabel, onTap: onAdd),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

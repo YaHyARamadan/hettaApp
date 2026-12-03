@@ -32,6 +32,7 @@ Future<void> configureDependencies({
   bool? hasAccessToken,
   SecureStorage? secureStorage,
   SupabaseClient? supabase,
+  bool showSplash = true,
 }) async {
   final SharedPreferences sharedPreferences =
       await SharedPreferences.getInstance();
@@ -52,7 +53,11 @@ Future<void> configureDependencies({
     ),
   );
   getIt.registerLazySingleton<GoRouter>(
-    () => createAppRouter(getIt<LocalStorage>(), getIt<AuthSession>()),
+    () => createAppRouter(
+      getIt<LocalStorage>(),
+      getIt<AuthSession>(),
+      showSplash: showSplash,
+    ),
   );
 
   // Each feature registers its own data sources, repositories, use cases

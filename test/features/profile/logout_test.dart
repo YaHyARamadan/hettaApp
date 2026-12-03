@@ -15,7 +15,11 @@ void main() {
     storage = MemorySecureStorage()
       ..accessToken = 'access'
       ..refreshToken = 'refresh';
-    await configureDependencies(hasAccessToken: true, secureStorage: storage);
+    await configureDependencies(
+      showSplash: false,
+      hasAccessToken: true,
+      secureStorage: storage,
+    );
   });
 
   tearDown(getIt.reset);

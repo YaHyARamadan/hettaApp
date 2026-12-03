@@ -16,6 +16,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
     await configureDependencies(
+      showSplash: false,
       hasAccessToken: true,
       secureStorage: MemorySecureStorage(),
     );
@@ -25,6 +26,9 @@ void main() {
 
   /// Opens a row of the profile menu, scrolling it clear of the nav bar.
   Future<void> openFromProfile(WidgetTester tester, String row) async {
+    tester.view.physicalSize = const Size(480, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const HettaApp());
     await _settle(tester);
     await tester.tap(find.text('Profile').last);
@@ -62,6 +66,9 @@ void main() {
   testWidgets('the heart on a product page removes a saved favorite', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(480, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(const HettaApp());
     await _settle(tester);
     // "Popular now" is below the fold, so scroll to it first.

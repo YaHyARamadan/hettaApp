@@ -6,6 +6,7 @@ import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/addresses/presentation/addresses/addresses_screen.dart';
 import 'package:hetta/features/auth/presentation/login/login_screen.dart';
 import 'package:hetta/features/auth/presentation/otp/otp_screen.dart';
+import 'package:hetta/features/splash/presentation/splash/splash_screen.dart';
 import 'package:hetta/features/auth/presentation/signup/signup_screen.dart';
 import 'package:hetta/features/cart/presentation/cart/cart_screen.dart';
 import 'package:hetta/features/catalog/presentation/categories/categories_screen.dart';
@@ -34,6 +35,7 @@ String? authRedirect(
   required bool onboardingSeen,
   required bool signedIn,
 }) {
+  if (location == _splashPath) return null;
   if (!onboardingSeen) {
     return location == _onboardingPath ? null : _onboardingPath;
   }
@@ -48,169 +50,177 @@ String? authRedirect(
 ///
 /// The four tabs live in the shell and keep the bottom navigation; the
 /// purchase flow (product, cart, checkout, order placed) is full screen.
-GoRouter createAppRouter(LocalStorage localStorage, AuthSession session) =>
-    GoRouter(
-      initialLocation: _homePath,
-      refreshListenable: session,
-      redirect: (context, state) => authRedirect(
-        state.matchedLocation,
-        onboardingSeen: localStorage.getOnboardingSeen(),
-        signedIn: session.isSignedIn,
-      ),
-      routes: [
-        GoRoute(
-          path: _onboardingPath,
-          name: RouteNames.onboarding,
-          builder: (context, state) => const OnboardingScreen(),
-        ),
-        GoRoute(
-          path: _loginPath,
-          name: RouteNames.login,
-          builder: (context, state) => const LoginScreen(),
-        ),
-        GoRoute(
-          path: _signupPath,
-          name: RouteNames.signup,
-          builder: (context, state) => const SignupScreen(),
-        ),
-        GoRoute(
-          path: _otpPath,
-          name: RouteNames.otp,
-          builder: (context, state) => OtpScreen(email: state.extra as String?),
-        ),
-        GoRoute(
-          path: '/product/:productId',
-          name: RouteNames.product,
-          builder: (context, state) => ProductDetailsScreen(
-            productId: state.pathParameters['productId']!,
-          ),
-        ),
-        GoRoute(
-          path: '/favorites',
-          name: RouteNames.favorites,
-          builder: (context, state) => const FavoritesScreen(),
-        ),
-        GoRoute(
-          path: '/offers',
-          name: RouteNames.offers,
-          builder: (context, state) => const OffersScreen(),
-        ),
-        GoRoute(
-          path: '/notifications',
-          name: RouteNames.notifications,
-          builder: (context, state) => const NotificationsScreen(),
-        ),
-        GoRoute(
-          path: '/cart',
-          name: RouteNames.cart,
-          builder: (context, state) => const CartScreen(),
-        ),
-        GoRoute(
-          path: '/checkout',
-          name: RouteNames.checkout,
-          builder: (context, state) => const CheckoutScreen(),
-        ),
-        GoRoute(
-          path: '/order-placed/:orderId',
-          name: RouteNames.orderPlaced,
-          builder: (context, state) =>
-              OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
-        ),
-        StatefulShellRoute.indexedStack(
-          builder: (context, state, navigationShell) =>
-              MainShell(navigationShell: navigationShell),
-          branches: [
-            StatefulShellBranch(
+GoRouter createAppRouter(
+  LocalStorage localStorage,
+  AuthSession session, {
+  bool showSplash = true,
+}) => GoRouter(
+  initialLocation: showSplash ? _splashPath : _homePath,
+  refreshListenable: session,
+  redirect: (context, state) => authRedirect(
+    state.matchedLocation,
+    onboardingSeen: localStorage.getOnboardingSeen(),
+    signedIn: session.isSignedIn,
+  ),
+  routes: [
+    GoRoute(
+      path: _splashPath,
+      name: RouteNames.splash,
+      builder: (context, state) => const SplashScreen(),
+    ),
+    GoRoute(
+      path: _onboardingPath,
+      name: RouteNames.onboarding,
+      builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: _loginPath,
+      name: RouteNames.login,
+      builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: _signupPath,
+      name: RouteNames.signup,
+      builder: (context, state) => const SignupScreen(),
+    ),
+    GoRoute(
+      path: _otpPath,
+      name: RouteNames.otp,
+      builder: (context, state) => OtpScreen(email: state.extra as String?),
+    ),
+    GoRoute(
+      path: '/product/:productId',
+      name: RouteNames.product,
+      builder: (context, state) =>
+          ProductDetailsScreen(productId: state.pathParameters['productId']!),
+    ),
+    GoRoute(
+      path: '/favorites',
+      name: RouteNames.favorites,
+      builder: (context, state) => const FavoritesScreen(),
+    ),
+    GoRoute(
+      path: '/offers',
+      name: RouteNames.offers,
+      builder: (context, state) => const OffersScreen(),
+    ),
+    GoRoute(
+      path: '/notifications',
+      name: RouteNames.notifications,
+      builder: (context, state) => const NotificationsScreen(),
+    ),
+    GoRoute(
+      path: '/cart',
+      name: RouteNames.cart,
+      builder: (context, state) => const CartScreen(),
+    ),
+    GoRoute(
+      path: '/checkout',
+      name: RouteNames.checkout,
+      builder: (context, state) => const CheckoutScreen(),
+    ),
+    GoRoute(
+      path: '/order-placed/:orderId',
+      name: RouteNames.orderPlaced,
+      builder: (context, state) =>
+          OrderPlacedScreen(orderId: state.pathParameters['orderId']!),
+    ),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          MainShell(navigationShell: navigationShell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: _homePath,
+              name: RouteNames.home,
+              builder: (context, state) => const HomeScreen(),
               routes: [
                 GoRoute(
-                  path: _homePath,
-                  name: RouteNames.home,
-                  builder: (context, state) => const HomeScreen(),
-                  routes: [
-                    GoRoute(
-                      path: 'search',
-                      name: RouteNames.search,
-                      builder: (context, state) => const SearchScreen(),
-                    ),
-                  ],
+                  path: 'search',
+                  name: RouteNames.search,
+                  builder: (context, state) => const SearchScreen(),
                 ),
               ],
             ),
-            StatefulShellBranch(
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/categories',
+              name: RouteNames.categories,
+              builder: (context, state) => const CategoriesScreen(),
               routes: [
                 GoRoute(
-                  path: '/categories',
-                  name: RouteNames.categories,
-                  builder: (context, state) => const CategoriesScreen(),
-                  routes: [
-                    GoRoute(
-                      path: ':categoryId',
-                      name: RouteNames.categoryProducts,
-                      builder: (context, state) => CategoryProductsScreen(
-                        categoryId: state.pathParameters['categoryId']!,
-                        title: state.extra as String?,
-                      ),
-                    ),
-                  ],
+                  path: ':categoryId',
+                  name: RouteNames.categoryProducts,
+                  builder: (context, state) => CategoryProductsScreen(
+                    categoryId: state.pathParameters['categoryId']!,
+                    title: state.extra as String?,
+                  ),
                 ),
               ],
             ),
-            StatefulShellBranch(
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/orders',
+              name: RouteNames.orders,
+              builder: (context, state) => const OrdersScreen(),
               routes: [
                 GoRoute(
-                  path: '/orders',
-                  name: RouteNames.orders,
-                  builder: (context, state) => const OrdersScreen(),
-                  routes: [
-                    GoRoute(
-                      path: 'details/:orderId',
-                      name: RouteNames.orderDetails,
-                      builder: (context, state) => OrderDetailsScreen(
-                        orderId: state.pathParameters['orderId']!,
-                      ),
-                    ),
-                    GoRoute(
-                      path: 'tracking/:orderId',
-                      name: RouteNames.orderTracking,
-                      builder: (context, state) => OrderTrackingScreen(
-                        orderId: state.pathParameters['orderId']!,
-                      ),
-                    ),
-                  ],
+                  path: 'details/:orderId',
+                  name: RouteNames.orderDetails,
+                  builder: (context, state) => OrderDetailsScreen(
+                    orderId: state.pathParameters['orderId']!,
+                  ),
+                ),
+                GoRoute(
+                  path: 'tracking/:orderId',
+                  name: RouteNames.orderTracking,
+                  builder: (context, state) => OrderTrackingScreen(
+                    orderId: state.pathParameters['orderId']!,
+                  ),
                 ),
               ],
             ),
-            StatefulShellBranch(
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/profile',
+              name: RouteNames.profile,
+              builder: (context, state) => const ProfileScreen(),
               routes: [
                 GoRoute(
-                  path: '/profile',
-                  name: RouteNames.profile,
-                  builder: (context, state) => const ProfileScreen(),
-                  routes: [
-                    GoRoute(
-                      path: 'edit',
-                      name: RouteNames.editProfile,
-                      builder: (context, state) => const EditProfileScreen(),
-                    ),
-                    GoRoute(
-                      path: 'addresses',
-                      name: RouteNames.addresses,
-                      builder: (context, state) => const AddressesScreen(),
-                    ),
-                    GoRoute(
-                      path: 'payment',
-                      name: RouteNames.payment,
-                      builder: (context, state) => const PaymentScreen(),
-                    ),
-                  ],
+                  path: 'edit',
+                  name: RouteNames.editProfile,
+                  builder: (context, state) => const EditProfileScreen(),
+                ),
+                GoRoute(
+                  path: 'addresses',
+                  name: RouteNames.addresses,
+                  builder: (context, state) => const AddressesScreen(),
+                ),
+                GoRoute(
+                  path: 'payment',
+                  name: RouteNames.payment,
+                  builder: (context, state) => const PaymentScreen(),
                 ),
               ],
             ),
           ],
         ),
       ],
-    );
+    ),
+  ],
+);
 
+const String _splashPath = '/splash';
 const String _onboardingPath = '/onboarding';
 const String _loginPath = '/login';
 const String _signupPath = '/signup';

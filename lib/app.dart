@@ -3,10 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/storage/local_storage.dart';
+import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_theme.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:responsive_framework/responsive_framework.dart';
 
 class HettaApp extends StatelessWidget {
   const HettaApp({super.key});
@@ -29,6 +31,20 @@ class HettaApp extends StatelessWidget {
         theme: AppTheme.light,
 
         routerConfig: getIt<GoRouter>(),
+        // Phones fill the screen; tablets and desktop get a centered column
+        // the width of a phone instead of a stretched layout.
+        builder: (context, child) => ResponsiveBreakpoints.builder(
+          breakpoints: const [
+            Breakpoint(start: 0, end: 480, name: MOBILE),
+            Breakpoint(start: 481, end: 900, name: TABLET),
+            Breakpoint(start: 901, end: double.infinity, name: DESKTOP),
+          ],
+          child: MaxWidthBox(
+            maxWidth: 480,
+            backgroundColor: AppColors.primaryDeep,
+            child: child!,
+          ),
+        ),
         locale: savedLocale == null ? null : Locale(savedLocale),
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: const [

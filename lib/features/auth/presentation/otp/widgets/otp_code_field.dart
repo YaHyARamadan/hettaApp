@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/config/app_config.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/features/auth/presentation/otp/cubit/otp_cubit.dart';
@@ -8,7 +9,7 @@ import 'package:pinput/pinput.dart';
 /// The width of the pin row and the buttons under it.
 const double otpContentWidth = 256;
 
-/// The four-digit code field. It's always laid out left to right, since a
+/// The code field (four digits on mocks, six on Supabase). It's always laid out left to right, since a
 /// code reads that way even in Arabic.
 class OtpCodeField extends StatelessWidget {
   const OtpCodeField({
@@ -22,15 +23,18 @@ class OtpCodeField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const PinTheme pinTheme = PinTheme(
-      width: 58,
+    // Supabase sends at least six digits; the mock backend uses four.
+    final int length = AppConfig.useSupabase ? 6 : 4;
+    final double pinWidth = length == 4 ? 58 : 36;
+    final PinTheme pinTheme = PinTheme(
+      width: pinWidth,
       height: 58,
-      textStyle: TextStyle(
+      textStyle: const TextStyle(
         fontSize: 24,
         fontWeight: FontWeight.w700,
         color: AppColors.onPrimary,
       ),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Color(0xE6FFFFFF),
         borderRadius: BorderRadius.all(Radius.circular(16)),
       ),
@@ -48,7 +52,7 @@ class OtpCodeField extends StatelessWidget {
         textDirection: TextDirection.ltr,
         child: Pinput(
           key: const ValueKey<String>('otp-input'),
-          length: 4,
+          length: length,
           autofocus: true,
           enabled: !isLoading,
           keyboardType: TextInputType.number,

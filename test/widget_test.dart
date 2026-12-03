@@ -9,7 +9,7 @@ void main() {
   setUp(() async {
     // The app opens on home only once the onboarding has been seen.
     SharedPreferences.setMockInitialValues({'onboarding_seen': true});
-    await configureDependencies(hasAccessToken: false);
+    await configureDependencies(showSplash: false, hasAccessToken: false);
   });
 
   tearDown(getIt.reset);
