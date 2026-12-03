@@ -12,7 +12,7 @@ abstract final class MockCatalog {
   static List<CategoryModel> categories(String languageCode) {
     final bool ar = _ar(languageCode);
     return [
-      CategoryModel(id: 'food', name: ar ? 'أكل' : 'Food', imageUrl: ''),
+      CategoryModel(id: 'food', name: ar ? 'أكل' : 'Food', imageUrl: 'assets/images/products/burger.png'),
       CategoryModel(
         id: 'groceries',
         name: ar ? 'بقالة' : 'Groceries',
@@ -44,7 +44,7 @@ abstract final class MockCatalog {
         priceInPiasters: 12000,
         originalPriceInPiasters: 15000,
         rating: 4.8,
-        imageUrl: '',
+        imageUrl: 'assets/images/products/burger.png',
       ),
       ProductModel(
         id: 'margherita-pizza',

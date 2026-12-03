@@ -35,7 +35,7 @@ final class SearchMockDataSource implements SearchRemoteDataSource {
         id: 'burger',
         name: isArabic ? 'برجر كلاسيك' : 'Classic Burger',
         priceInPiasters: 12000,
-        imageUrl: '',
+        imageUrl: 'assets/images/products/burger.png',
       ),
       ProductModel(
         id: 'pizza',
