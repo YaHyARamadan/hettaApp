@@ -1,4 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hetta/core/routing/route_names.dart';
+import 'package:hetta/core/theme/app_text_styles.dart';
+import 'package:hetta/core/utils/formatters.dart';
+import 'package:hetta/features/rider/presentation/rider_home/widgets/accept_order_sheet.dart';
 import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -41,10 +46,31 @@ class RiderOrderActions extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final RiderOrdersCubit cubit = context.read<RiderOrdersCubit>();
     if (!order.assignedToMe) {
-      return AppButton(
-        label: l10n.riderClaim,
-        trailingIcon: AppIcons.arrowForward,
-        onPressed: () => _run(context, () => cubit.claim(order.id)),
+      return Row(
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              onPressed: () => _run(context, () => cubit.reject(order.id)),
+              child: Text(l10n.riderReject),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 2,
+            child: AppButton(
+              label: l10n.riderClaim,
+              trailingIcon: AppIcons.check,
+              onPressed: () async {
+                final int? fee = await AcceptOrderSheet.show(context);
+                if (fee == null || !context.mounted) return;
+                await _run(
+                  context,
+                  () => cubit.claim(order.id, extraFeeInPiasters: fee),
+                );
+              },
+            ),
+          ),
+        ],
       );
     }
     final bool onTheWay = order.status == OrderStatus.onTheWay;
@@ -80,6 +106,28 @@ class RiderOrderActions extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () => context.pushNamed(
+            RouteNames.orderChat,
+            pathParameters: {'orderId': order.id},
+          ),
+          icon: const Icon(Icons.chat_bubble_outline_rounded),
+          label: Text(l10n.chatWithCustomer),
+        ),
+        if (order.awaitingFeeAnswer) ...[
+          const SizedBox(height: 8),
+          Text(
+            l10n.riderWaitingFee(
+              Formatters.formatPiasters(
+                order.extraFeeInPiasters,
+                Localizations.localeOf(context).languageCode,
+              ),
+            ),
+            textAlign: TextAlign.center,
+            style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ],
         if (order.hasPickup && !onTheWay && !done) ...[
           const SizedBox(height: 8),
           OutlinedButton.icon(
@@ -94,7 +142,7 @@ class RiderOrderActions extends StatelessWidget {
             label: Text(l10n.riderDirectionsToShop),
           ),
         ],
-        if (!done) ...[
+        if (!done && !order.awaitingFeeAnswer) ...[
           const SizedBox(height: 8),
           AppButton(
             label: onTheWay ? l10n.riderDelivered : l10n.riderPickedUp,

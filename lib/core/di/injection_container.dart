@@ -4,6 +4,7 @@ import 'package:hetta/core/auth/auth_session.dart';
 import 'package:hetta/core/routing/app_router.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/admin/admin_injection.dart';
+import 'package:hetta/features/chat/chat_injection.dart';
 import 'package:hetta/features/rider/rider_injection.dart';
 import 'package:hetta/features/addresses/addresses_injection.dart';
 import 'package:hetta/features/auth/auth_injection.dart';
@@ -70,4 +71,5 @@ Future<void> configureDependencies({
   registerSupportFeature(getIt, supabase: supabase);
   registerAdminFeature(getIt, supabase: supabase);
   registerRiderFeature(getIt, supabase: supabase);
+  registerChatFeature(getIt, supabase: supabase);
 }

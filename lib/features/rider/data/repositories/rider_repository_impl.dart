@@ -23,8 +23,14 @@ final class RiderRepositoryImpl implements RiderRepository {
       guardRequest(_source.getOrders);
 
   @override
-  Future<Either<Failure, Unit>> claim(String orderId) =>
-      _done(() => _source.claim(orderId));
+  Future<Either<Failure, Unit>> claim(
+    String orderId, {
+    int extraFeeInPiasters = 0,
+  }) => _done(() => _source.claim(orderId, extraFeeInPiasters));
+
+  @override
+  Future<Either<Failure, Unit>> reject(String orderId) =>
+      _done(() => _source.reject(orderId));
 
   @override
   Future<Either<Failure, Unit>> pickUp(String orderId) =>

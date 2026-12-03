@@ -1,3 +1,4 @@
+import 'package:hetta/shared/domain/entities/extra_fee_status.dart';
 import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/data/models/order_item_model.dart';
 import 'package:hetta/features/orders/data/models/rider_model.dart';
@@ -13,6 +14,8 @@ final class OrderTrackingModel {
     required this.rider,
     required this.items,
     this.map = const TrackingMap(),
+    this.extraFeeInPiasters = 0,
+    this.extraFeeStatus = '',
   });
 
   final String orderId;
@@ -21,6 +24,8 @@ final class OrderTrackingModel {
   final RiderModel? rider;
   final List<OrderItemModel> items;
   final TrackingMap map;
+  final int extraFeeInPiasters;
+  final String extraFeeStatus;
 
   /// Reads a row of the `order_live_map` function.
   static TrackingMap mapFromJson(Map<String, dynamic>? row) {
@@ -66,5 +71,7 @@ final class OrderTrackingModel {
     rider: rider?.toEntity(),
     items: [for (final item in items) item.toEntity()],
     map: map,
+    extraFeeInPiasters: extraFeeInPiasters,
+    extraFeeStatus: ExtraFeeStatus.parse(extraFeeStatus),
   );
 }

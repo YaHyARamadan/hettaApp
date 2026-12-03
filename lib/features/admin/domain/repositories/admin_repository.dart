@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
+import 'package:hetta/features/admin/domain/entities/activity_entry.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
 import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
@@ -41,6 +42,9 @@ abstract interface class AdminRepository {
   Future<Either<Failure, Unit>> deleteOffer(String offerId);
 
   Future<Either<Failure, List<TeamMember>>> getTeam();
+
+  /// The latest changes to orders, newest first.
+  Future<Either<Failure, List<ActivityEntry>>> getActivity();
 
   /// Opens a confirmed account for a staff member.
   Future<Either<Failure, Unit>> createStaff(NewStaffAccount account);

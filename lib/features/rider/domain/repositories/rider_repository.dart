@@ -8,7 +8,13 @@ abstract interface class RiderRepository {
   Future<Either<Failure, List<StaffOrder>>> getOrders();
 
   /// Takes an open order. Fails when another rider took it first.
-  Future<Either<Failure, Unit>> claim(String orderId);
+  Future<Either<Failure, Unit>> claim(
+    String orderId, {
+    int extraFeeInPiasters = 0,
+  });
+
+  /// Hides an open order from this rider.
+  Future<Either<Failure, Unit>> reject(String orderId);
 
   /// The rider has the order and is driving to the customer.
   Future<Either<Failure, Unit>> pickUp(String orderId);

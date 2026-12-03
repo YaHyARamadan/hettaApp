@@ -673,5 +673,160 @@
         "type": "String"
       }
     }
+  },
+  "riderReject": "Reject",
+  "@riderReject": {
+    "description": "riderReject"
+  },
+  "riderAcceptTitle": "Take this order",
+  "@riderAcceptTitle": {
+    "description": "riderAcceptTitle"
+  },
+  "riderExtraFeeHint": "Optional: an extra fee for this order (far shop, heavy items). The customer must accept it before you pick it up.",
+  "@riderExtraFeeHint": {
+    "description": "riderExtraFeeHint"
+  },
+  "riderExtraFee": "Extra fee (EGP)",
+  "@riderExtraFee": {
+    "description": "riderExtraFee"
+  },
+  "chatWithCustomer": "Chat with the customer",
+  "@chatWithCustomer": {
+    "description": "chatWithCustomer"
+  },
+  "chatWithRider": "Chat with your rider",
+  "@chatWithRider": {
+    "description": "chatWithRider"
+  },
+  "chatEmpty": "No messages yet. Say hello!",
+  "@chatEmpty": {
+    "description": "chatEmpty"
+  },
+  "chatHint": "Write a message",
+  "@chatHint": {
+    "description": "chatHint"
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "chatSend"
+  },
+  "trackingExtraFeeBody": "Accept to keep this rider, or decline and another rider takes your order.",
+  "@trackingExtraFeeBody": {
+    "description": "trackingExtraFeeBody"
+  },
+  "trackingExtraFeeAccept": "Accept",
+  "@trackingExtraFeeAccept": {
+    "description": "trackingExtraFeeAccept"
+  },
+  "trackingExtraFeeDecline": "Decline",
+  "@trackingExtraFeeDecline": {
+    "description": "trackingExtraFeeDecline"
+  },
+  "adminTabActivity": "Activity",
+  "@adminTabActivity": {
+    "description": "adminTabActivity"
+  },
+  "adminNoActivity": "Nothing has happened yet.",
+  "@adminNoActivity": {
+    "description": "adminNoActivity"
+  },
+  "activityReleased": "rider released it",
+  "@activityReleased": {
+    "description": "activityReleased"
+  },
+  "activityFeeAccepted": "customer accepted the extra fee",
+  "@activityFeeAccepted": {
+    "description": "activityFeeAccepted"
+  },
+  "activityFeeDeclined": "customer declined the extra fee",
+  "@activityFeeDeclined": {
+    "description": "activityFeeDeclined"
+  },
+  "riderWaitingFee": "Waiting for the customer to accept {fee} extra",
+  "@riderWaitingFee": {
+    "description": "riderWaitingFee",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTitle": "Chat · #{order}",
+  "@chatTitle": {
+    "description": "chatTitle",
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingExtraFeeTitle": "Your rider asks {fee} extra",
+  "@trackingExtraFeeTitle": {
+    "description": "trackingExtraFeeTitle",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "activityPlaced": "placed ({total})",
+  "@activityPlaced": {
+    "description": "activityPlaced",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStatus": "status: {status}",
+  "@activityStatus": {
+    "description": "activityStatus",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "activityClaimed": "taken by {rider}",
+  "@activityClaimed": {
+    "description": "activityClaimed",
+    "placeholders": {
+      "rider": {
+        "type": "String"
+      }
+    }
+  },
+  "activityFeeProposed": "rider asked {fee} extra",
+  "@activityFeeProposed": {
+    "description": "activityFeeProposed",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "staffExtraFee": "Extra fee {fee} ({state})",
+  "@staffExtraFee": {
+    "description": "staffExtraFee",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRiderTotals": "{total} delivered in all · {fees} extra fees",
+  "@adminRiderTotals": {
+    "description": "adminRiderTotals",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "fees": {
+        "type": "String"
+      }
+    }
   }
 }

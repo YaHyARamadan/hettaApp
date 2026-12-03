@@ -28,8 +28,14 @@ void registerOrdersFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(
       () => GetOrderTrackingUseCase(getIt<OrderTrackingRepository>()),
     )
+    ..registerLazySingleton(
+      () => RespondToExtraFeeUseCase(getIt<OrderTrackingRepository>()),
+    )
     ..registerFactory(
-      () => OrderTrackingCubit(getIt<GetOrderTrackingUseCase>()),
+      () => OrderTrackingCubit(
+        getIt<GetOrderTrackingUseCase>(),
+        getIt<RespondToExtraFeeUseCase>(),
+      ),
     )
     // The list and the details.
     ..registerLazySingleton<OrdersRemoteDataSource>(

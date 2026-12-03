@@ -5,6 +5,7 @@ import 'package:hetta/features/admin/domain/repositories/admin_repository.dart';
 import 'package:hetta/features/admin/domain/usecases/admin_catalog_usecases.dart';
 import 'package:hetta/features/admin/domain/usecases/admin_orders_usecases.dart';
 import 'package:hetta/features/admin/domain/usecases/admin_team_usecases.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_activity_cubit.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_offers_cubit.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_orders_cubit.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_products_cubit.dart';
@@ -34,6 +35,8 @@ void registerAdminFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(() => GetTeamUseCase(repo()))
     ..registerLazySingleton(() => SetRoleUseCase(repo()))
     ..registerLazySingleton(() => CreateStaffUseCase(repo()))
+    ..registerLazySingleton(() => GetActivityUseCase(repo()))
+    ..registerFactory(() => AdminActivityCubit(getIt<GetActivityUseCase>()))
     ..registerFactory(
       () => AdminOrdersCubit(
         getIt<GetAllOrdersUseCase>(),

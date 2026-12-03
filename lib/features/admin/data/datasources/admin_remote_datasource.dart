@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:hetta/core/supabase/supabase_guard.dart';
+import 'package:hetta/features/admin/domain/entities/activity_entry.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
 import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
@@ -26,6 +27,7 @@ abstract interface class AdminRemoteDataSource {
   Future<void> saveOffer(ManagedOffer offer);
   Future<void> deleteOffer(String offerId);
   Future<List<TeamMember>> getTeam();
+  Future<List<ActivityEntry>> getActivity();
   Future<void> setRole(String email, UserRole role);
   Future<void> createStaff(NewStaffAccount account);
 }
@@ -196,6 +198,28 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
           role: UserRole.parse(row['role']),
           activeOrders: _intOrNull(row['active_orders']) ?? 0,
           deliveredToday: _intOrNull(row['delivered_today']) ?? 0,
+          deliveredTotal: _intOrNull(row['delivered_total']) ?? 0,
+          extraFeesInPiasters: _intOrNull(row['extra_fees_piasters']) ?? 0,
+        ),
+    ];
+  });
+
+  @override
+  Future<List<ActivityEntry>> getActivity() => supabaseGuard(() async {
+    final List<dynamic> rows = await _client.rpc<List<dynamic>>(
+      'admin_activity',
+    );
+    return [
+      for (final row in rows.cast<Map<String, dynamic>>())
+        ActivityEntry(
+          orderId: '${row['order_id']}',
+          actorName: '${row['actor_name'] ?? ''}',
+          actorRole: '${row['actor_role'] ?? ''}',
+          kind: '${row['kind'] ?? ''}',
+          detail: '${row['detail'] ?? ''}',
+          at:
+              DateTime.tryParse('${row['created_at']}')?.toLocal() ??
+              DateTime.fromMillisecondsSinceEpoch(0),
         ),
     ];
   });

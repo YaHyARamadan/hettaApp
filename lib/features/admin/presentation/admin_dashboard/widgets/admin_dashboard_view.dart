@@ -3,6 +3,7 @@ import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_activity_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_offers_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_orders_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_products_tab.dart';
@@ -17,7 +18,7 @@ class AdminDashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: AppGradientBackground(
@@ -42,6 +43,7 @@ class AdminDashboardView extends StatelessWidget {
                     Tab(text: l10n.adminTabProducts),
                     Tab(text: l10n.adminTabOffers),
                     Tab(text: l10n.adminTabTeam),
+                    Tab(text: l10n.adminTabActivity),
                   ],
                 ),
                 const Expanded(
@@ -51,6 +53,7 @@ class AdminDashboardView extends StatelessWidget {
                       AdminProductsTab(),
                       AdminOffersTab(),
                       AdminTeamTab(),
+                      AdminActivityTab(),
                     ],
                   ),
                 ),

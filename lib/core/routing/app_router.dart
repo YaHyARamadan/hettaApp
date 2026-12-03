@@ -4,6 +4,7 @@ import 'package:hetta/core/routing/main_shell.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
+import 'package:hetta/features/chat/presentation/chat/chat_screen.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/admin_dashboard_screen.dart';
 import 'package:hetta/features/admin/presentation/product_editor/product_editor_screen.dart';
 import 'package:hetta/features/rider/presentation/rider_home/rider_home_screen.dart';
@@ -127,6 +128,12 @@ GoRouter createAppRouter(
       name: RouteNames.adminProduct,
       builder: (context, state) =>
           ProductEditorScreen(product: state.extra as ManagedProduct?),
+    ),
+    GoRoute(
+      path: '/chat/:orderId',
+      name: RouteNames.orderChat,
+      builder: (context, state) =>
+          ChatScreen(orderId: state.pathParameters['orderId']!),
     ),
     GoRoute(
       path: '/pick-place',

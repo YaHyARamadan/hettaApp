@@ -21,6 +21,7 @@ void registerRiderFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(() => ClaimOrderUseCase(getIt<RiderRepository>()))
     ..registerLazySingleton(() => PickUpOrderUseCase(getIt<RiderRepository>()))
     ..registerLazySingleton(() => DeliverOrderUseCase(getIt<RiderRepository>()))
+    ..registerLazySingleton(() => RejectOrderUseCase(getIt<RiderRepository>()))
     ..registerLazySingleton(
       () => ShareRiderLocationUseCase(getIt<RiderRepository>()),
     )
@@ -30,6 +31,7 @@ void registerRiderFeature(GetIt getIt, {required SupabaseClient supabase}) {
         getIt<ClaimOrderUseCase>(),
         getIt<PickUpOrderUseCase>(),
         getIt<DeliverOrderUseCase>(),
+        getIt<RejectOrderUseCase>(),
         getIt<GetCurrentPointUseCase>(),
         getIt<ShareRiderLocationUseCase>(),
       ),

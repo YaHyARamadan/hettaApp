@@ -81,6 +81,14 @@ class StaffOrderDetails extends StatelessWidget {
           ],
         ),
         if (order.paymentMethod == 'cash') Text(l10n.staffCash, style: muted),
+        if (order.extraFeeInPiasters > 0)
+          Text(
+            l10n.staffExtraFee(
+              Formatters.formatPiasters(order.extraFeeInPiasters, lang),
+              order.extraFeeStatus.name,
+            ),
+            style: muted,
+          ),
         if (order.riderName.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 4),

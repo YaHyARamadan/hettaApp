@@ -1,3 +1,4 @@
+import 'package:hetta/shared/domain/entities/extra_fee_status.dart';
 import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/shared/domain/entities/staff_order.dart';
 
@@ -27,6 +28,9 @@ abstract final class StaffOrderModel {
       pickupLatitude: (json['pickup_lat'] as num?)?.toDouble(),
       pickupLongitude: (json['pickup_lng'] as num?)?.toDouble(),
       pickupLabel: '${json['pickup_label'] ?? ''}',
+      extraFeeInPiasters:
+          int.tryParse('${json['extra_fee_piasters'] ?? 0}') ?? 0,
+      extraFeeStatus: ExtraFeeStatus.parse(json['extra_fee_status']),
     );
   }
 }

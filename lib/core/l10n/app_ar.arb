@@ -1326,5 +1326,160 @@
         "type": "String"
       }
     }
+  },
+  "riderReject": "ارفض",
+  "@riderReject": {
+    "description": "riderReject"
+  },
+  "riderAcceptTitle": "استلم الطلب ده",
+  "@riderAcceptTitle": {
+    "description": "riderAcceptTitle"
+  },
+  "riderExtraFeeHint": "اختياري: رسوم زيادة للطلب ده (محل بعيد أو حاجات تقيلة). لازم العميل يوافق قبل ما تستلم.",
+  "@riderExtraFeeHint": {
+    "description": "riderExtraFeeHint"
+  },
+  "riderExtraFee": "رسوم زيادة (ج.م)",
+  "@riderExtraFee": {
+    "description": "riderExtraFee"
+  },
+  "chatWithCustomer": "كلّم العميل شات",
+  "@chatWithCustomer": {
+    "description": "chatWithCustomer"
+  },
+  "chatWithRider": "كلّم المندوب شات",
+  "@chatWithRider": {
+    "description": "chatWithRider"
+  },
+  "chatEmpty": "مفيش رسايل لسه. قول أهلاً!",
+  "@chatEmpty": {
+    "description": "chatEmpty"
+  },
+  "chatHint": "اكتب رسالة",
+  "@chatHint": {
+    "description": "chatHint"
+  },
+  "chatSend": "ابعت",
+  "@chatSend": {
+    "description": "chatSend"
+  },
+  "trackingExtraFeeBody": "وافق علشان المندوب ده يكمّل، أو ارفض ومندوب تاني ياخد طلبك.",
+  "@trackingExtraFeeBody": {
+    "description": "trackingExtraFeeBody"
+  },
+  "trackingExtraFeeAccept": "موافق",
+  "@trackingExtraFeeAccept": {
+    "description": "trackingExtraFeeAccept"
+  },
+  "trackingExtraFeeDecline": "مش موافق",
+  "@trackingExtraFeeDecline": {
+    "description": "trackingExtraFeeDecline"
+  },
+  "adminTabActivity": "النشاط",
+  "@adminTabActivity": {
+    "description": "adminTabActivity"
+  },
+  "adminNoActivity": "مفيش حاجة حصلت لسه.",
+  "@adminNoActivity": {
+    "description": "adminNoActivity"
+  },
+  "activityReleased": "المندوب ساب الطلب",
+  "@activityReleased": {
+    "description": "activityReleased"
+  },
+  "activityFeeAccepted": "العميل وافق على الرسوم الزيادة",
+  "@activityFeeAccepted": {
+    "description": "activityFeeAccepted"
+  },
+  "activityFeeDeclined": "العميل رفض الرسوم الزيادة",
+  "@activityFeeDeclined": {
+    "description": "activityFeeDeclined"
+  },
+  "riderWaitingFee": "مستني العميل يوافق على {fee} زيادة",
+  "@riderWaitingFee": {
+    "description": "riderWaitingFee",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTitle": "شات · #{order}",
+  "@chatTitle": {
+    "description": "chatTitle",
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingExtraFeeTitle": "المندوب طالب {fee} زيادة",
+  "@trackingExtraFeeTitle": {
+    "description": "trackingExtraFeeTitle",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "activityPlaced": "اتطلب ({total})",
+  "@activityPlaced": {
+    "description": "activityPlaced",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "activityStatus": "الحالة: {status}",
+  "@activityStatus": {
+    "description": "activityStatus",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "activityClaimed": "استلمه {rider}",
+  "@activityClaimed": {
+    "description": "activityClaimed",
+    "placeholders": {
+      "rider": {
+        "type": "String"
+      }
+    }
+  },
+  "activityFeeProposed": "المندوب طلب {fee} زيادة",
+  "@activityFeeProposed": {
+    "description": "activityFeeProposed",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "staffExtraFee": "رسوم زيادة {fee} ({state})",
+  "@staffExtraFee": {
+    "description": "staffExtraFee",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRiderTotals": "{total} اتسلّموا إجمالي · {fees} رسوم زيادة",
+  "@adminRiderTotals": {
+    "description": "adminRiderTotals",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "fees": {
+        "type": "String"
+      }
+    }
   }
 }

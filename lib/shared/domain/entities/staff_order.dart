@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:hetta/shared/domain/entities/extra_fee_status.dart';
 import 'package:hetta/shared/domain/entities/order_status.dart';
 
 /// An order as the shop's staff see it: who ordered, where it goes and who
@@ -22,6 +23,8 @@ final class StaffOrder extends Equatable {
     this.pickupLatitude,
     this.pickupLongitude,
     this.pickupLabel = '',
+    this.extraFeeInPiasters = 0,
+    this.extraFeeStatus = ExtraFeeStatus.none,
   });
 
   final String id;
@@ -46,6 +49,12 @@ final class StaffOrder extends Equatable {
   final double? pickupLongitude;
   final String pickupLabel;
 
+  final int extraFeeInPiasters;
+  final ExtraFeeStatus extraFeeStatus;
+
+  /// The customer has not answered the rider's extra fee yet.
+  bool get awaitingFeeAnswer => extraFeeStatus == ExtraFeeStatus.proposed;
+
   bool get hasPickup => pickupLatitude != null && pickupLongitude != null;
 
   bool get hasLocation => latitude != null && longitude != null;
@@ -69,5 +78,7 @@ final class StaffOrder extends Equatable {
     pickupLatitude,
     pickupLongitude,
     pickupLabel,
+    extraFeeInPiasters,
+    extraFeeStatus,
   ];
 }

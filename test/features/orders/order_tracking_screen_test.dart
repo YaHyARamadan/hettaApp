@@ -22,6 +22,12 @@ final class _FakeTrackingRepository implements OrderTrackingRepository {
     required String orderId,
     required String languageCode,
   }) async => result;
+
+  @override
+  Future<Either<Failure, Unit>> respondToFee(
+    String orderId, {
+    required bool accept,
+  }) async => const Right(unit);
 }
 
 OrderTrackingScreen _screen(Either<Failure, OrderTracking> result) =>

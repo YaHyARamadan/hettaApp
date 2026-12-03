@@ -1,15 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/orders/domain/usecases/get_order_tracking_usecase.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/cubit/order_tracking_state.dart';
 
 /// ViewModel for the order tracking screen.
 final class OrderTrackingCubit extends Cubit<OrderTrackingState> {
-  OrderTrackingCubit(this._getOrderTracking)
+  OrderTrackingCubit(this._getOrderTracking, [this._respondToFee])
     : super(const OrderTrackingLoading());
 
   final GetOrderTrackingUseCase _getOrderTracking;
+  final RespondToExtraFeeUseCase? _respondToFee;
   Timer? _refresh;
 
   /// How often an order that is still in progress is re-read, so the screen
@@ -56,5 +58,19 @@ final class OrderTrackingCubit extends Cubit<OrderTrackingState> {
   Future<void> close() {
     _refresh?.cancel();
     return super.close();
+  }
+
+  /// The customer's answer to the rider's extra fee; reloads the order.
+  Future<Failure?> respondToFee({
+    required String orderId,
+    required String languageCode,
+    required bool accept,
+  }) async {
+    final RespondToExtraFeeUseCase? respond = _respondToFee;
+    if (respond == null) return null;
+    final result = await respond(orderId, accept: accept);
+    if (isClosed) return null;
+    await load(orderId: orderId, languageCode: languageCode, silent: true);
+    return result.getLeft().toNullable();
   }
 }

@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
+import 'package:hetta/features/admin/domain/entities/activity_entry.dart';
 import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
 import 'package:hetta/features/admin/domain/entities/team_member.dart';
 import 'package:hetta/features/admin/domain/repositories/admin_repository.dart';
@@ -46,4 +47,13 @@ class SetRoleUseCase {
     }
     return _repository.setRole(clean, role);
   }
+}
+
+class GetActivityUseCase {
+  const GetActivityUseCase(this._repository);
+
+  final AdminRepository _repository;
+
+  Future<Either<Failure, List<ActivityEntry>>> call() =>
+      _repository.getActivity();
 }

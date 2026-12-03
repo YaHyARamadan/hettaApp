@@ -3,6 +3,7 @@ import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/external_links.dart';
+import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:hetta/features/admin/domain/entities/team_member.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/role_label.dart';
@@ -51,10 +52,8 @@ class TeamMemberTile extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
-                      l10n.adminRiderStats(
-                        member.activeOrders,
-                        member.deliveredToday,
-                      ),
+                      '${l10n.adminRiderStats(member.activeOrders, member.deliveredToday)}\n'
+                      '${l10n.adminRiderTotals(member.deliveredTotal, Formatters.formatPiasters(member.extraFeesInPiasters, Localizations.localeOf(context).languageCode))}',
                       style: AppTextStyles.caption.copyWith(
                         fontWeight: FontWeight.w700,
                         color: member.activeOrders > 0

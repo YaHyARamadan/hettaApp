@@ -5,7 +5,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 abstract interface class RiderRemoteDataSource {
   Future<List<StaffOrder>> getOrders();
-  Future<void> claim(String orderId);
+  Future<void> claim(String orderId, int extraFeeInPiasters);
+  Future<void> reject(String orderId);
   Future<void> updateStatus(String orderId, String status);
   Future<void> shareLocation(double latitude, double longitude);
 }
@@ -29,9 +30,20 @@ final class RiderSupabaseDataSource implements RiderRemoteDataSource {
   });
 
   @override
-  Future<void> claim(String orderId) => supabaseGuard(
+  Future<void> claim(String orderId, int extraFeeInPiasters) => supabaseGuard(
     () => _client.rpc<void>(
       'rider_claim_order',
+      params: {
+        'order_id': int.tryParse(orderId) ?? -1,
+        'extra_fee_piasters': extraFeeInPiasters,
+      },
+    ),
+  );
+
+  @override
+  Future<void> reject(String orderId) => supabaseGuard(
+    () => _client.rpc<void>(
+      'rider_reject_order',
       params: {'order_id': int.tryParse(orderId) ?? -1},
     ),
   );

@@ -66,7 +66,16 @@ final class _Rider implements RiderRepository {
       Right(orders.values.toList());
 
   @override
-  Future<Either<Failure, Unit>> claim(String orderId) async {
+  Future<Either<Failure, Unit>> reject(String orderId) async {
+    orders.remove(orderId);
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> claim(
+    String orderId, {
+    int extraFeeInPiasters = 0,
+  }) async {
     final StaffOrder? order = orders[orderId];
     if (order == null || order.hasRider) {
       return const Left(ServerFailure('order is no longer available'));
@@ -97,6 +106,7 @@ RiderOrdersCubit _riderCubit(_Rider repo) => RiderOrdersCubit(
   ClaimOrderUseCase(repo),
   PickUpOrderUseCase(repo),
   DeliverOrderUseCase(repo),
+  RejectOrderUseCase(repo),
 );
 
 List<StaffOrder> _loaded(RiderOrdersCubit cubit) =>

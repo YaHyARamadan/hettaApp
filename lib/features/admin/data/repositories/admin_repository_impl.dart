@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
 import 'package:hetta/features/admin/data/datasources/admin_remote_datasource.dart';
+import 'package:hetta/features/admin/domain/entities/activity_entry.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
 import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
@@ -72,6 +73,10 @@ final class AdminRepositoryImpl implements AdminRepository {
   @override
   Future<Either<Failure, List<TeamMember>>> getTeam() =>
       guardRequest(_source.getTeam);
+
+  @override
+  Future<Either<Failure, List<ActivityEntry>>> getActivity() =>
+      guardRequest(_source.getActivity);
 
   @override
   Future<Either<Failure, Unit>> createStaff(NewStaffAccount account) =>

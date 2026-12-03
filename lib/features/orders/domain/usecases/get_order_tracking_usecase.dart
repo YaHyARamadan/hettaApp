@@ -16,3 +16,12 @@ class GetOrderTrackingUseCase {
     languageCode: languageCode,
   );
 }
+
+class RespondToExtraFeeUseCase {
+  const RespondToExtraFeeUseCase(this._repository);
+
+  final OrderTrackingRepository _repository;
+
+  Future<Either<Failure, Unit>> call(String orderId, {required bool accept}) =>
+      _repository.respondToFee(orderId, accept: accept);
+}

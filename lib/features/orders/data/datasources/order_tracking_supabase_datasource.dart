@@ -21,7 +21,8 @@ final class OrderTrackingSupabaseDataSource
         .from('orders')
         .select(
           'id,status,eta_minutes,rider_name,rider_phone,rider_rating,'
-          'rider_image_url,order_items(id,name,image_url)',
+          'rider_image_url,extra_fee_piasters,extra_fee_status,'
+          'order_items(id,name,image_url)',
         )
         .eq('id', int.tryParse(orderId) ?? -1)
         .maybeSingle();
@@ -45,6 +46,9 @@ final class OrderTrackingSupabaseDataSource
               phone: '${row['rider_phone'] ?? ''}',
               imageUrl: '${row['rider_image_url'] ?? ''}',
             ),
+      extraFeeInPiasters:
+          int.tryParse('${row['extra_fee_piasters'] ?? 0}') ?? 0,
+      extraFeeStatus: '${row['extra_fee_status'] ?? ''}',
       map: OrderTrackingModel.mapFromJson(
         mapRows.isEmpty
             ? null
@@ -57,4 +61,13 @@ final class OrderTrackingSupabaseDataSource
       ],
     );
   });
+
+  @override
+  Future<void> respondToFee(String orderId, {required bool accept}) =>
+      supabaseGuard(
+        () => _client.rpc<void>(
+          'customer_respond_fee',
+          params: {'order_id': int.tryParse(orderId) ?? -1, 'accept': accept},
+        ),
+      );
 }

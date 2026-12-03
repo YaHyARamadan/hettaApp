@@ -21,4 +21,13 @@ final class OrderTrackingRepositoryImpl implements OrderTrackingRepository {
     );
     return model.toEntity();
   });
+
+  @override
+  Future<Either<Failure, Unit>> respondToFee(
+    String orderId, {
+    required bool accept,
+  }) => guardRequest(() async {
+    await _dataSource.respondToFee(orderId, accept: accept);
+    return unit;
+  });
 }

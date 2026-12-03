@@ -14,7 +14,8 @@ final class RiderOrdersCubit extends LoadCubit<List<StaffOrder>> {
     this._getOrders,
     this._claim,
     this._pickUp,
-    this._deliver, [
+    this._deliver,
+    this._reject, [
     this._currentPoint,
     this._shareLocation,
   ]) {
@@ -25,6 +26,7 @@ final class RiderOrdersCubit extends LoadCubit<List<StaffOrder>> {
   final ClaimOrderUseCase _claim;
   final PickUpOrderUseCase _pickUp;
   final DeliverOrderUseCase _deliver;
+  final RejectOrderUseCase _reject;
   final GetCurrentPointUseCase? _currentPoint;
   final ShareRiderLocationUseCase? _shareLocation;
   late final Timer _timer;
@@ -52,7 +54,10 @@ final class RiderOrdersCubit extends LoadCubit<List<StaffOrder>> {
     await point.fold((_) async {}, (p) async => share(p));
   }
 
-  Future<Failure?> claim(String orderId) => _act(_claim(orderId));
+  Future<Failure?> claim(String orderId, {int extraFeeInPiasters = 0}) =>
+      _act(_claim(orderId, extraFeeInPiasters: extraFeeInPiasters));
+
+  Future<Failure?> reject(String orderId) => _act(_reject(orderId));
 
   Future<Failure?> pickUp(String orderId) => _act(_pickUp(orderId));
 

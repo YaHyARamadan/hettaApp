@@ -9,4 +9,6 @@ abstract interface class OrderTrackingRemoteDataSource {
     required String orderId,
     required String languageCode,
   });
+
+  Future<void> respondToFee(String orderId, {required bool accept});
 }

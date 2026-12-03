@@ -17,8 +17,10 @@ class ClaimOrderUseCase {
 
   final RiderRepository _repository;
 
-  Future<Either<Failure, Unit>> call(String orderId) =>
-      _repository.claim(orderId);
+  Future<Either<Failure, Unit>> call(
+    String orderId, {
+    int extraFeeInPiasters = 0,
+  }) => _repository.claim(orderId, extraFeeInPiasters: extraFeeInPiasters);
 }
 
 class PickUpOrderUseCase {
@@ -46,4 +48,13 @@ class ShareRiderLocationUseCase {
 
   Future<Either<Failure, Unit>> call(GeoPoint point) =>
       _repository.shareLocation(point);
+}
+
+class RejectOrderUseCase {
+  const RejectOrderUseCase(this._repository);
+
+  final RiderRepository _repository;
+
+  Future<Either<Failure, Unit>> call(String orderId) =>
+      _repository.reject(orderId);
 }
