@@ -43,9 +43,7 @@ void registerOrdersFeature(GetIt getIt, {required SupabaseClient supabase}) {
       () => GetOrderDetailsUseCase(getIt<OrdersRepository>()),
     )
     ..registerLazySingleton(() => RateOrderUseCase(getIt<OrdersRepository>()))
-    ..registerLazySingleton(
-      () => CancelOrderUseCase(getIt<OrdersRepository>()),
-    )
+    ..registerLazySingleton(() => CancelOrderUseCase(getIt<OrdersRepository>()))
     ..registerLazySingleton(() => ReorderUseCase(getIt<CatalogRepository>()))
     ..registerLazySingleton(
       () => ClearOrderHistoryUseCase(getIt<OrdersRepository>()),

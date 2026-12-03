@@ -17,7 +17,7 @@ final class AddressSupabaseDataSource implements AddressRemoteDataSource {
             .from('addresses')
             .select('id,type,label,street,city,is_default')
             .order('is_default', ascending: false)
-            .order('created_at');
+            .order('created_at', ascending: true);
         return rows.map(AddressModel.fromJson).toList();
       });
 

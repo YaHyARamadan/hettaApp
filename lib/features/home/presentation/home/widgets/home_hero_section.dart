@@ -46,10 +46,7 @@ class HomeHeroSection extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.homeHeroLine1,
-                    style: AppTextStyles.headline,
-                  ),
+                  Text(l10n.homeHeroLine1, style: AppTextStyles.headline),
                   Text(
                     l10n.homeHeroLine2,
                     style: AppTextStyles.headline.copyWith(

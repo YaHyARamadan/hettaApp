@@ -15,7 +15,7 @@ final class SearchSupabaseDataSource implements SearchRemoteDataSource {
         final rows = await _client
             .from('search_terms')
             .select(SupabaseColumns.localized('term', languageCode))
-            .order('sort');
+            .order('sort', ascending: true);
         return [for (final row in rows) '${row['term']}'];
       });
 
@@ -36,7 +36,7 @@ final class SearchSupabaseDataSource implements SearchRemoteDataSource {
           .replaceAll('_', '\\_');
       request = request.ilike(column, '%$pattern%');
     }
-    final rows = await request.order('sort').limit(40);
+    final rows = await request.order('sort', ascending: true).limit(40);
     return rows.map(ProductModel.fromJson).toList();
   });
 }

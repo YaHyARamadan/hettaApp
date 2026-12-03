@@ -66,7 +66,9 @@ final class OrdersSupabaseDataSource implements OrdersRemoteDataSource {
   Future<List<OrderSummary>> getOrders() => supabaseGuard(() async {
     final rows = await _client
         .from('orders')
-        .select('id,status,created_at,total_piasters,order_items(quantity,image_url)')
+        .select(
+          'id,status,created_at,total_piasters,order_items(quantity,image_url)',
+        )
         .order('created_at', ascending: false);
     return [
       for (final json in rows)

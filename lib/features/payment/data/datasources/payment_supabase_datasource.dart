@@ -14,7 +14,7 @@ final class PaymentSupabaseDataSource implements PaymentRemoteDataSource {
         final rows = await _client
             .from('payment_methods')
             .select('id,type')
-            .order('sort');
+            .order('sort', ascending: true);
         return rows.map(PaymentMethodModel.fromJson).toList();
       });
 }

@@ -24,7 +24,7 @@ final class OffersSupabaseDataSource implements OffersRemoteDataSource {
           'id,${SupabaseColumns.localized('title', languageCode)},'
           '${SupabaseColumns.localized('subtitle', languageCode)},image_url',
         )
-        .order('sort');
+        .order('sort', ascending: true);
     return rows.map(OfferModel.fromJson).toList();
   });
 }

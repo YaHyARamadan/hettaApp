@@ -20,7 +20,7 @@ final class CatalogSupabaseDataSource implements CatalogRemoteDataSource {
             .select(
               'id,${SupabaseColumns.localized('name', languageCode)},image_url',
             )
-            .order('sort');
+            .order('sort', ascending: true);
         return rows.map(CategoryModel.fromJson).toList();
       });
 
@@ -33,7 +33,7 @@ final class CatalogSupabaseDataSource implements CatalogRemoteDataSource {
         .from('products')
         .select(SupabaseColumns.product(languageCode))
         .eq('category_id', categoryId)
-        .order('sort');
+        .order('sort', ascending: true);
     return rows.map(ProductModel.fromJson).toList();
   });
 

@@ -24,19 +24,19 @@ final class HomeSupabaseDataSource implements HomeRemoteDataSource {
           .select(
             'id,${SupabaseColumns.localized('name', languageCode)},image_url',
           )
-          .order('sort'),
+          .order('sort', ascending: true),
       _client
           .from('offers')
           .select(
             'id,${SupabaseColumns.localized('title', languageCode)},'
             '${SupabaseColumns.localized('subtitle', languageCode)},image_url',
           )
-          .order('sort'),
+          .order('sort', ascending: true),
       _client
           .from('products')
           .select(SupabaseColumns.product(languageCode))
           .eq('is_popular', true)
-          .order('sort'),
+          .order('sort', ascending: true),
       _client.from('notifications').select('id').limit(1),
     ]);
     final List<Map<String, dynamic>> profile = userId == null

@@ -5,12 +5,7 @@ import 'package:hetta/features/orders/presentation/order_details/cubit/order_det
 
 /// ViewModel for an order's page: its details, rating and reorder.
 final class OrderDetailsCubit extends Cubit<OrderDetailsState> {
-  OrderDetailsCubit(
-    this._getDetails,
-    this._rate,
-    this._cancel,
-    this._reorder,
-  )
+  OrderDetailsCubit(this._getDetails, this._rate, this._cancel, this._reorder)
     : super(const OrderDetailsLoading());
 
   final GetOrderDetailsUseCase _getDetails;
