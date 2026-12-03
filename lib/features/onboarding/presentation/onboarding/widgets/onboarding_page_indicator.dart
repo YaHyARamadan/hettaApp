@@ -1,3 +1,4 @@
+import 'package:hetta/features/onboarding/presentation/onboarding/widgets/onboarding_dot.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,7 +31,7 @@ class OnboardingPageIndicator extends StatelessWidget {
                 SizedBox(
                   width: _slotWidth,
                   child: Center(
-                    child: _Dot(
+                    child: OnboardingDot(
                       color: AppColors.onPrimary.withValues(alpha: 0.28),
                     ),
                   ),
@@ -44,28 +45,12 @@ class OnboardingPageIndicator extends StatelessWidget {
               pageCount == 1 ? -1 : -1 + 2 * currentIndex / (pageCount - 1),
               0,
             ),
-            child: const _Dot(width: _slotWidth, color: AppColors.onPrimary),
+            child: const OnboardingDot(
+              width: _slotWidth,
+              color: AppColors.onPrimary,
+            ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Dot extends StatelessWidget {
-  const _Dot({required this.color, this.width = _dotSize});
-
-  final Color color;
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: _dotSize,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(_dotSize / 2),
       ),
     );
   }

@@ -1,6 +1,5 @@
-import 'package:flutter/services.dart';
+import 'package:hetta/core/widgets/app_quick_add_button.dart';
 import 'package:hetta/core/theme/app_colors.dart';
-import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
@@ -81,7 +80,7 @@ class AppProductCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    _QuickAddButton(label: addLabel, onTap: onAdd),
+                    AppQuickAddButton(label: addLabel, onTap: onAdd),
                   ],
                 ),
               ],
@@ -91,33 +90,4 @@ class AppProductCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _QuickAddButton extends StatelessWidget {
-  const _QuickAddButton({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: label,
-    child: InkResponse(
-      onTap: () {
-        HapticFeedback.lightImpact();
-        onTap();
-      },
-      radius: 24,
-      child: Container(
-        width: 28,
-        height: 28,
-        decoration: const BoxDecoration(
-          color: AppColors.primary,
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(AppIcons.add, size: 18, color: AppColors.onSurface),
-      ),
-    ),
-  );
 }

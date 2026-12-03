@@ -1,5 +1,5 @@
+import 'package:hetta/core/widgets/app_nav_item_content.dart';
 import 'package:hetta/core/theme/app_colors.dart';
-import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppBottomNavItem {
@@ -56,12 +56,12 @@ class AppBottomNavBar extends StatelessWidget {
                                 color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(24),
                               ),
-                              child: _NavItemContent(
+                              child: AppNavItemContent(
                                 item: items[index],
                                 selected: true,
                               ),
                             )
-                          : _NavItemContent(
+                          : AppNavItemContent(
                               item: items[index],
                               selected: false,
                             ),
@@ -73,31 +73,5 @@ class AppBottomNavBar extends StatelessWidget {
         ),
       ),
     ),
-  );
-}
-
-class _NavItemContent extends StatelessWidget {
-  const _NavItemContent({required this.item, required this.selected});
-
-  final AppBottomNavItem item;
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(item.icon, size: 22, color: AppColors.onPrimary),
-      const SizedBox(height: 2),
-      Text(
-        item.label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: AppTextStyles.caption.copyWith(
-          fontSize: 10,
-          fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
-          color: AppColors.onPrimary,
-        ),
-      ),
-    ],
   );
 }

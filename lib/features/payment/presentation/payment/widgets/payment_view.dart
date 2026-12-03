@@ -1,0 +1,98 @@
+import 'package:hetta/core/widgets/app_snack_bar.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/theme/app_icons.dart';
+import 'package:hetta/core/widgets/app_back_header.dart';
+import 'package:hetta/core/widgets/app_empty_view.dart';
+import 'package:hetta/core/widgets/app_error_view.dart';
+import 'package:hetta/core/widgets/app_gradient_background.dart';
+import 'package:hetta/core/widgets/app_hero_banner.dart';
+import 'package:hetta/features/payment/presentation/payment/cubit/payment_cubit.dart';
+import 'package:hetta/features/payment/presentation/payment/cubit/payment_state.dart';
+import 'package:hetta/features/payment/presentation/payment/widgets/confirm_payment_bar.dart';
+import 'package:hetta/features/payment/presentation/payment/widgets/payment_method_list.dart';
+import 'package:hetta/features/payment/presentation/payment/widgets/payment_security_note.dart';
+import 'package:hetta/features/payment/presentation/payment/widgets/payment_skeleton.dart';
+import 'package:material_ui/material_ui.dart';
+
+const String _heroAsset = 'assets/images/auth/otp_mascot.png';
+
+class PaymentView extends StatelessWidget {
+  const PaymentView({super.key});
+
+  /// The default was saved: confirm it and go back to where the user came
+  /// from.
+  void _onSaved(BuildContext context, PaymentState state) {
+    HapticFeedback.lightImpact();
+    AppSnackBar.success(context, AppLocalizations.of(context).paymentSaved);
+    if (context.canPop()) context.pop();
+  }
+
+  void _showComingSoon(BuildContext context) {
+    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return BlocConsumer<PaymentCubit, PaymentState>(
+      listenWhen: (PaymentState previous, PaymentState current) =>
+          current is PaymentReady && current.saved,
+      listener: _onSaved,
+      builder: (BuildContext context, PaymentState state) => Scaffold(
+        backgroundColor: Colors.transparent,
+        body: AppGradientBackground(
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  children: [
+                    AppBackHeader(title: l10n.paymentTitle),
+                    AppHeroBanner(
+                      title: l10n.paymentHeroTitle,
+                      subtitle: l10n.paymentHeroSubtitle,
+                      imageAsset: _heroAsset,
+                    ),
+                    const SizedBox(height: 16),
+                    switch (state) {
+                      PaymentLoading() => const PaymentSkeleton(),
+                      PaymentLoadError(:final failure) => AppErrorView(
+                        failure: failure,
+                        onRetry: () => context.read<PaymentCubit>().load(),
+                      ),
+                      PaymentReady(:final methods) when methods.isEmpty =>
+                        AppEmptyView(
+                          icon: AppIcons.card,
+                          message: l10n.paymentEmpty,
+                        ),
+                      PaymentReady(:final methods, :final selectedMethodId) =>
+                        PaymentMethodList(
+                          methods: methods,
+                          selectedMethodId: selectedMethodId,
+                          onSelect: context.read<PaymentCubit>().select,
+                          onAddCard: () => _showComingSoon(context),
+                        ),
+                    },
+                    if (state is PaymentReady) ...[
+                      const SizedBox(height: 16),
+                      const PaymentSecurityNote(),
+                    ],
+                  ],
+                ),
+              ),
+              if (state is PaymentReady && state.methods.isNotEmpty)
+                ConfirmPaymentBar(
+                  onPressed: state.selectedMethodId == null
+                      ? null
+                      : context.read<PaymentCubit>().confirm,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

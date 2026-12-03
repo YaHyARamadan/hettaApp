@@ -1,4 +1,4 @@
-import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/features/catalog/presentation/product_details/widgets/discount_badge.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
@@ -53,33 +53,11 @@ class ProductInfoSection extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              _DiscountBadge(percent: discount),
+              DiscountBadge(percent: discount),
             ],
           ],
         ),
       ],
     );
   }
-}
-
-class _DiscountBadge extends StatelessWidget {
-  const _DiscountBadge({required this.percent});
-
-  final int percent;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-    decoration: const ShapeDecoration(
-      color: AppColors.error,
-      shape: StadiumBorder(),
-    ),
-    child: Text(
-      AppLocalizations.of(context).productDiscount(percent),
-      style: AppTextStyles.caption.copyWith(
-        fontWeight: FontWeight.w700,
-        color: AppColors.onError,
-      ),
-    ),
-  );
 }

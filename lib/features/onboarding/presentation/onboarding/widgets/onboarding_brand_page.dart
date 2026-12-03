@@ -1,3 +1,4 @@
+import 'package:hetta/features/onboarding/presentation/onboarding/widgets/onboarding_wordmark.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/hetta_logo.dart';
@@ -48,7 +49,7 @@ class OnboardingBrandPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                _Wordmark(wordmark),
+                OnboardingWordmark(wordmark),
                 const SizedBox(height: 24),
                 Text(
                   tagline,
@@ -65,31 +66,6 @@ class OnboardingBrandPage extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-/// The wordmark set as text. It is fitted to a share of the width so it
-/// keeps the mockup's proportion whatever the font metrics.
-class _Wordmark extends StatelessWidget {
-  const _Wordmark(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return FractionallySizedBox(
-      widthFactor: 0.52,
-      child: FittedBox(
-        fit: BoxFit.fitWidth,
-        child: Text(
-          text,
-          maxLines: 1,
-          softWrap: false,
-          textAlign: TextAlign.center,
-          style: AppTextStyles.wordmark.copyWith(color: AppColors.onPrimary),
-        ),
-      ),
     );
   }
 }

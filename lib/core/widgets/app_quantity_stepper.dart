@@ -1,3 +1,4 @@
+import 'package:hetta/core/widgets/app_step_button.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
@@ -27,7 +28,7 @@ class AppQuantityStepper extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _StepButton(
+        AppStepButton(
           icon: Icons.remove_rounded,
           tooltip: l10n.commonDecrease,
           filled: filled,
@@ -44,7 +45,7 @@ class AppQuantityStepper extends StatelessWidget {
             ),
           ),
         ),
-        _StepButton(
+        AppStepButton(
           icon: AppIcons.add,
           tooltip: l10n.commonIncrease,
           filled: filled,
@@ -53,29 +54,4 @@ class AppQuantityStepper extends StatelessWidget {
       ],
     );
   }
-}
-
-class _StepButton extends StatelessWidget {
-  const _StepButton({
-    required this.icon,
-    required this.tooltip,
-    required this.filled,
-    required this.onPressed,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final bool filled;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-    onPressed: onPressed,
-    tooltip: tooltip,
-    style: IconButton.styleFrom(
-      backgroundColor: filled ? AppColors.primary : Colors.transparent,
-      foregroundColor: AppColors.onSurface,
-    ),
-    icon: Icon(icon, size: 20),
-  );
 }
