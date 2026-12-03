@@ -16,6 +16,16 @@ final class CartCubit extends Cubit<CartState> {
     final List<CartItem> items = await _repository.loadCart();
     if (isClosed) return;
     emit(state.copyWith(items: items));
+    await refreshPricing();
+  }
+
+  /// Reads the delivery rules and membership again. Called at start-up and
+  /// whenever the cart or checkout opens, since the user may have signed in
+  /// or the shop may have changed its rules.
+  Future<void> refreshPricing() async {
+    final result = await _repository.loadPricing();
+    if (isClosed) return;
+    result.fold((_) {}, (pricing) => emit(state.copyWith(pricing: pricing)));
   }
 
   Future<void> add(
@@ -50,7 +60,7 @@ final class CartCubit extends Cubit<CartState> {
       _update([...state.items.where((item) => item.key != key)]);
 
   Future<void> clear() async {
-    emit(const CartState());
+    emit(CartState(pricing: state.pricing));
     await _repository.saveCart(const []);
   }
 
@@ -61,8 +71,13 @@ final class CartCubit extends Cubit<CartState> {
     final result = await _repository.validatePromo(normalized);
     if (isClosed) return;
     result.fold(
-      (_) =>
-          emit(CartState(items: state.items, promoStatus: PromoStatus.invalid)),
+      (_) => emit(
+        CartState(
+          items: state.items,
+          promoStatus: PromoStatus.invalid,
+          pricing: state.pricing,
+        ),
+      ),
       (int percent) => emit(
         state.copyWith(
           promoCode: normalized,

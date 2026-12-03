@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
+import 'package:hetta/features/cart/domain/entities/pricing.dart';
 
 /// The cart's money: subtotal, delivery, discount and total. The same rules
 /// run on the server in place_order, which has the final word on the price.
@@ -10,25 +11,26 @@ final class CartSummary extends Equatable {
     required this.discountInPiasters,
   });
 
-  factory CartSummary.of(List<CartItem> items, {int promoPercent = 0}) {
+  factory CartSummary.of(
+    List<CartItem> items, {
+    required Pricing pricing,
+    int promoPercent = 0,
+  }) {
     final int subtotal = items.fold(
       0,
       (int sum, CartItem item) => sum + item.totalInPiasters,
     );
     return CartSummary(
       subtotalInPiasters: subtotal,
-      deliveryFeeInPiasters: subtotal == 0 || subtotal >= freeDeliveryFrom
+      deliveryFeeInPiasters:
+          subtotal == 0 ||
+              pricing.isMember ||
+              subtotal >= pricing.freeDeliveryFromInPiasters
           ? 0
-          : deliveryFee,
+          : pricing.deliveryFeeInPiasters,
       discountInPiasters: subtotal * promoPercent ~/ 100,
     );
   }
-
-  /// EGP 300: orders from here deliver free.
-  static const int freeDeliveryFrom = 30000;
-
-  /// EGP 20.
-  static const int deliveryFee = 2000;
 
   final int subtotalInPiasters;
   final int deliveryFeeInPiasters;

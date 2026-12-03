@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
+import 'package:hetta/features/cart/domain/entities/pricing.dart';
 import 'package:hetta/features/cart/domain/repositories/cart_repository.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_state.dart';
@@ -10,6 +11,12 @@ import 'package:hetta/shared/domain/entities/product_option.dart';
 
 final class _FakeCartRepository implements CartRepository {
   List<CartItem> stored = [];
+  Pricing pricing = const Pricing(
+    deliveryFeeInPiasters: 2000,
+    freeDeliveryFromInPiasters: 30000,
+    etaMinutes: 30,
+    isMember: false,
+  );
 
   @override
   Future<List<CartItem>> loadCart() async => stored;
@@ -22,6 +29,9 @@ final class _FakeCartRepository implements CartRepository {
       code.toUpperCase() == 'HETTA10'
       ? const Right(10)
       : const Left(ServerFailure('invalid'));
+
+  @override
+  Future<Either<Failure, Pricing>> loadPricing() async => Right(pricing);
 }
 
 const Product _burger = Product(
@@ -92,6 +102,7 @@ void main() {
   });
 
   test('delivery costs EGP 20 below EGP 300 and is free from it', () async {
+    await cubit.refreshPricing();
     await cubit.add(_cola);
     expect(cubit.state.summary.deliveryFeeInPiasters, 2000);
     expect(cubit.state.summary.totalInPiasters, 2000 + 2000);
@@ -102,6 +113,7 @@ void main() {
   });
 
   test('a valid promo code discounts the subtotal', () async {
+    await cubit.refreshPricing();
     await cubit.add(_burger);
 
     await cubit.applyPromo('hetta10');
@@ -139,5 +151,24 @@ void main() {
     expect(cubit.state.items, isEmpty);
     expect(cubit.state.promoStatus, PromoStatus.none);
     expect(repository.stored, isEmpty);
+  });
+
+  test('a HETTA Plus member never pays delivery', () async {
+    repository.pricing = const Pricing(
+      deliveryFeeInPiasters: 2000,
+      freeDeliveryFromInPiasters: 30000,
+      etaMinutes: 30,
+      isMember: true,
+    );
+    await cubit.refreshPricing();
+    await cubit.add(_cola);
+
+    expect(cubit.state.summary.deliveryFeeInPiasters, 0);
+  });
+
+  test('before the rules arrive no delivery fee is invented', () async {
+    await cubit.add(_cola);
+    expect(cubit.state.pricing.isLoaded, isFalse);
+    expect(cubit.state.summary.deliveryFeeInPiasters, 0);
   });
 }

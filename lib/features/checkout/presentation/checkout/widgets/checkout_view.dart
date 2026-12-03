@@ -49,39 +49,41 @@ class CheckoutView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    return BlocConsumer<CheckoutCubit, CheckoutState>(
-      listenWhen: (previous, current) =>
-          current is CheckoutReady &&
-          (current.placedOrderId != null || current.placeFailure != null),
-      listener: _onStateChanged,
-      builder: (BuildContext context, CheckoutState state) => Scaffold(
-        backgroundColor: Colors.transparent,
-        bottomNavigationBar: state is CheckoutReady
-            ? PlaceOrderBar(
-                isLoading: state.isPlacing,
-                onPressed: state.canPlace ? () => _placeOrder(context) : null,
-              )
-            : null,
-        body: AppGradientBackground(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: AppBackHeader(title: l10n.checkoutTitle),
-              ),
-              Expanded(
-                child: switch (state) {
-                  CheckoutLoading() => const CheckoutSkeleton(),
-                  CheckoutLoadError(:final failure) => AppErrorView(
-                    failure: failure,
-                    onRetry: () => context.read<CheckoutCubit>().load(
-                      Localizations.localeOf(context).languageCode,
+    return PricingRefresher(
+      child: BlocConsumer<CheckoutCubit, CheckoutState>(
+        listenWhen: (previous, current) =>
+            current is CheckoutReady &&
+            (current.placedOrderId != null || current.placeFailure != null),
+        listener: _onStateChanged,
+        builder: (BuildContext context, CheckoutState state) => Scaffold(
+          backgroundColor: Colors.transparent,
+          bottomNavigationBar: state is CheckoutReady
+              ? PlaceOrderBar(
+                  isLoading: state.isPlacing,
+                  onPressed: state.canPlace ? () => _placeOrder(context) : null,
+                )
+              : null,
+          body: AppGradientBackground(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: AppBackHeader(title: l10n.checkoutTitle),
+                ),
+                Expanded(
+                  child: switch (state) {
+                    CheckoutLoading() => const CheckoutSkeleton(),
+                    CheckoutLoadError(:final failure) => AppErrorView(
+                      failure: failure,
+                      onRetry: () => context.read<CheckoutCubit>().load(
+                        Localizations.localeOf(context).languageCode,
+                      ),
                     ),
-                  ),
-                  CheckoutReady() => CheckoutForm(state: state),
-                },
-              ),
-            ],
+                    CheckoutReady() => CheckoutForm(state: state),
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

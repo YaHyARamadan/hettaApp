@@ -4,6 +4,7 @@ import 'package:hetta/features/addresses/data/datasources/address_remote_datasou
 import 'package:hetta/features/addresses/data/datasources/device_location_datasource.dart';
 import 'package:hetta/features/addresses/data/datasources/geocoding_datasource.dart';
 import 'package:hetta/features/auth/domain/repositories/auth_repository.dart';
+import 'package:hetta/features/cart/data/datasources/pricing_remote_datasource.dart';
 import 'package:hetta/features/cart/data/datasources/promo_remote_datasource.dart';
 import 'package:hetta/features/catalog/data/datasources/catalog_remote_datasource.dart';
 import 'package:hetta/features/checkout/data/datasources/checkout_remote_datasource.dart';
@@ -31,6 +32,7 @@ import '../fakes/order_tracking_fake.dart';
 import '../fakes/orders_fake.dart';
 import '../fakes/payment_fake.dart';
 import '../fakes/profile_fake.dart';
+import '../fakes/pricing_fake.dart';
 import '../fakes/promo_fake.dart';
 import '../fakes/search_fake.dart';
 
@@ -57,6 +59,9 @@ Future<void> configureTestDependencies({
     )
     ..registerLazySingleton<GeocodingDataSource>(
       () => const GeocodingMockDataSource(),
+    )
+    ..registerLazySingleton<PricingRemoteDataSource>(
+      () => const PricingFakeDataSource(),
     )
     ..registerLazySingleton<PromoRemoteDataSource>(
       () => const PromoMockDataSource(),

@@ -22,7 +22,9 @@ class CartContent extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       children: [
-        const FreeDeliveryBanner(),
+        FreeDeliveryBanner(
+          freeFromInPiasters: state.pricing.freeDeliveryFromInPiasters,
+        ),
         const SizedBox(height: 16),
         AppSurfaceCard(
           child: Column(

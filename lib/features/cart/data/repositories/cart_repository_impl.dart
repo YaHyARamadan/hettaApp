@@ -4,16 +4,23 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
 import 'package:hetta/core/storage/local_storage.dart';
+import 'package:hetta/features/cart/data/datasources/pricing_remote_datasource.dart';
 import 'package:hetta/features/cart/data/datasources/promo_remote_datasource.dart';
 import 'package:hetta/features/cart/data/models/cart_item_model.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
+import 'package:hetta/features/cart/domain/entities/pricing.dart';
 import 'package:hetta/features/cart/domain/repositories/cart_repository.dart';
 
 final class CartRepositoryImpl implements CartRepository {
-  const CartRepositoryImpl(this._localStorage, this._promoDataSource);
+  const CartRepositoryImpl(
+    this._localStorage,
+    this._promoDataSource,
+    this._pricingDataSource,
+  );
 
   final LocalStorage _localStorage;
   final PromoRemoteDataSource _promoDataSource;
+  final PricingRemoteDataSource _pricingDataSource;
 
   @override
   Future<List<CartItem>> loadCart() async {
@@ -39,4 +46,8 @@ final class CartRepositoryImpl implements CartRepository {
   @override
   Future<Either<Failure, int>> validatePromo(String code) =>
       guardRequest(() => _promoDataSource.percentOff(code));
+
+  @override
+  Future<Either<Failure, Pricing>> loadPricing() =>
+      guardRequest(_pricingDataSource.getPricing);
 }
