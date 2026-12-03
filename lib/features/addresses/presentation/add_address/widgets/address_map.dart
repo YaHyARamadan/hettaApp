@@ -75,7 +75,7 @@ class _AddressMapState extends State<AddressMap> {
               children: [
                 TileLayer(
                   urlTemplate: _tiles,
-                  userAgentPackageName: 'com.example.hetta',
+                  userAgentPackageName: 'com.hetta.app',
                   // A failed tile must not break the screen.
                   errorTileCallback: (tile, error, stackTrace) {},
                 ),

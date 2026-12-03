@@ -1,5 +1,5 @@
 name: hetta
-description: "A new Flutter project."
+description: "HETTA: food and grocery delivery."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -71,6 +71,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 flutter:
 
   # The following line ensures that the Material Icons font is
@@ -118,3 +119,12 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/images/hetta_logo.png
+  adaptive_icon_background: "#FFC107"
+  adaptive_icon_foreground: assets/images/hetta_icon_foreground.png
+  remove_alpha_ios: true
+  background_color_ios: "#FFC107"

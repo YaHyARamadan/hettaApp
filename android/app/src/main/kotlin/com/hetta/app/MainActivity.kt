@@ -1,4 +1,4 @@
-package com.example.hetta
+package com.hetta.app
 
 import io.flutter.embedding.android.FlutterActivity
 
