@@ -4,6 +4,7 @@ import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/features/rider/presentation/rider_home/widgets/rider_orders_list.dart';
+import 'package:hetta/features/requests/requests.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Two tabs: open orders to take, and the rider's own deliveries.
@@ -14,7 +15,7 @@ class RiderHomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: AppGradientBackground(
@@ -35,6 +36,7 @@ class RiderHomeView extends StatelessWidget {
                   tabs: [
                     Tab(text: l10n.riderTabAvailable),
                     Tab(text: l10n.riderTabMine),
+                    Tab(text: l10n.riderTabRequests),
                   ],
                 ),
                 const Expanded(
@@ -42,6 +44,7 @@ class RiderHomeView extends StatelessWidget {
                     children: [
                       RiderOrdersList(mine: false),
                       RiderOrdersList(mine: true),
+                      OpenRequestsList(),
                     ],
                   ),
                 ),

@@ -1481,5 +1481,255 @@
         "type": "String"
       }
     }
+  },
+  "roleSupport": "خدمة عملاء",
+  "@roleSupport": {
+    "description": "roleSupport"
+  },
+  "adminMakeSupport": "خليه خدمة عملاء",
+  "@adminMakeSupport": {
+    "description": "adminMakeSupport"
+  },
+  "supportDesk": "مكتب خدمة العملاء",
+  "@supportDesk": {
+    "description": "supportDesk"
+  },
+  "supportDeskHint": "اقرأ بلاغات العملاء ورد عليها",
+  "@supportDeskHint": {
+    "description": "supportDeskHint"
+  },
+  "reportsMine": "بلّغ عن مشكلة",
+  "@reportsMine": {
+    "description": "reportsMine"
+  },
+  "requestsMine": "طلباتي الخاصة",
+  "@requestsMine": {
+    "description": "requestsMine"
+  },
+  "reportsTitle": "البلاغات",
+  "@reportsTitle": {
+    "description": "reportsTitle"
+  },
+  "reportsEmpty": "مفيش بلاغات. لو حصلت مشكلة قولنا هنا.",
+  "@reportsEmpty": {
+    "description": "reportsEmpty"
+  },
+  "reportNew": "بلاغ جديد",
+  "@reportNew": {
+    "description": "reportNew"
+  },
+  "reportSubject": "الموضوع",
+  "@reportSubject": {
+    "description": "reportSubject"
+  },
+  "reportSubjectHint": "إيه المشكلة؟",
+  "@reportSubjectHint": {
+    "description": "reportSubjectHint"
+  },
+  "reportOrder": "رقم الطلب (اختياري)",
+  "@reportOrder": {
+    "description": "reportOrder"
+  },
+  "reportBodyHint": "احكيلنا اللي حصل",
+  "@reportBodyHint": {
+    "description": "reportBodyHint"
+  },
+  "reportSend": "ابعت البلاغ",
+  "@reportSend": {
+    "description": "reportSend"
+  },
+  "reportSent": "وصلنا بلاغك وهنرد عليك قريب.",
+  "@reportSent": {
+    "description": "reportSent"
+  },
+  "reportInvalid": "اكتب الموضوع واللي حصل.",
+  "@reportInvalid": {
+    "description": "reportInvalid"
+  },
+  "reportOpen": "مفتوح",
+  "@reportOpen": {
+    "description": "reportOpen"
+  },
+  "reportInProgress": "جاري الحل",
+  "@reportInProgress": {
+    "description": "reportInProgress"
+  },
+  "reportResolved": "اتحل",
+  "@reportResolved": {
+    "description": "reportResolved"
+  },
+  "reportChangeStatus": "غيّر الحالة",
+  "@reportChangeStatus": {
+    "description": "reportChangeStatus"
+  },
+  "reportStaffReply": "خدمة العملاء",
+  "@reportStaffReply": {
+    "description": "reportStaffReply"
+  },
+  "placesPartners": "أماكن شركائنا",
+  "@placesPartners": {
+    "description": "placesPartners"
+  },
+  "adminTabPlaces": "الأماكن",
+  "@adminTabPlaces": {
+    "description": "adminTabPlaces"
+  },
+  "placesAdd": "ضيف مكان",
+  "@placesAdd": {
+    "description": "placesAdd"
+  },
+  "placesEmpty": "مفيش أماكن شركاء لسه.",
+  "@placesEmpty": {
+    "description": "placesEmpty"
+  },
+  "placesDeleteTitle": "تمسح المكان ده؟",
+  "@placesDeleteTitle": {
+    "description": "placesDeleteTitle"
+  },
+  "placesPickOnMap": "حدد مكانه على الخريطة",
+  "@placesPickOnMap": {
+    "description": "placesPickOnMap"
+  },
+  "placesInvalid": "اكتب الاسمين وحدد المكان على الخريطة.",
+  "@placesInvalid": {
+    "description": "placesInvalid"
+  },
+  "riderTabRequests": "طلبات خاصة",
+  "@riderTabRequests": {
+    "description": "riderTabRequests"
+  },
+  "requestTitle": "اطلب أي حاجة",
+  "@requestTitle": {
+    "description": "requestTitle"
+  },
+  "requestCardHint": "من أي محل على الخريطة، والمناديب يبعتولك أسعار",
+  "@requestCardHint": {
+    "description": "requestCardHint"
+  },
+  "requestIntro": "اكتب اللي محتاجه. المناديب هيبعتوا أسعار وانت تختار.",
+  "@requestIntro": {
+    "description": "requestIntro"
+  },
+  "requestHint": "مثلاً: 2 كيلو برتقال وكيس رز",
+  "@requestHint": {
+    "description": "requestHint"
+  },
+  "requestPickPlace": "تشتريه منين (حدد على الخريطة)",
+  "@requestPickPlace": {
+    "description": "requestPickPlace"
+  },
+  "requestDeliverTo": "يتوصل على",
+  "@requestDeliverTo": {
+    "description": "requestDeliverTo"
+  },
+  "requestSend": "ابعت الطلب",
+  "@requestSend": {
+    "description": "requestSend"
+  },
+  "requestSent": "اتبعت. المناديب هيبعتولك أسعار.",
+  "@requestSent": {
+    "description": "requestSent"
+  },
+  "requestInvalid": "اكتب اللي عايزه وحدد المكان والعنوان.",
+  "@requestInvalid": {
+    "description": "requestInvalid"
+  },
+  "requestsEmpty": "مفيش طلبات لسه.",
+  "@requestsEmpty": {
+    "description": "requestsEmpty"
+  },
+  "requestAccepted": "اتقبل، بقى طلب",
+  "@requestAccepted": {
+    "description": "requestAccepted"
+  },
+  "requestCancelled": "اتلغى",
+  "@requestCancelled": {
+    "description": "requestCancelled"
+  },
+  "requestCancel": "إلغاء",
+  "@requestCancel": {
+    "description": "requestCancel"
+  },
+  "requestOffersTitle": "أسعار المناديب",
+  "@requestOffersTitle": {
+    "description": "requestOffersTitle"
+  },
+  "requestNoOffers": "مفيش أسعار لسه. المناديب بيشوفوه.",
+  "@requestNoOffers": {
+    "description": "requestNoOffers"
+  },
+  "requestsNoneOpen": "مفيش طلبات مفتوحة دلوقتي.",
+  "@requestsNoneOpen": {
+    "description": "requestsNoneOpen"
+  },
+  "requestFrom": "من",
+  "@requestFrom": {
+    "description": "requestFrom"
+  },
+  "requestTo": "إلى",
+  "@requestTo": {
+    "description": "requestTo"
+  },
+  "requestMakeOffer": "ابعت سعر",
+  "@requestMakeOffer": {
+    "description": "requestMakeOffer"
+  },
+  "requestChangeOffer": "غيّر سعري",
+  "@requestChangeOffer": {
+    "description": "requestChangeOffer"
+  },
+  "requestItemsPrice": "سعر الحاجات (ج.م)",
+  "@requestItemsPrice": {
+    "description": "requestItemsPrice"
+  },
+  "requestDeliveryPrice": "رسوم التوصيل (ج.م)",
+  "@requestDeliveryPrice": {
+    "description": "requestDeliveryPrice"
+  },
+  "requestNote": "ملاحظة (اختياري)",
+  "@requestNote": {
+    "description": "requestNote"
+  },
+  "requestSendOffer": "ابعت السعر",
+  "@requestSendOffer": {
+    "description": "requestSendOffer"
+  },
+  "requestOfferSent": "السعر اتبعت",
+  "@requestOfferSent": {
+    "description": "requestOfferSent"
+  },
+  "requestOfferInvalid": "اكتب رسوم التوصيل.",
+  "@requestOfferInvalid": {
+    "description": "requestOfferInvalid"
+  },
+  "requestOffers": "{count, plural, =0{مستني أسعار} =1{سعر واحد} other{{count} أسعار}}",
+  "@requestOffers": {
+    "description": "requestOffers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestMyOffer": "سعرك: {price}",
+  "@requestMyOffer": {
+    "description": "requestMyOffer",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "requestOfferBreakdown": "الحاجات {items} + التوصيل {delivery}",
+  "@requestOfferBreakdown": {
+    "description": "requestOfferBreakdown",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "delivery": {
+        "type": "String"
+      }
+    }
   }
 }

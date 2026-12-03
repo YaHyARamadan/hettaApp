@@ -101,6 +101,10 @@ class _CreateStaffSheetState extends State<CreateStaffSheet> {
                   label: Text(l10n.roleRider),
                 ),
                 ButtonSegment(
+                  value: UserRole.support,
+                  label: Text(l10n.roleSupport),
+                ),
+                ButtonSegment(
                   value: UserRole.admin,
                   label: Text(l10n.roleAdmin),
                 ),

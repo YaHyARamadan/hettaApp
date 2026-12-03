@@ -42,8 +42,11 @@ void main() {
     await pumpHome(tester);
 
     expect(find.text('HETTA'), findsOneWidget);
+    expect(find.text('Order anything'), findsOneWidget);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+    await tester.pumpAndSettle();
     expect(find.text('Special Offers'), findsOneWidget);
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -420));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
     await tester.pumpAndSettle();
     expect(find.text('Popular Now'), findsOneWidget);
     // The first two popular products of the shared mock catalog.

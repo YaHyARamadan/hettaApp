@@ -39,6 +39,10 @@ abstract final class RouteNames {
   static const String rider = 'rider';
   static const String pickPlace = 'pickPlace';
   static const String orderChat = 'orderChat';
+  static const String reports = 'reports';
+  static const String reportThread = 'reportThread';
+  static const String newRequest = 'newRequest';
+  static const String myRequests = 'myRequests';
   static const String addAddress = 'addAddress';
   static const String payment = 'payment';
 }

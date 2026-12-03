@@ -10,6 +10,7 @@ import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/features/home/domain/entities/home_content.dart';
 import 'package:hetta/features/home/presentation/home/cubit/home_cubit.dart';
 import 'package:hetta/features/home/presentation/home/cubit/home_state.dart';
+import 'package:hetta/features/home/presentation/home/widgets/order_anything_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScroll extends StatelessWidget {
@@ -50,6 +51,7 @@ class HomeScroll extends StatelessWidget {
             SliverToBoxAdapter(
               child: CategoriesSection(categories: content.categories),
             ),
+          const SliverToBoxAdapter(child: OrderAnythingCard()),
           if (content.offers.isNotEmpty)
             SliverToBoxAdapter(child: OffersCarousel(offers: content.offers)),
           if (content.popularProducts.isNotEmpty)

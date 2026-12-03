@@ -25,10 +25,11 @@ class TeamMemberTile extends StatelessWidget {
       padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 4, 10),
       child: Row(
         children: [
-          Icon(
-            member.role == UserRole.admin ? AppIcons.shield : AppIcons.delivery,
-            color: AppColors.accent,
-          ),
+          Icon(switch (member.role) {
+            UserRole.admin => AppIcons.shield,
+            UserRole.support => AppIcons.support,
+            _ => AppIcons.delivery,
+          }, color: AppColors.accent),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -81,6 +82,7 @@ class TeamMemberTile extends StatelessWidget {
                     child: Text(switch (role) {
                       UserRole.admin => l10n.adminMakeAdmin,
                       UserRole.rider => l10n.adminMakeRider,
+                      UserRole.support => l10n.adminMakeSupport,
                       UserRole.customer => l10n.adminRemoveFromTeam,
                     }),
                   ),

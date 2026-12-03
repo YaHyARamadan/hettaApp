@@ -1,4 +1,6 @@
+import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
@@ -6,6 +8,7 @@ import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_activity_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_offers_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_orders_tab.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_places_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_products_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_team_tab.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,7 +21,7 @@ class AdminDashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return DefaultTabController(
-      length: 5,
+      length: 6,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: AppGradientBackground(
@@ -26,7 +29,14 @@ class AdminDashboardView extends StatelessWidget {
             bottom: false,
             child: Column(
               children: [
-                AppBackHeader(title: l10n.adminDashboard),
+                AppBackHeader(
+                  title: l10n.adminDashboard,
+                  trailing: IconButton(
+                    tooltip: l10n.supportDesk,
+                    onPressed: () => context.pushNamed(RouteNames.reports),
+                    icon: const Icon(Icons.report_gmailerrorred_rounded),
+                  ),
+                ),
                 TabBar(
                   isScrollable: true,
                   tabAlignment: TabAlignment.center,
@@ -42,6 +52,7 @@ class AdminDashboardView extends StatelessWidget {
                     Tab(text: l10n.adminTabOrders),
                     Tab(text: l10n.adminTabProducts),
                     Tab(text: l10n.adminTabOffers),
+                    Tab(text: l10n.adminTabPlaces),
                     Tab(text: l10n.adminTabTeam),
                     Tab(text: l10n.adminTabActivity),
                   ],
@@ -52,6 +63,7 @@ class AdminDashboardView extends StatelessWidget {
                       AdminOrdersTab(),
                       AdminProductsTab(),
                       AdminOffersTab(),
+                      AdminPlacesTab(),
                       AdminTeamTab(),
                       AdminActivityTab(),
                     ],

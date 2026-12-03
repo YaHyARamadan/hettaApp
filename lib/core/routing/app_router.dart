@@ -5,6 +5,12 @@ import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
 import 'package:hetta/features/chat/presentation/chat/chat_screen.dart';
+import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/reports/domain/entities/report.dart';
+import 'package:hetta/features/reports/presentation/report_thread/report_thread_screen.dart';
+import 'package:hetta/features/reports/presentation/reports/reports_screen.dart';
+import 'package:hetta/features/requests/presentation/my_requests/my_requests_screen.dart';
+import 'package:hetta/features/requests/presentation/new_request/new_request_screen.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/admin_dashboard_screen.dart';
 import 'package:hetta/features/admin/presentation/product_editor/product_editor_screen.dart';
 import 'package:hetta/features/rider/presentation/rider_home/rider_home_screen.dart';
@@ -128,6 +134,30 @@ GoRouter createAppRouter(
       name: RouteNames.adminProduct,
       builder: (context, state) =>
           ProductEditorScreen(product: state.extra as ManagedProduct?),
+    ),
+    GoRoute(
+      path: '/reports',
+      name: RouteNames.reports,
+      builder: (context, state) => const ReportsScreen(),
+    ),
+    GoRoute(
+      path: '/reports/:reportId',
+      name: RouteNames.reportThread,
+      builder: (context, state) => ReportThreadScreen(
+        reportId: state.pathParameters['reportId']!,
+        report: state.extra as Report?,
+      ),
+    ),
+    GoRoute(
+      path: '/request/new',
+      name: RouteNames.newRequest,
+      builder: (context, state) =>
+          NewRequestScreen(place: state.extra as PartnerPlace?),
+    ),
+    GoRoute(
+      path: '/requests',
+      name: RouteNames.myRequests,
+      builder: (context, state) => const MyRequestsScreen(),
     ),
     GoRoute(
       path: '/chat/:orderId',

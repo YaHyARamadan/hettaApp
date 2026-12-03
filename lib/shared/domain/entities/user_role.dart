@@ -3,7 +3,10 @@
 enum UserRole {
   customer,
   admin,
-  rider;
+  rider,
+
+  /// Customer service: reads and answers reports.
+  support;
 
   static UserRole parse(Object? value) =>
       UserRole.values.asNameMap()['$value'] ?? UserRole.customer;

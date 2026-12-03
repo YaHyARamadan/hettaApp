@@ -18,15 +18,25 @@ class StaffDashboardCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool admin = role == UserRole.admin;
+    final bool support = role == UserRole.support;
     return AppSurfaceCard(
       borderRadius: 16,
       color: AppColors.onSurface,
-      onTap: () =>
-          context.pushNamed(admin ? RouteNames.admin : RouteNames.rider),
+      onTap: () => context.pushNamed(
+        admin
+            ? RouteNames.admin
+            : support
+            ? RouteNames.reports
+            : RouteNames.rider,
+      ),
       child: Row(
         children: [
           Icon(
-            admin ? AppIcons.storefront : AppIcons.delivery,
+            admin
+                ? AppIcons.storefront
+                : support
+                ? AppIcons.support
+                : AppIcons.delivery,
             color: AppColors.primary,
             size: 32,
           ),
@@ -36,14 +46,22 @@ class StaffDashboardCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  admin ? l10n.adminDashboard : l10n.riderDashboard,
+                  admin
+                      ? l10n.adminDashboard
+                      : support
+                      ? l10n.supportDesk
+                      : l10n.riderDashboard,
                   style: AppTextStyles.title.copyWith(
                     color: AppColors.onSecondary,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 Text(
-                  admin ? l10n.adminDashboardHint : l10n.riderDashboardHint,
+                  admin
+                      ? l10n.adminDashboardHint
+                      : support
+                      ? l10n.supportDeskHint
+                      : l10n.riderDashboardHint,
                   style: AppTextStyles.caption.copyWith(
                     color: AppColors.onSecondary.withValues(alpha: 0.8),
                   ),

@@ -828,5 +828,255 @@
         "type": "String"
       }
     }
+  },
+  "roleSupport": "Support",
+  "@roleSupport": {
+    "description": "roleSupport"
+  },
+  "adminMakeSupport": "Make customer service",
+  "@adminMakeSupport": {
+    "description": "adminMakeSupport"
+  },
+  "supportDesk": "Customer service desk",
+  "@supportDesk": {
+    "description": "supportDesk"
+  },
+  "supportDeskHint": "Read and answer customer reports",
+  "@supportDeskHint": {
+    "description": "supportDeskHint"
+  },
+  "reportsMine": "Report a problem",
+  "@reportsMine": {
+    "description": "reportsMine"
+  },
+  "requestsMine": "My \"order anything\" requests",
+  "@requestsMine": {
+    "description": "requestsMine"
+  },
+  "reportsTitle": "Reports",
+  "@reportsTitle": {
+    "description": "reportsTitle"
+  },
+  "reportsEmpty": "No reports. If something goes wrong, tell us here.",
+  "@reportsEmpty": {
+    "description": "reportsEmpty"
+  },
+  "reportNew": "New report",
+  "@reportNew": {
+    "description": "reportNew"
+  },
+  "reportSubject": "Subject",
+  "@reportSubject": {
+    "description": "reportSubject"
+  },
+  "reportSubjectHint": "What went wrong?",
+  "@reportSubjectHint": {
+    "description": "reportSubjectHint"
+  },
+  "reportOrder": "Order number (optional)",
+  "@reportOrder": {
+    "description": "reportOrder"
+  },
+  "reportBodyHint": "Tell us what happened",
+  "@reportBodyHint": {
+    "description": "reportBodyHint"
+  },
+  "reportSend": "Send report",
+  "@reportSend": {
+    "description": "reportSend"
+  },
+  "reportSent": "We got your report and will reply soon.",
+  "@reportSent": {
+    "description": "reportSent"
+  },
+  "reportInvalid": "Write a subject and what happened.",
+  "@reportInvalid": {
+    "description": "reportInvalid"
+  },
+  "reportOpen": "Open",
+  "@reportOpen": {
+    "description": "reportOpen"
+  },
+  "reportInProgress": "In progress",
+  "@reportInProgress": {
+    "description": "reportInProgress"
+  },
+  "reportResolved": "Resolved",
+  "@reportResolved": {
+    "description": "reportResolved"
+  },
+  "reportChangeStatus": "Change status",
+  "@reportChangeStatus": {
+    "description": "reportChangeStatus"
+  },
+  "reportStaffReply": "Customer service",
+  "@reportStaffReply": {
+    "description": "reportStaffReply"
+  },
+  "placesPartners": "Our partner places",
+  "@placesPartners": {
+    "description": "placesPartners"
+  },
+  "adminTabPlaces": "Places",
+  "@adminTabPlaces": {
+    "description": "adminTabPlaces"
+  },
+  "placesAdd": "Add place",
+  "@placesAdd": {
+    "description": "placesAdd"
+  },
+  "placesEmpty": "No partner places yet.",
+  "@placesEmpty": {
+    "description": "placesEmpty"
+  },
+  "placesDeleteTitle": "Delete this place?",
+  "@placesDeleteTitle": {
+    "description": "placesDeleteTitle"
+  },
+  "placesPickOnMap": "Pick its location on the map",
+  "@placesPickOnMap": {
+    "description": "placesPickOnMap"
+  },
+  "placesInvalid": "Add both names and pick the location on the map.",
+  "@placesInvalid": {
+    "description": "placesInvalid"
+  },
+  "riderTabRequests": "Requests",
+  "@riderTabRequests": {
+    "description": "riderTabRequests"
+  },
+  "requestTitle": "Order anything",
+  "@requestTitle": {
+    "description": "requestTitle"
+  },
+  "requestCardHint": "From any shop on the map; riders send you prices",
+  "@requestCardHint": {
+    "description": "requestCardHint"
+  },
+  "requestIntro": "Write what you want. Riders send prices; you choose one.",
+  "@requestIntro": {
+    "description": "requestIntro"
+  },
+  "requestHint": "e.g. 2 kg of oranges and a pack of rice",
+  "@requestHint": {
+    "description": "requestHint"
+  },
+  "requestPickPlace": "Where to buy it (pick on the map)",
+  "@requestPickPlace": {
+    "description": "requestPickPlace"
+  },
+  "requestDeliverTo": "Deliver to",
+  "@requestDeliverTo": {
+    "description": "requestDeliverTo"
+  },
+  "requestSend": "Send request",
+  "@requestSend": {
+    "description": "requestSend"
+  },
+  "requestSent": "Sent. Riders will send you prices.",
+  "@requestSent": {
+    "description": "requestSent"
+  },
+  "requestInvalid": "Write what you want, pick a place and an address.",
+  "@requestInvalid": {
+    "description": "requestInvalid"
+  },
+  "requestsEmpty": "No requests yet.",
+  "@requestsEmpty": {
+    "description": "requestsEmpty"
+  },
+  "requestAccepted": "Accepted, it's an order now",
+  "@requestAccepted": {
+    "description": "requestAccepted"
+  },
+  "requestCancelled": "Cancelled",
+  "@requestCancelled": {
+    "description": "requestCancelled"
+  },
+  "requestCancel": "Cancel",
+  "@requestCancel": {
+    "description": "requestCancel"
+  },
+  "requestOffersTitle": "Riders' prices",
+  "@requestOffersTitle": {
+    "description": "requestOffersTitle"
+  },
+  "requestNoOffers": "No prices yet. Riders are looking at it.",
+  "@requestNoOffers": {
+    "description": "requestNoOffers"
+  },
+  "requestsNoneOpen": "No open requests now.",
+  "@requestsNoneOpen": {
+    "description": "requestsNoneOpen"
+  },
+  "requestFrom": "From",
+  "@requestFrom": {
+    "description": "requestFrom"
+  },
+  "requestTo": "To",
+  "@requestTo": {
+    "description": "requestTo"
+  },
+  "requestMakeOffer": "Send a price",
+  "@requestMakeOffer": {
+    "description": "requestMakeOffer"
+  },
+  "requestChangeOffer": "Change my price",
+  "@requestChangeOffer": {
+    "description": "requestChangeOffer"
+  },
+  "requestItemsPrice": "Items price (EGP)",
+  "@requestItemsPrice": {
+    "description": "requestItemsPrice"
+  },
+  "requestDeliveryPrice": "Delivery fee (EGP)",
+  "@requestDeliveryPrice": {
+    "description": "requestDeliveryPrice"
+  },
+  "requestNote": "Note (optional)",
+  "@requestNote": {
+    "description": "requestNote"
+  },
+  "requestSendOffer": "Send price",
+  "@requestSendOffer": {
+    "description": "requestSendOffer"
+  },
+  "requestOfferSent": "Price sent",
+  "@requestOfferSent": {
+    "description": "requestOfferSent"
+  },
+  "requestOfferInvalid": "Enter the delivery fee.",
+  "@requestOfferInvalid": {
+    "description": "requestOfferInvalid"
+  },
+  "requestOffers": "{count, plural, =0{Waiting for prices} =1{1 price} other{{count} prices}}",
+  "@requestOffers": {
+    "description": "requestOffers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestMyOffer": "Your price: {price}",
+  "@requestMyOffer": {
+    "description": "requestMyOffer",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "requestOfferBreakdown": "Items {items} + delivery {delivery}",
+  "@requestOfferBreakdown": {
+    "description": "requestOfferBreakdown",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "delivery": {
+        "type": "String"
+      }
+    }
   }
 }

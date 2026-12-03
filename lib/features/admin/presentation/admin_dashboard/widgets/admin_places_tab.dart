@@ -1,0 +1,104 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/errors/failure_message.dart';
+import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/presentation/load_state.dart';
+import 'package:hetta/core/theme/app_icons.dart';
+import 'package:hetta/core/widgets/app_confirm_dialog.dart';
+import 'package:hetta/core/widgets/app_empty_view.dart';
+import 'package:hetta/core/widgets/app_load_state_view.dart';
+import 'package:hetta/core/widgets/app_snack_bar.dart';
+import 'package:hetta/core/widgets/app_swipe_to_delete.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/place_editor_sheet.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/staff_list_skeleton.dart';
+import 'package:hetta/features/places/places.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Partner places: add with their map location, edit, swipe to delete.
+class AdminPlacesTab extends StatelessWidget {
+  const AdminPlacesTab({super.key});
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => getIt<PlacesCubit>()..load(),
+    child: Builder(
+      builder: (context) {
+        final AppLocalizations l10n = AppLocalizations.of(context);
+        final PlacesCubit cubit = context.read<PlacesCubit>();
+        final String lang = Localizations.localeOf(context).languageCode;
+        return Scaffold(
+          backgroundColor: Colors.transparent,
+          floatingActionButton: FloatingActionButton.extended(
+            heroTag: 'add-place',
+            onPressed: () => PlaceEditorSheet.show(context),
+            icon: const Icon(AppIcons.add),
+            label: Text(l10n.placesAdd),
+          ),
+          body: RefreshIndicator(
+            onRefresh: () => cubit.load(silent: true),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+              children: [
+                BlocBuilder<PlacesCubit, LoadState<List<PartnerPlace>>>(
+                  builder: (context, state) =>
+                      AppLoadStateView<List<PartnerPlace>>(
+                        state: state,
+                        loading: const StaffListSkeleton(),
+                        onRetry: cubit.load,
+                        isEmpty: (items) => items.isEmpty,
+                        empty: AppEmptyView(
+                          icon: AppIcons.storefront,
+                          message: l10n.placesEmpty,
+                        ),
+                        builder: (items) => Column(
+                          children: [
+                            for (final PartnerPlace place in items)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: AppSwipeToDelete(
+                                  itemKey: ValueKey('place-${place.id}'),
+                                  confirm: () => AppConfirmDialog.show(
+                                    context,
+                                    title: l10n.placesDeleteTitle,
+                                    message: l10n.adminDeleteBody,
+                                    confirmLabel: l10n.adminDelete,
+                                    destructive: true,
+                                  ),
+                                  onDelete: () async {
+                                    final failure = await cubit.delete(
+                                      place.id,
+                                    );
+                                    if (failure != null && context.mounted) {
+                                      AppSnackBar.error(
+                                        context,
+                                        failureMessage(l10n, failure),
+                                      );
+                                    }
+                                  },
+                                  child: Card(
+                                    child: ListTile(
+                                      leading: const Icon(AppIcons.storefront),
+                                      title: Text(place.name(lang)),
+                                      subtitle: Text(
+                                        '${place.categoryId} · ${place.address}',
+                                      ),
+                                      onTap: () => PlaceEditorSheet.show(
+                                        context,
+                                        place: place,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}

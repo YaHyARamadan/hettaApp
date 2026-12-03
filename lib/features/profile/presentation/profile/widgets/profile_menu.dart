@@ -49,6 +49,16 @@ class ProfileMenu extends StatelessWidget {
             onTap: () => context.pushNamed(RouteNames.notifications),
           ),
           ProfileMenuRow(
+            icon: Icons.report_gmailerrorred_rounded,
+            label: l10n.reportsMine,
+            onTap: () => context.pushNamed(RouteNames.reports),
+          ),
+          ProfileMenuRow(
+            icon: Icons.shopping_bag_outlined,
+            label: l10n.requestsMine,
+            onTap: () => context.pushNamed(RouteNames.myRequests),
+          ),
+          ProfileMenuRow(
             icon: AppIcons.support,
             label: l10n.profileHelp,
             onTap: () => SupportSheet.show(context),

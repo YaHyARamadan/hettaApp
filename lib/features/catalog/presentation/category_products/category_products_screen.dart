@@ -25,7 +25,7 @@ class CategoryProductsScreen extends StatelessWidget {
       create: (_) =>
           getIt<CategoryProductsCubit>(param1: categoryId, param2: lang)
             ..load(),
-      child: CategoryProductsView(title: title),
+      child: CategoryProductsView(title: title, categoryId: categoryId),
     );
   }
 }

@@ -14,10 +14,17 @@ import 'package:hetta/features/catalog/presentation/category_products/cubit/cate
 import 'package:hetta/features/catalog/presentation/category_products/widgets/category_header.dart';
 import 'package:hetta/features/catalog/presentation/category_products/widgets/category_products_skeleton.dart';
 import 'package:hetta/features/catalog/presentation/category_products/widgets/product_list.dart';
+import 'package:hetta/features/places/places.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoryProductsView extends StatelessWidget {
-  const CategoryProductsView({super.key, required this.title});
+  const CategoryProductsView({
+    super.key,
+    required this.title,
+    required this.categoryId,
+  });
+
+  final String categoryId;
 
   final String? title;
 
@@ -41,6 +48,7 @@ class CategoryProductsView extends StatelessWidget {
             children: [
               CategoryHeader(title: title ?? l10n.categoriesTitle),
               const SizedBox(height: 16),
+              PartnerPlacesStrip(categoryId: categoryId),
               BlocBuilder<CategoryProductsCubit, LoadState<List<Product>>>(
                 builder: (context, state) => AppLoadStateView<List<Product>>(
                   state: state,
