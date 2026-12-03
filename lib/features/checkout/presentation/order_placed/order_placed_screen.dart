@@ -1,3 +1,5 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/features/cart/cart.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
@@ -5,7 +7,6 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_bottom_action_bar.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
-import 'package:hetta/features/checkout/presentation/checkout/widgets/delivery_time_card.dart';
 import 'package:hetta/features/checkout/presentation/order_placed/widgets/back_home_button.dart';
 import 'package:hetta/features/checkout/presentation/order_placed/widgets/eta_card.dart';
 import 'package:hetta/features/checkout/presentation/order_placed/widgets/order_placed_header.dart';
@@ -47,7 +48,11 @@ class OrderPlacedScreen extends StatelessWidget {
           const SizedBox(height: 24),
           Image.asset(_riderAsset, height: 200, excludeFromSemantics: true),
           const SizedBox(height: 16),
-          const EtaCard(minutes: DeliveryTimeCard.estimatedMinutes),
+          EtaCard(
+            minutes: context.select(
+              (CartCubit cubit) => cubit.state.pricing.etaMinutes,
+            ),
+          ),
         ],
       ),
     ),

@@ -1,4 +1,6 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/features/cart/cart.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
@@ -9,12 +11,13 @@ import 'package:material_ui/material_ui.dart';
 class DeliveryTimeCard extends StatelessWidget {
   const DeliveryTimeCard({super.key});
 
-  /// The usual estimate, matching the server's default ETA.
-  static const int estimatedMinutes = 25;
-
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    // The shop's own estimate, from the database.
+    final int minutes = context.select(
+      (CartCubit cubit) => cubit.state.pricing.etaMinutes,
+    );
     return AppSurfaceCard(
       child: Row(
         children: [
@@ -29,13 +32,14 @@ class DeliveryTimeCard extends StatelessWidget {
               ),
             ),
           ),
-          Text(
-            l10n.checkoutAsap(estimatedMinutes),
-            style: AppTextStyles.caption.copyWith(
-              fontWeight: FontWeight.w700,
-              color: AppColors.onSurface,
+          if (minutes > 0)
+            Text(
+              l10n.checkoutAsap(minutes),
+              style: AppTextStyles.caption.copyWith(
+                fontWeight: FontWeight.w700,
+                color: AppColors.onSurface,
+              ),
             ),
-          ),
         ],
       ),
     );
