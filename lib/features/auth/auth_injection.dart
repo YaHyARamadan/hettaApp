@@ -1,4 +1,6 @@
 import 'package:get_it/get_it.dart';
+import 'package:hetta/features/auth/domain/usecases/change_password_usecase.dart';
+import 'package:hetta/features/auth/presentation/change_password/cubit/change_password_cubit.dart';
 import 'package:hetta/core/auth/auth_session.dart';
 import 'package:hetta/features/auth/data/repositories/supabase_auth_repository.dart';
 import 'package:hetta/features/auth/domain/repositories/auth_repository.dart';
@@ -25,6 +27,10 @@ void registerAuthFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(() => VerifyOtpUseCase(getIt<AuthRepository>()))
     ..registerLazySingleton(() => ResendOtpUseCase(getIt<AuthRepository>()))
     ..registerLazySingleton(() => LogoutUseCase(getIt<AuthRepository>()))
+    ..registerLazySingleton(
+      () => ChangePasswordUseCase(getIt<AuthRepository>()),
+    )
+    ..registerFactory(() => ChangePasswordCubit(getIt<ChangePasswordUseCase>()))
     ..registerFactory(() => LoginCubit(getIt<LoginUseCase>()))
     ..registerFactory(() => SignupCubit(getIt<RegisterUseCase>()))
     ..registerFactory(() => OtpCubit(getIt<VerifyOtpUseCase>()))

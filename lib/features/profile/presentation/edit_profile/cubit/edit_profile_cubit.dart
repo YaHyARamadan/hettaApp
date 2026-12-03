@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/utils/validators.dart';
 import 'package:hetta/features/profile/domain/usecases/profile_usecases.dart';
@@ -5,11 +7,12 @@ import 'package:hetta/features/profile/presentation/edit_profile/cubit/edit_prof
 
 /// ViewModel for the edit profile form: validation and saving.
 final class EditProfileCubit extends Cubit<EditProfileState> {
-  EditProfileCubit(this._getProfile, this._updateProfile)
+  EditProfileCubit(this._getProfile, this._updateProfile, this._changeAvatar)
     : super(const EditProfileLoading());
 
   final GetProfileUseCase _getProfile;
   final UpdateProfileUseCase _updateProfile;
+  final ChangeAvatarUseCase _changeAvatar;
 
   Future<void> load() async {
     emit(const EditProfileLoading());
@@ -22,6 +25,26 @@ final class EditProfileCubit extends Cubit<EditProfileState> {
           profile: profile,
           fullName: profile.fullName,
           phone: profile.phone,
+        ),
+      ),
+    );
+  }
+
+  /// Uploads a new profile photo. The photo is saved at once; the other
+  /// fields still wait for "Save changes".
+  Future<void> changePhoto(Uint8List bytes, {required String extension}) async {
+    final EditProfileState current = state;
+    if (current is! EditProfileReady || current.isUploadingPhoto) return;
+    emit(current.copyWith(isUploadingPhoto: true));
+    final result = await _changeAvatar(bytes, extension: extension);
+    if (isClosed) return;
+    result.fold(
+      (failure) =>
+          emit(current.copyWith(isUploadingPhoto: false, saveFailure: failure)),
+      (url) => emit(
+        current.copyWith(
+          isUploadingPhoto: false,
+          profile: current.profile.copyWith(avatarUrl: url),
         ),
       ),
     );

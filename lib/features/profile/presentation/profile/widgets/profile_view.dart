@@ -33,15 +33,21 @@ class ProfileView extends StatelessWidget {
                   state: state,
                   loading: const ProfileSkeleton(),
                   onRetry: cubit.load,
-                  builder: (profile) => ProfileCard(
-                    profile: profile,
-                    // Reload after editing, so the card shows the new name.
-                    onEditFinished: () => cubit.load(silent: true),
+                  builder: (profile) => Column(
+                    children: [
+                      ProfileCard(
+                        profile: profile,
+                        // Reload after editing, so the card shows the new name.
+                        onEditFinished: () => cubit.load(silent: true),
+                      ),
+                      if (profile.isPlus) ...[
+                        const SizedBox(height: 12),
+                        const ProfileMemberCard(),
+                      ],
+                    ],
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
-              const ProfileMemberCard(),
               const SizedBox(height: 12),
               ProfileMenu(onLogOut: cubit.logOut),
               const SizedBox(height: 8),

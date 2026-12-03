@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
@@ -18,10 +20,15 @@ const UserProfile _profile = UserProfile(
 );
 
 final class _FakeProfiles implements ProfileRepository {
-  _FakeProfiles({this.get = const Right(_profile), this.update});
+  _FakeProfiles({
+    this.get = const Right(_profile),
+    this.update,
+    this.avatar = const Right('https://example.test/new.jpg'),
+  });
 
   final Either<Failure, UserProfile> get;
   final Either<Failure, UserProfile>? update;
+  final Either<Failure, String> avatar;
   ({String name, String phone})? saved;
 
   @override
@@ -35,11 +42,18 @@ final class _FakeProfiles implements ProfileRepository {
     saved = (name: fullName, phone: phone);
     return update ?? Right(_profile.copyWith(fullName: fullName, phone: phone));
   }
+
+  @override
+  Future<Either<Failure, String>> changeAvatar(
+    Uint8List bytes, {
+    required String extension,
+  }) async => avatar;
 }
 
 EditProfileCubit _edit(_FakeProfiles repository) => EditProfileCubit(
   GetProfileUseCase(repository),
   UpdateProfileUseCase(repository),
+  ChangeAvatarUseCase(repository),
 );
 
 void main() {
@@ -156,6 +170,35 @@ void main() {
       expect(state.saveFailure, const ServerFailure('down'));
       expect(state.isSaving, isFalse);
       expect(state.saved, isFalse);
+    });
+  });
+
+  group('EditProfileCubit photo', () {
+    test('a new photo replaces the profile photo', () async {
+      final cubit = _edit(_FakeProfiles());
+      addTearDown(cubit.close);
+      await cubit.load();
+
+      await cubit.changePhoto(Uint8List.fromList([1, 2, 3]), extension: 'jpg');
+
+      final EditProfileReady state = cubit.state as EditProfileReady;
+      expect(state.profile.avatarUrl, 'https://example.test/new.jpg');
+      expect(state.isUploadingPhoto, isFalse);
+    });
+
+    test('a failed upload keeps the old photo and reports it', () async {
+      final cubit = _edit(
+        _FakeProfiles(avatar: const Left(ServerFailure('storage'))),
+      );
+      addTearDown(cubit.close);
+      await cubit.load();
+
+      await cubit.changePhoto(Uint8List.fromList([1]), extension: 'png');
+
+      final EditProfileReady state = cubit.state as EditProfileReady;
+      expect(state.profile.avatarUrl, isEmpty);
+      expect(state.saveFailure, isA<ServerFailure>());
+      expect(state.isUploadingPhoto, isFalse);
     });
   });
 }

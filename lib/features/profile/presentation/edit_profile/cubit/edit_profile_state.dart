@@ -34,6 +34,7 @@ final class EditProfileReady extends EditProfileState {
     this.isSaving = false,
     this.saved = false,
     this.saveFailure,
+    this.isUploadingPhoto = false,
   });
 
   /// The saved profile, for the fields the user can't change (email).
@@ -45,8 +46,11 @@ final class EditProfileReady extends EditProfileState {
   final bool isSaving;
   final bool saved;
   final Failure? saveFailure;
+  final bool isUploadingPhoto;
 
   EditProfileReady copyWith({
+    UserProfile? profile,
+    bool? isUploadingPhoto,
     String? fullName,
     String? phone,
     ValidationError? nameError,
@@ -55,7 +59,8 @@ final class EditProfileReady extends EditProfileState {
     bool? saved,
     Failure? saveFailure,
   }) => EditProfileReady(
-    profile: profile,
+    profile: profile ?? this.profile,
+    isUploadingPhoto: isUploadingPhoto ?? this.isUploadingPhoto,
     fullName: fullName ?? this.fullName,
     phone: phone ?? this.phone,
     nameError: nameError,
@@ -75,5 +80,6 @@ final class EditProfileReady extends EditProfileState {
     isSaving,
     saved,
     saveFailure,
+    isUploadingPhoto,
   ];
 }

@@ -1,12 +1,11 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
-import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The "HETTA Plus" membership card from the design. Membership isn't
-/// offered yet, so it only shows the invitation.
+/// The "HETTA Plus" membership card. Only members see it: their delivery
+/// is free, which the server applies in place_order.
 class ProfileMemberCard extends StatelessWidget {
   const ProfileMemberCard({super.key});
 
@@ -44,7 +43,6 @@ class ProfileMemberCard extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(AppIcons.arrowForward, color: AppColors.onSurface),
         ],
       ),
     );

@@ -36,6 +36,10 @@ final class _FakeAuthRepository implements AuthRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<Either<Failure, Unit>> changePassword(String newPassword) =>
+      throw UnimplementedError();
+
+  @override
   Future<void> logout() => throw UnimplementedError();
 }
 

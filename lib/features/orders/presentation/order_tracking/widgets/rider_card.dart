@@ -13,7 +13,7 @@ class RiderCard extends StatelessWidget {
   const RiderCard({super.key, required this.rider, required this.onCall});
 
   final Rider rider;
-  final VoidCallback onCall;
+  final VoidCallback? onCall;
 
   @override
   Widget build(BuildContext context) {

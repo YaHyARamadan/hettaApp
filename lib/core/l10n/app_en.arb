@@ -249,5 +249,18 @@
   "locationUnavailable": "Couldn't get your position. Try again.",
   "addressTypeHome": "Home",
   "addressTypeWork": "Work",
-  "addressTypeOther": "Other"
+  "addressTypeOther": "Other",
+  "aboutTagline": "Everything you need, delivered fast.",
+  "aboutVersion": "Version {version} ({build})",
+  "commonOk": "OK",
+  "passwordTooShort": "Use at least 6 characters.",
+  "newPasswordLabel": "New password",
+  "passwordChanged": "Password changed",
+  "cannotOpenPhone": "Couldn't open the phone app.",
+  "cannotOpenLink": "Couldn't open that.",
+  "trackingAssigningRider": "Assigning a rider to your order…",
+  "supportCall": "Call us",
+  "supportWhatsApp": "WhatsApp",
+  "supportEmail": "Email",
+  "supportNotAvailable": "Contact details aren't available right now."
 }

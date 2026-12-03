@@ -17,6 +17,7 @@ import 'package:hetta/features/orders/data/datasources/orders_remote_datasource.
 import 'package:hetta/features/payment/data/datasources/payment_remote_datasource.dart';
 import 'package:hetta/features/profile/data/datasources/profile_remote_datasource.dart';
 import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
+import 'package:hetta/features/support/data/datasources/support_remote_datasource.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../fakes/address_fake.dart';
@@ -35,6 +36,7 @@ import '../fakes/profile_fake.dart';
 import '../fakes/pricing_fake.dart';
 import '../fakes/promo_fake.dart';
 import '../fakes/search_fake.dart';
+import '../fakes/support_fake.dart';
 
 /// Sets up the app's real dependency graph, then swaps every data source for
 /// an in-memory fake, so widget flows run without a backend. The Supabase
@@ -92,6 +94,9 @@ Future<void> configureTestDependencies({
       () => const PaymentMockDataSource(),
     )
     ..registerLazySingleton<ProfileRemoteDataSource>(ProfileMockDataSource.new)
+    ..registerLazySingleton<SupportRemoteDataSource>(
+      () => const SupportFakeDataSource(),
+    )
     ..registerLazySingleton<SearchRemoteDataSource>(
       () => const SearchMockDataSource(),
     );

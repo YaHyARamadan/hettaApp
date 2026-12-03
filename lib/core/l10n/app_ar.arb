@@ -885,5 +885,28 @@
   "locationUnavailable": "مقدرناش نحدد موقعك. حاول تاني.",
   "addressTypeHome": "البيت",
   "addressTypeWork": "الشغل",
-  "addressTypeOther": "آخر"
+  "addressTypeOther": "آخر",
+  "aboutTagline": "كل اللي محتاجه، يوصلك بسرعة.",
+  "aboutVersion": "الإصدار {version} ({build})",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
+  "commonOk": "تمام",
+  "passwordTooShort": "كلمة السر لازم تكون 6 حروف على الأقل.",
+  "newPasswordLabel": "كلمة السر الجديدة",
+  "passwordChanged": "تم تغيير كلمة السر",
+  "cannotOpenPhone": "مقدرناش نفتح تطبيق الاتصال.",
+  "cannotOpenLink": "مقدرناش نفتح الرابط.",
+  "trackingAssigningRider": "بنختار أقرب مندوب لطلبك…",
+  "supportCall": "اتصل بينا",
+  "supportWhatsApp": "واتساب",
+  "supportEmail": "إيميل",
+  "supportNotAvailable": "بيانات التواصل مش متاحة دلوقتي."
 }

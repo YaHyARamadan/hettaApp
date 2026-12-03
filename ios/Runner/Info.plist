@@ -70,5 +70,7 @@
 		<false/>
 		<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Hetta uses your location to set your delivery address.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Hetta uses your photos to set your profile picture.</string>
 </dict>
 </plist>

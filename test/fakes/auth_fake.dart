@@ -72,5 +72,9 @@ final class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, Unit>> changePassword(String newPassword) async =>
+      const Right(unit);
+
+  @override
   Future<void> logout() async => _session.markSignedOut();
 }

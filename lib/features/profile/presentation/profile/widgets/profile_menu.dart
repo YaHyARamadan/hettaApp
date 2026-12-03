@@ -1,9 +1,10 @@
-import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
+import 'package:hetta/features/profile/presentation/profile/widgets/about_hetta_dialog.dart';
+import 'package:hetta/features/support/support.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/log_out_dialog.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/profile_menu_row.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,10 +14,6 @@ class ProfileMenu extends StatelessWidget {
   const ProfileMenu({super.key, required this.onLogOut});
 
   final VoidCallback onLogOut;
-
-  void _comingSoon(BuildContext context) {
-    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,12 +51,12 @@ class ProfileMenu extends StatelessWidget {
           ProfileMenuRow(
             icon: AppIcons.support,
             label: l10n.profileHelp,
-            onTap: () => _comingSoon(context),
+            onTap: () => SupportSheet.show(context),
           ),
           ProfileMenuRow(
             icon: Icons.info_outline_rounded,
             label: l10n.profileAbout,
-            onTap: () => _comingSoon(context),
+            onTap: () => AboutHettaDialog.show(context),
           ),
           ProfileMenuRow(
             icon: Icons.logout_rounded,

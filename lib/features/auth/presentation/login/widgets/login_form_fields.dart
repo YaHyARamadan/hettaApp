@@ -1,5 +1,4 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
-import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/core/widgets/app_text_field.dart';
 import 'package:hetta/features/auth/presentation/auth_validators.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,18 +46,6 @@ class LoginFormFields extends StatelessWidget {
           autocorrect: false,
           enableSuggestions: false,
           onFieldSubmitted: (_) => onSubmit(),
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
-            // Password reset needs its own page and backend call.
-            onPressed: () => AppSnackBar.info(context, l10n.comingSoon),
-            style: TextButton.styleFrom(
-              minimumSize: const Size(48, 48),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            child: Text(l10n.forgotPassword),
-          ),
         ),
       ],
     );

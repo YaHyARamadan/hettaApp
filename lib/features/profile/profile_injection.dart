@@ -27,10 +27,14 @@ void registerProfileFeature(GetIt getIt, {required SupabaseClient supabase}) {
         logout: () => getIt<LogoutUseCase>()(),
       ),
     )
+    ..registerLazySingleton(
+      () => ChangeAvatarUseCase(getIt<ProfileRepository>()),
+    )
     ..registerFactory(
       () => EditProfileCubit(
         getIt<GetProfileUseCase>(),
         getIt<UpdateProfileUseCase>(),
+        getIt<ChangeAvatarUseCase>(),
       ),
     );
 }

@@ -17,6 +17,7 @@ import 'package:hetta/features/orders/orders_injection.dart';
 import 'package:hetta/features/payment/payment_injection.dart';
 import 'package:hetta/features/profile/profile_injection.dart';
 import 'package:hetta/features/search/search_injection.dart';
+import 'package:hetta/features/support/support_injection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
@@ -64,4 +65,5 @@ Future<void> configureDependencies({
   registerFavoritesFeature(getIt, supabase: supabase);
   registerOffersFeature(getIt, supabase: supabase);
   registerNotificationsFeature(getIt, supabase: supabase);
+  registerSupportFeature(getIt, supabase: supabase);
 }

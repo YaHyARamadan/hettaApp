@@ -1,5 +1,7 @@
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:hetta/features/auth/auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
@@ -46,8 +48,26 @@ class _EditProfileFormState extends State<EditProfileForm> {
   String? _phoneError(AppLocalizations l10n, ValidationError? error) =>
       error == null ? null : l10n.phoneInvalid;
 
-  void _comingSoon() {
-    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
+  /// Opens the gallery and uploads the chosen picture as the profile photo.
+  Future<void> _pickPhoto() async {
+    final EditProfileCubit cubit = context.read<EditProfileCubit>();
+    final XFile? picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 800,
+      imageQuality: 85,
+    );
+    if (picked == null) return;
+    final String extension = picked.name.toLowerCase().endsWith('.png')
+        ? 'png'
+        : 'jpg';
+    await cubit.changePhoto(await picked.readAsBytes(), extension: extension);
+  }
+
+  Future<void> _changePassword() async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    if (await ChangePasswordSheet.show(context) && mounted) {
+      AppSnackBar.success(context, l10n.passwordChanged);
+    }
   }
 
   @override
@@ -61,7 +81,8 @@ class _EditProfileFormState extends State<EditProfileForm> {
       children: [
         ProfileAvatarPicker(
           avatarUrl: state.profile.avatarUrl,
-          onChangePhoto: _comingSoon,
+          isUploading: state.isUploadingPhoto,
+          onChangePhoto: _pickPhoto,
         ),
         const SizedBox(height: 16),
         AppSurfaceCard(
@@ -107,7 +128,7 @@ class _EditProfileFormState extends State<EditProfileForm> {
           child: ProfileInfoTile(
             icon: AppIcons.shield,
             value: l10n.profileChangePassword,
-            onTap: _comingSoon,
+            onTap: _changePassword,
             showDivider: false,
           ),
         ),

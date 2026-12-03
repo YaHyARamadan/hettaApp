@@ -10,10 +10,14 @@ class ProfileAvatarPicker extends StatelessWidget {
     super.key,
     required this.avatarUrl,
     required this.onChangePhoto,
+    this.isUploading = false,
   });
 
   final String avatarUrl;
   final VoidCallback onChangePhoto;
+
+  /// A new photo is being uploaded.
+  final bool isUploading;
 
   @override
   Widget build(BuildContext context) => Center(
@@ -41,13 +45,19 @@ class ProfileAvatarPicker extends StatelessWidget {
             bottom: 0,
             child: IconButton.filled(
               tooltip: AppLocalizations.of(context).profileChangePhoto,
-              onPressed: onChangePhoto,
+              onPressed: isUploading ? null : onChangePhoto,
               style: IconButton.styleFrom(
                 backgroundColor: AppColors.surfaceCream,
                 foregroundColor: AppColors.onSurface,
                 minimumSize: const Size(48, 48),
               ),
-              icon: const Icon(AppIcons.camera),
+              icon: isUploading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2.5),
+                    )
+                  : const Icon(AppIcons.camera),
             ),
           ),
         ],

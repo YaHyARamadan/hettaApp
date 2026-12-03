@@ -1,7 +1,10 @@
+import 'dart:typed_data';
+
 import 'package:hetta/core/errors/exceptions.dart';
 import 'package:hetta/core/supabase/supabase_guard.dart';
 import 'package:hetta/features/profile/domain/entities/user_profile.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show FileOptions, SupabaseClient;
 
 /// The signed-in user's profile.
 ///
@@ -14,6 +17,9 @@ abstract interface class ProfileRemoteDataSource {
     required String fullName,
     required String phone,
   });
+
+  /// Stores [bytes] as the profile photo and returns its URL.
+  Future<String> changeAvatar(Uint8List bytes, {required String extension});
 }
 
 /// The profile row (created by the sign-up trigger) plus the account email.
@@ -27,7 +33,7 @@ final class ProfileSupabaseDataSource implements ProfileRemoteDataSource {
     if (user == null) throw const UnauthorizedException('Not signed in.');
     final Map<String, dynamic>? row = await _client
         .from('profiles')
-        .select('full_name,phone,avatar_url')
+        .select('full_name,phone,avatar_url,is_plus')
         .eq('id', user.id)
         .maybeSingle();
     return UserProfile(
@@ -36,6 +42,7 @@ final class ProfileSupabaseDataSource implements ProfileRemoteDataSource {
       email: user.email ?? '',
       phone: '${row?['phone'] ?? ''}',
       avatarUrl: '${row?['avatar_url'] ?? ''}',
+      isPlus: row?['is_plus'] == true,
     );
   }
 
@@ -55,4 +62,33 @@ final class ProfileSupabaseDataSource implements ProfileRemoteDataSource {
         .eq('id', user.id);
     return _read();
   });
+
+  /// Photos live in the public `avatars` bucket under the user's own folder
+  /// (storage policies allow nothing else).
+  @override
+  Future<String> changeAvatar(Uint8List bytes, {required String extension}) =>
+      supabaseGuard(() async {
+        final user = _client.auth.currentUser;
+        if (user == null) throw const UnauthorizedException('Not signed in.');
+        final String path = '${user.id}/avatar.$extension';
+        await _client.storage
+            .from('avatars')
+            .uploadBinary(
+              path,
+              bytes,
+              fileOptions: FileOptions(
+                upsert: true,
+                contentType: extension == 'png' ? 'image/png' : 'image/jpeg',
+              ),
+            );
+        // A new query string, so the old photo is not served from a cache.
+        final String url =
+            '${_client.storage.from('avatars').getPublicUrl(path)}'
+            '?v=${DateTime.now().millisecondsSinceEpoch}';
+        await _client
+            .from('profiles')
+            .update({'avatar_url': url})
+            .eq('id', user.id);
+        return url;
+      });
 }

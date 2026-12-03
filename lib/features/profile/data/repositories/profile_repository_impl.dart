@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
@@ -21,4 +23,11 @@ final class ProfileRepositoryImpl implements ProfileRepository {
   }) => guardRequest(
     () => _dataSource.updateProfile(fullName: fullName, phone: phone),
   );
+
+  @override
+  Future<Either<Failure, String>> changeAvatar(
+    Uint8List bytes, {
+    required String extension,
+  }) =>
+      guardRequest(() => _dataSource.changeAvatar(bytes, extension: extension));
 }

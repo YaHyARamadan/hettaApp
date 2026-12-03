@@ -22,6 +22,9 @@ abstract interface class AuthRepository {
   /// Sends a new verification code to [email].
   Future<Either<Failure, Unit>> resendOtp({required String email});
 
-  /// Ends the session and clears the stored tokens.
+  /// Sets a new password for the signed-in user.
+  Future<Either<Failure, Unit>> changePassword(String newPassword);
+
+  /// Ends the session.
   Future<void> logout();
 }

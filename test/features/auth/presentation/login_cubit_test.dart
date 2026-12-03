@@ -36,6 +36,10 @@ final class _FakeRepository implements AuthRepository {
       const Right(unit);
 
   @override
+  Future<Either<Failure, Unit>> changePassword(String newPassword) async =>
+      const Right(unit);
+
+  @override
   Future<void> logout() async {}
 }
 

@@ -85,6 +85,17 @@ final class SupabaseAuthRepository implements AuthRepository {
       );
 
   @override
+  Future<Either<Failure, Unit>> changePassword(String newPassword) =>
+      guardRequest(
+        () => supabaseGuard(() async {
+          await _client.auth.updateUser(
+            supabase.UserAttributes(password: newPassword),
+          );
+          return unit;
+        }),
+      );
+
+  @override
   Future<void> logout() async {
     await _client.auth.signOut();
     _session.markSignedOut();

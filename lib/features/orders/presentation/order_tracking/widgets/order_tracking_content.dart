@@ -1,4 +1,6 @@
+import 'package:hetta/core/utils/external_links.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/assigning_rider_card.dart';
 import 'package:hetta/features/orders/domain/entities/order_status.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/features/orders/domain/entities/order_tracking.dart';
@@ -16,8 +18,11 @@ class OrderTrackingContent extends StatelessWidget {
 
   final OrderTracking tracking;
 
-  void _showComingSoon(BuildContext context) {
-    AppSnackBar.info(context, AppLocalizations.of(context).comingSoon);
+  Future<void> _callRider(BuildContext context, String phone) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    if (!await ExternalLinks.call(phone) && context.mounted) {
+      AppSnackBar.error(context, l10n.cannotOpenPhone);
+    }
   }
 
   @override
@@ -34,7 +39,16 @@ class OrderTrackingContent extends StatelessWidget {
       ),
       if (tracking.rider case final rider?) ...[
         const SizedBox(height: 12),
-        RiderCard(rider: rider, onCall: () => _showComingSoon(context)),
+        RiderCard(
+          rider: rider,
+          onCall: rider.phone.isEmpty
+              ? null
+              : () => _callRider(context, rider.phone),
+        ),
+      ] else if (tracking.status != OrderStatus.delivered &&
+          tracking.status != OrderStatus.cancelled) ...[
+        const SizedBox(height: 12),
+        const AssigningRiderCard(),
       ],
       if (tracking.items.isNotEmpty) ...[
         const SizedBox(height: 12),
