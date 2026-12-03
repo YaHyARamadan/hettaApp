@@ -266,5 +266,25 @@
   "addressMakeDefault": "Set as default",
   "addressDelete": "Delete address",
   "addressDeleteTitle": "Delete this address?",
-  "addressDeleteMessage": "\"{label}\" will be removed for good."
+  "addressDeleteMessage": "\"{label}\" will be removed for good.",
+  "orderCancel": "Cancel order",
+  "@orderCancel": {
+    "description": "orderCancel"
+  },
+  "orderCancelTitle": "Cancel this order?",
+  "@orderCancelTitle": {
+    "description": "orderCancelTitle"
+  },
+  "orderCancelBody": "The shop hasn't sent it out yet, so you won't be charged.",
+  "@orderCancelBody": {
+    "description": "orderCancelBody"
+  },
+  "orderCancelKeep": "Keep order",
+  "@orderCancelKeep": {
+    "description": "orderCancelKeep"
+  },
+  "orderCancelConfirm": "Yes, cancel",
+  "@orderCancelConfirm": {
+    "description": "orderCancelConfirm"
+  }
 }

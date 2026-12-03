@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/features/orders/domain/usecases/get_order_tracking_usecase.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/cubit/order_tracking_state.dart';
@@ -8,6 +10,11 @@ final class OrderTrackingCubit extends Cubit<OrderTrackingState> {
     : super(const OrderTrackingLoading());
 
   final GetOrderTrackingUseCase _getOrderTracking;
+  Timer? _refresh;
+
+  /// How often an order that is still in progress is re-read, so the screen
+  /// follows the shop moving it along.
+  static const Duration refreshEvery = Duration(seconds: 15);
 
   /// Loads the tracking for [orderId]. With [silent] set, the current content
   /// stays on screen while it refreshes (pull to refresh).
@@ -25,8 +32,29 @@ final class OrderTrackingCubit extends Cubit<OrderTrackingState> {
     );
     if (isClosed) return;
     result.fold(
-      (failure) => emit(OrderTrackingError(failure)),
-      (tracking) => emit(OrderTrackingLoaded(tracking)),
+      (failure) {
+        if (state is! OrderTrackingLoaded) emit(OrderTrackingError(failure));
+      },
+      (tracking) {
+        emit(OrderTrackingLoaded(tracking));
+        _refresh?.cancel();
+        if (tracking.status.isActive) {
+          _refresh = Timer(
+            refreshEvery,
+            () => load(
+              orderId: orderId,
+              languageCode: languageCode,
+              silent: true,
+            ),
+          );
+        }
+      },
     );
+  }
+
+  @override
+  Future<void> close() {
+    _refresh?.cancel();
+    return super.close();
   }
 }

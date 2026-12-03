@@ -30,17 +30,36 @@ class CategoriesHeader extends StatelessWidget {
             const CartIconButton(),
           ],
         ),
-        const SizedBox(height: 12),
-        Text(
-          l10n.categoriesTitle,
-          style: AppTextStyles.display.copyWith(color: AppColors.onSurface),
-        ),
-        Text(
-          l10n.categoriesSubtitle,
-          style: AppTextStyles.body.copyWith(
-            fontWeight: FontWeight.w600,
-            color: AppColors.onSurface.withValues(alpha: 0.8),
-          ),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.categoriesTitle,
+                    style: AppTextStyles.display.copyWith(
+                      color: AppColors.onSurface,
+                    ),
+                  ),
+                  Text(
+                    l10n.categoriesSubtitle,
+                    style: AppTextStyles.body.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.onSurface.withValues(alpha: 0.8),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Image(
+              image: AssetImage('assets/images/products/basket.png'),
+              width: 120,
+              height: 100,
+              fit: BoxFit.contain,
+            ),
+          ],
         ),
       ],
     );

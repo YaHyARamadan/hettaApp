@@ -11,4 +11,7 @@ abstract interface class OrdersRepository {
 
   /// Rates a delivered order from 1 to 5 stars.
   Future<Either<Failure, Unit>> rateOrder(String orderId, int stars);
+
+  /// Cancels an order the shop hasn't sent out yet.
+  Future<Either<Failure, Unit>> cancelOrder(String orderId);
 }

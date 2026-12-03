@@ -10,6 +10,7 @@ import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/features/orders/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/presentation/order_details/cubit/order_details_cubit.dart';
 import 'package:hetta/features/orders/presentation/order_details/cubit/order_details_state.dart';
+import 'package:hetta/features/orders/presentation/order_details/widgets/cancel_order_button.dart';
 import 'package:hetta/features/orders/presentation/order_details/widgets/rate_order_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,13 +29,19 @@ class OrderActionsBar extends StatelessWidget {
 
     if (status.isActive) {
       return AppBottomActionBar(
-        child: AppButton(
-          label: l10n.orderPlacedTrack,
-          trailingIcon: AppIcons.arrowForward,
-          onPressed: () => context.pushNamed(
-            RouteNames.orderTracking,
-            pathParameters: {'orderId': state.details.id},
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppButton(
+              label: l10n.orderPlacedTrack,
+              trailingIcon: AppIcons.arrowForward,
+              onPressed: () => context.pushNamed(
+                RouteNames.orderTracking,
+                pathParameters: {'orderId': state.details.id},
+              ),
+            ),
+            if (status.canCancel) CancelOrderButton(enabled: !state.isBusy),
+          ],
         ),
       );
     }

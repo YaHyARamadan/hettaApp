@@ -919,5 +919,25 @@
         "type": "String"
       }
     }
+  },
+  "orderCancel": "إلغاء الطلب",
+  "@orderCancel": {
+    "description": "orderCancel"
+  },
+  "orderCancelTitle": "تلغي الطلب ده؟",
+  "@orderCancelTitle": {
+    "description": "orderCancelTitle"
+  },
+  "orderCancelBody": "المحل لسه ما طلعهوش، فمش هتتحاسب عليه.",
+  "@orderCancelBody": {
+    "description": "orderCancelBody"
+  },
+  "orderCancelKeep": "سيب الطلب",
+  "@orderCancelKeep": {
+    "description": "orderCancelKeep"
+  },
+  "orderCancelConfirm": "أيوه، إلغي",
+  "@orderCancelConfirm": {
+    "description": "orderCancelConfirm"
   }
 }

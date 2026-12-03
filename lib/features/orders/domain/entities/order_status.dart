@@ -14,6 +14,10 @@ enum OrderStatus {
     OrderStatus.delivered => 2,
   };
 
+  /// The customer can cancel until the order is on its way.
+  bool get canCancel =>
+      this == OrderStatus.pending || this == OrderStatus.preparing;
+
   /// True while the order can still be tracked.
   bool get isActive =>
       this != OrderStatus.delivered && this != OrderStatus.cancelled;

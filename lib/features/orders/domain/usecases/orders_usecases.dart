@@ -32,6 +32,15 @@ class RateOrderUseCase {
       _repository.rateOrder(orderId, stars);
 }
 
+class CancelOrderUseCase {
+  const CancelOrderUseCase(this._repository);
+
+  final OrdersRepository _repository;
+
+  Future<Either<Failure, Unit>> call(String orderId) =>
+      _repository.cancelOrder(orderId);
+}
+
 /// A product to add back to the cart, and how many.
 final class ReorderLine {
   const ReorderLine({required this.product, required this.quantity});

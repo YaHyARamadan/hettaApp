@@ -150,10 +150,10 @@ Done
 
 Next
 - [x] Migration 0006 applied (9 categories, 20 products, pictures)
-- [ ] Order tracking: live status (Realtime) instead of a one-time read
+- [x] Order tracking refreshes every 15 s while active
 - [ ] Orders screen: clear-history action, status badges, per-order picture
 - [ ] Pixel pass on each of the 15 screens against the designs
-- [ ] Order cancel button in order details
+- [x] Order cancel button (pending or preparing)
 - [ ] Notifications read state
 - [ ] Forgot password (needs SMTP with a code template), Google sign-in (needs
       an OAuth client), push (Firebase), card and wallet payment (provider)

@@ -20,6 +20,8 @@ abstract interface class OrdersRemoteDataSource {
   Future<OrderDetails> getOrderDetails(String orderId);
 
   Future<void> rateOrder(String orderId, int stars);
+
+  Future<void> cancelOrder(String orderId);
 }
 
 OrderStatus _status(Object? value) =>
@@ -111,6 +113,14 @@ final class OrdersSupabaseDataSource implements OrdersRemoteDataSource {
     () => _client.rpc<void>(
       'rate_order',
       params: {'order_id': int.tryParse(orderId) ?? -1, 'stars': stars},
+    ),
+  );
+
+  @override
+  Future<void> cancelOrder(String orderId) => supabaseGuard(
+    () => _client.rpc<void>(
+      'cancel_order',
+      params: {'order_id': int.tryParse(orderId) ?? -1},
     ),
   );
 }

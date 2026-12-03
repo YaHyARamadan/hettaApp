@@ -1,14 +1,21 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/features/orders/domain/entities/order_status.dart';
 import 'package:hetta/features/orders/domain/usecases/orders_usecases.dart';
 import 'package:hetta/features/orders/presentation/order_details/cubit/order_details_state.dart';
 
 /// ViewModel for an order's page: its details, rating and reorder.
 final class OrderDetailsCubit extends Cubit<OrderDetailsState> {
-  OrderDetailsCubit(this._getDetails, this._rate, this._reorder)
+  OrderDetailsCubit(
+    this._getDetails,
+    this._rate,
+    this._cancel,
+    this._reorder,
+  )
     : super(const OrderDetailsLoading());
 
   final GetOrderDetailsUseCase _getDetails;
   final RateOrderUseCase _rate;
+  final CancelOrderUseCase _cancel;
   final ReorderUseCase _reorder;
 
   Future<void> load(String orderId) async {
@@ -31,6 +38,21 @@ final class OrderDetailsCubit extends Cubit<OrderDetailsState> {
       (failure) =>
           emit(OrderDetailsLoaded(current.details, actionFailure: failure)),
       (_) => emit(OrderDetailsLoaded(current.details.withRating(stars))),
+    );
+  }
+
+  Future<void> cancel() async {
+    final OrderDetailsState current = state;
+    if (current is! OrderDetailsLoaded || current.isBusy) return;
+    emit(OrderDetailsLoaded(current.details, isBusy: true));
+    final result = await _cancel(current.details.id);
+    if (isClosed) return;
+    result.fold(
+      (failure) =>
+          emit(OrderDetailsLoaded(current.details, actionFailure: failure)),
+      (_) => emit(
+        OrderDetailsLoaded(current.details.withStatus(OrderStatus.cancelled)),
+      ),
     );
   }
 

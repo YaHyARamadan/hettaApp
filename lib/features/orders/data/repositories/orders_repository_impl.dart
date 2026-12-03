@@ -25,4 +25,11 @@ final class OrdersRepositoryImpl implements OrdersRepository {
         await _dataSource.rateOrder(orderId, stars);
         return unit;
       });
+
+  @override
+  Future<Either<Failure, Unit>> cancelOrder(String orderId) =>
+      guardRequest(() async {
+        await _dataSource.cancelOrder(orderId);
+        return unit;
+      });
 }

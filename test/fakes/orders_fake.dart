@@ -10,6 +10,7 @@ final class OrdersMockDataSource implements OrdersRemoteDataSource {
 
   final Duration delay;
   final Map<String, int> _ratings = {};
+  final Set<String> _cancelled = {};
 
   static final DateTime _base = DateTime(2026, 11, 2, 13, 45);
 
@@ -96,7 +97,15 @@ final class OrdersMockDataSource implements OrdersRemoteDataSource {
       throw ServerException('Order $orderId not found.', code: 404);
     }
     final int? stars = _ratings[orderId];
-    return stars == null ? order : order.withRating(stars);
+    final OrderDetails rated = stars == null ? order : order.withRating(stars);
+    return _cancelled.contains(orderId)
+        ? rated.withStatus(OrderStatus.cancelled)
+        : rated;
+  }
+
+  @override
+  Future<void> cancelOrder(String orderId) async {
+    _cancelled.add(orderId);
   }
 
   @override

@@ -60,6 +60,18 @@ final class OrderDetails extends Equatable {
   /// The stars the user gave, once they rated it.
   final int? rating;
 
+  OrderDetails withStatus(OrderStatus value) => OrderDetails(
+    id: id,
+    status: value,
+    createdAt: createdAt,
+    lines: lines,
+    subtotalInPiasters: subtotalInPiasters,
+    deliveryFeeInPiasters: deliveryFeeInPiasters,
+    discountInPiasters: discountInPiasters,
+    totalInPiasters: totalInPiasters,
+    rating: rating,
+  );
+
   OrderDetails withRating(int stars) => OrderDetails(
     id: id,
     status: status,

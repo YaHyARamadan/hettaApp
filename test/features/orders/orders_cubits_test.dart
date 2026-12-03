@@ -60,6 +60,10 @@ final class _FakeOrders implements OrdersRepository {
       details;
 
   @override
+  Future<Either<Failure, Unit>> cancelOrder(String id) async =>
+      const Right(unit);
+
+  @override
   Future<Either<Failure, Unit>> rateOrder(String id, int stars) async {
     rated.add((id, stars));
     return const Right(unit);
@@ -104,6 +108,7 @@ OrderDetailsCubit _detailsCubit(_FakeOrders orders, {_FakeCatalog? catalog}) =>
     OrderDetailsCubit(
       GetOrderDetailsUseCase(orders),
       RateOrderUseCase(orders),
+      CancelOrderUseCase(orders),
       ReorderUseCase(catalog ?? _FakeCatalog()),
     );
 
@@ -184,6 +189,19 @@ void main() {
 
       expect(orders.rated, [('1', 4)]);
       expect((cubit.state as OrderDetailsLoaded).details.rating, 4);
+    });
+
+    test('cancelling an order shows it as cancelled', () async {
+      final cubit = _detailsCubit(_FakeOrders());
+      addTearDown(cubit.close);
+      await cubit.load('1');
+
+      await cubit.cancel();
+
+      expect(
+        (cubit.state as OrderDetailsLoaded).details.status,
+        OrderStatus.cancelled,
+      );
     });
 
     test('reorder returns the products at today\'s price', () async {
