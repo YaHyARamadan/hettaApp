@@ -27,14 +27,13 @@ final class PromoSupabaseDataSource implements PromoRemoteDataSource {
 
   @override
   Future<int> percentOff(String code) => supabaseGuard(() async {
-    final Map<String, dynamic>? row = await _client
-        .from('promo_codes')
-        .select('percent_off')
-        .eq('code', code)
-        .maybeSingle();
-    if (row == null) {
+    final Object? percent = await _client.rpc(
+      'promo_percent',
+      params: {'code': code},
+    );
+    if (percent is! int) {
       throw const ServerException('Invalid promo code.', code: 404);
     }
-    return row['percent_off'] as int;
+    return percent;
   });
 }

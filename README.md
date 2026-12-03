@@ -19,9 +19,10 @@ Mock logins: `test@hetta.com` / `123456`, and the verification code `7878`.
 ### Run it on Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Run `supabase/migrations/0001_init.sql` in the SQL editor (or with
-   `supabase db push`). It creates the tables, row level security, the
-   `place_order` and `rate_order` functions and seed data.
+2. Run `supabase/migrations/0001_init.sql`, then `0002_security.sql`, in the
+   SQL editor (or with `supabase db push`). They create the tables, row level
+   security, the `place_order`, `rate_order` and `promo_percent` functions and
+   seed data.
 3. In **Authentication → Providers → Email**, keep "Confirm email" on and
    make the confirmation email send a 4-digit code (the OTP screen verifies
    it right after sign-up).

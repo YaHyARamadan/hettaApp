@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/exceptions.dart';
 import 'package:hetta/core/errors/failures.dart';
@@ -12,6 +13,9 @@ Future<Either<Failure, T>> guardRequest<T>(Future<T> Function() request) async {
   } on FormatException catch (exception) {
     return Left(ServerFailure(exception.message));
   } catch (exception) {
-    return Left(ServerFailure(exception.toString()));
+    // Details stay in the debug console; a failure's message may be shown or
+    // logged, so it never carries the raw exception text.
+    debugPrint('guardRequest: $exception');
+    return const Left(ServerFailure('Unexpected error.'));
   }
 }
