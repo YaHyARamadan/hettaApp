@@ -1,0 +1,14 @@
+{
+  "name": "hetta-db-tools",
+  "private": true,
+  "type": "module",
+  "description": "Offline checks for the Supabase migrations and the API reference generator.",
+  "scripts": {
+    "verify": "node verify.mjs",
+    "docs": "node api_reference.mjs",
+    "bundle": "node bundle.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}

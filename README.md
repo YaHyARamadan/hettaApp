@@ -4,16 +4,24 @@ A food ordering and delivery app, in Arabic (RTL) and English. Flutter,
 Clean Architecture per feature, Cubit for state, `get_it` for dependency
 injection and `go_router` for navigation.
 
+## Documentation
+
+| Doc | For |
+|---|---|
+| [docs/sandbox](docs/sandbox/README.md) | Build your own copy of the database with test accounts. **Start here.** |
+| [docs/api/README.md](docs/api/README.md) | How to call the API: auth, REST, RPC, storage, realtime, Postman. |
+| [docs/api/REFERENCE.md](docs/api/REFERENCE.md) | Every function, table, policy and bucket (generated). |
+| [tool/db](tool/db) | `npm run verify` replays all migrations offline and tests each role. |
+
 ## Run it
 
 The app talks to Supabase and nothing else: there is no mock data in `lib/`.
+Never point a development build at production.
 
-1. Create a project at [supabase.com](https://supabase.com).
-2. Run `supabase/migrations/*.sql` in order in the SQL editor (or with
-   `supabase db push`).
-3. Copy `env.example.json` to `env.json` and fill in the project URL and the
+1. Build a sandbox database: follow [docs/sandbox](docs/sandbox/README.md).
+2. Copy `env.example.json` to `env.json` and fill in your sandbox URL and
    publishable key. `env.json` is git-ignored.
-4. Run:
+3. Run:
 
 ```powershell
 flutter pub get
