@@ -39,12 +39,11 @@ database that already has non-test accounts, so it can never touch production.
 > psql "postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres" -f supabase/sandbox/hetta_sandbox_setup.sql
 > ```
 
-## 3. Two settings in the dashboard
+## 3. Copy your keys
 
-| Where | Set | Why |
-|---|---|---|
-| **Authentication → Sign In / Providers → Email** | turn **off** *Confirm email* | The built-in mailer sends only a few emails per hour. New sign-ups would get stuck. |
-| **Project Settings → API Keys** | copy the **Publishable key** (`sb_publishable_...`) and the **Project URL** | The app and your API calls need them. |
+**Project Settings → API Keys**: copy the **Publishable key** (`sb_publishable_...`)
+and, from **Project Settings → General / Data API**, the **Project URL**. The app
+and your API calls need them.
 
 Never share or commit the **secret** key (`sb_secret_...`): it skips every
 security rule.
@@ -87,8 +86,21 @@ All six sign in with the password **`Hetta-Test-2026`**.
 | `manager@hetta.test` | manager | Staff screens without owner rights. |
 | `admin@hetta.test` | admin (**super admin**) | Everything: team, roles, pricing, wallets, settlements. |
 
-New accounts you sign up yourself start as `customer`. To make one staff, sign in
-as `admin@hetta.test` and use **Team** in the app, or `admin_set_role` in the API.
+### More accounts
+
+Use the seeded accounts for everyday testing. Sign-up in the app asks for the
+6-digit code sent by email, and a new project's built-in mailer sends only a
+few emails per hour, so keep real sign-ups for testing the sign-up screen itself.
+
+To add accounts instantly, run this in the SQL editor (any role: `customer`,
+`rider`, `merchant`, `support`, `manager`, `admin`):
+
+```sql
+select public.create_account('tester2@hetta.test', 'Hetta-Test-2026', 'Tester Two', '', 'customer');
+```
+
+Staff accounts can also be created in the app: sign in as `admin@hetta.test` →
+**Team**.
 
 ## Reset
 
@@ -102,7 +114,7 @@ cleaner than dropping tables. (**Project Settings → General → Delete project
 | `seed.sql is for an empty sandbox` | You ran the script on a project that already has real users. Use a new project. |
 | `relation ... already exists` | The script ran before on this project. Use a new project. |
 | `permission denied for table ...` from the API | Your project does not expose new tables to the API by default. Run the grants below once in the SQL editor. |
-| Sign-up says *Email not confirmed* | Turn off *Confirm email* (step 3), then sign up again. |
+| No code arrives after sign-up | The built-in mailer hit its hourly limit. Use a seeded account or `create_account` (above). |
 | App stops at start with a config error | `env.json` is missing or has the wrong keys. |
 
 ```sql
