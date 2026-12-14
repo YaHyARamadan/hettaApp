@@ -20,16 +20,18 @@ class PaymentMethodIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final IconData? actionIcon = icon;
     if (actionIcon != null) {
-      return AppIconCircle(icon: actionIcon, size: 56);
+      return AppIconCircle(icon: actionIcon, size: 40);
     }
     return AppIconCircle(
       icon: switch (type!) {
         PaymentMethodType.cash => AppIcons.cash,
         PaymentMethodType.card => AppIcons.card,
         PaymentMethodType.wallet => AppIcons.wallet,
+        PaymentMethodType.instapay => AppIcons.instapay,
+        PaymentMethodType.vodafoneCash => AppIcons.vodafoneCash,
       },
-      size: 56,
-      backgroundColor: AppColors.primarySoft,
+      size: 40,
+      backgroundColor: AppColors.surfaceCream,
     );
   }
 }

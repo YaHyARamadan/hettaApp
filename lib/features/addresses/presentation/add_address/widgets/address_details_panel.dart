@@ -25,7 +25,14 @@ class AddressDetailsPanel extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          // Rises above the keyboard (the screen itself does not resize, so
+          // the map stays still).
+          padding: EdgeInsets.fromLTRB(
+            20,
+            16,
+            20,
+            16 + MediaQuery.viewInsetsOf(context).bottom,
+          ),
           child: BlocBuilder<AddAddressCubit, AddAddressState>(
             builder: (context, state) {
               final AddAddressCubit cubit = context.read<AddAddressCubit>();
@@ -38,7 +45,7 @@ class AddressDetailsPanel extends StatelessWidget {
                         ? l10n.addAddressResolving
                         : l10n.addAddressMoveMap,
                     style: AppTextStyles.caption.copyWith(
-                      color: AppColors.onSurface.withValues(alpha: 0.7),
+                      color: AppColors.ink500,
                     ),
                   ),
                   const SizedBox(height: 12),

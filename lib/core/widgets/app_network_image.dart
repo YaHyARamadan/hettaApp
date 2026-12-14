@@ -1,3 +1,5 @@
+import 'package:hetta/core/theme/app_motion.dart';
+import 'package:hetta/core/widgets/skeleton_box.dart';
 import 'package:hetta/core/widgets/app_image_placeholder.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +15,11 @@ class AppNetworkImage extends StatelessWidget {
   });
 
   final String source;
+
+  /// How a product picture sits in its frame: the cutouts bundled with the
+  /// app show whole, real photos fill the frame.
+  static BoxFit pictureFit(String source) =>
+      source.startsWith('assets/') ? BoxFit.contain : BoxFit.cover;
   final double? width;
   final double? height;
   final BoxFit fit;
@@ -39,8 +46,13 @@ class AppNetworkImage extends StatelessWidget {
             memCacheWidth: width == null
                 ? null
                 : (width! * MediaQuery.devicePixelRatioOf(context)).round(),
-            placeholder: (_, _) =>
-                AppImagePlaceholder(width: width, height: height),
+            fadeInDuration: AppMotion.medium,
+            fadeInCurve: AppMotion.emphasized,
+            placeholder: (_, _) => SkeletonBox(
+              width: width,
+              height: height,
+              borderRadius: BorderRadius.zero,
+            ),
             errorWidget: (_, _, _) =>
                 AppImagePlaceholder(width: width, height: height),
           );

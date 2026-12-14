@@ -32,11 +32,7 @@ class ProfileMenuRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
             border: showDivider
-                ? Border(
-                    bottom: BorderSide(
-                      color: AppColors.onSurface.withValues(alpha: 0.1),
-                    ),
-                  )
+                ? Border(bottom: BorderSide(color: AppColors.line))
                 : null,
           ),
           child: Row(

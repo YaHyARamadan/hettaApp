@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 
 enum AddressType { home, work, other }
 
@@ -10,6 +11,7 @@ final class Address extends Equatable {
     required this.street,
     required this.city,
     required this.isDefault,
+    this.point,
   });
 
   final String id;
@@ -19,6 +21,19 @@ final class Address extends Equatable {
   final String city;
   final bool isDefault;
 
+  /// Where it is on the map; null for an address saved without a pin.
+  final GeoPoint? point;
+
+  /// Where the customer is, for distances: the default address's pin, else
+  /// the newest pinned one ([addresses] as the app lists them: the default
+  /// first, then oldest to newest). The home page reads it the same way.
+  static GeoPoint? customerPoint(List<Address> addresses) =>
+      addresses
+          .where((a) => a.isDefault && a.point != null)
+          .firstOrNull
+          ?.point ??
+      addresses.where((a) => a.point != null).lastOrNull?.point;
+
   @override
-  List<Object?> get props => [id, type, label, street, city, isDefault];
+  List<Object?> get props => [id, type, label, street, city, isDefault, point];
 }

@@ -58,7 +58,7 @@ class ProfileCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                    color: AppColors.ink500,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -71,7 +71,7 @@ class ProfileCard extends StatelessWidget {
                   label: Text(l10n.profileEditProfile),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.onSurface,
+                    foregroundColor: AppColors.onPrimary,
                     minimumSize: const Size(0, 48),
                   ),
                 ),

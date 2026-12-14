@@ -11,6 +11,8 @@ import 'package:hetta/features/merchant/presentation/store_dashboard/cubit/store
 import 'package:hetta/features/places/places.dart';
 import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/shared/domain/entities/pickup_point.dart';
+import 'package:hetta/core/widgets/app_field_group.dart';
+import 'package:hetta/features/merchant/presentation/store_dashboard/widgets/store_hours_fields.dart';
 import 'package:material_ui/material_ui.dart';
 
 class StoreProfileForm extends StatefulWidget {
@@ -92,16 +94,13 @@ class _StoreProfileFormState extends State<StoreProfileForm> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     setState(() => _saving = true);
     final failure = await context.read<StoreProfileCubit>().save(
-      PartnerPlace(
-        id: _s.id,
-        categoryId: _s.categoryId,
+      _s.copyWith(
         nameEn: _nameEn.text,
         nameAr: _nameAr.text,
         address: _address,
         point: _point,
         phone: _phone.text,
         email: _email.text,
-        active: _s.active,
         descriptionEn: _descEn.text,
         descriptionAr: _descAr.text,
         opensAt: _time(_opens.text),
@@ -122,17 +121,13 @@ class _StoreProfileFormState extends State<StoreProfileForm> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
       children: [
-        AppTextField(label: l10n.adminNameEn, hint: '', controller: _nameEn),
-        AppTextField(label: l10n.adminNameAr, hint: '', controller: _nameAr),
-        AppTextField(
-          label: l10n.adminDescriptionEn,
-          hint: '',
-          controller: _descEn,
-        ),
-        AppTextField(
-          label: l10n.adminDescriptionAr,
-          hint: '',
-          controller: _descAr,
+        AppFieldGroup(
+          fields: [
+            (l10n.adminNameEn, _nameEn),
+            (l10n.adminNameAr, _nameAr),
+            (l10n.adminDescriptionEn, _descEn),
+            (l10n.adminDescriptionAr, _descAr),
+          ],
         ),
         AppTextField(
           label: l10n.adminPhone,
@@ -145,25 +140,7 @@ class _StoreProfileFormState extends State<StoreProfileForm> {
           hint: l10n.emailHint,
           controller: _email,
         ),
-        Row(
-          children: [
-            Expanded(
-              child: AppTextField(
-                label: l10n.storeOpensAt,
-                hint: '09:00',
-                controller: _opens,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: AppTextField(
-                label: l10n.storeClosesAt,
-                hint: '23:00',
-                controller: _closes,
-              ),
-            ),
-          ],
-        ),
+        StoreHoursFields(opens: _opens, closes: _closes),
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: _pick,

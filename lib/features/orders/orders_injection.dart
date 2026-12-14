@@ -1,4 +1,6 @@
 import 'package:get_it/get_it.dart';
+import 'package:hetta/features/directions/domain/usecases/get_road_route_usecase.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/cubit/tracking_route_cubit.dart';
 import 'package:hetta/features/catalog/domain/repositories/catalog_repository.dart';
 import 'package:hetta/features/orders/data/datasources/order_tracking_remote_datasource.dart';
 import 'package:hetta/features/orders/data/datasources/order_tracking_supabase_datasource.dart';
@@ -67,5 +69,6 @@ void registerOrdersFeature(GetIt getIt, {required SupabaseClient supabase}) {
         getIt<CancelOrderUseCase>(),
         getIt<ReorderUseCase>(),
       ),
-    );
+    )
+    ..registerFactory(() => TrackingRouteCubit(getIt<GetRoadRouteUseCase>()));
 }

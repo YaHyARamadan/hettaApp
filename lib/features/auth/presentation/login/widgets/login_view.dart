@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hetta/core/auth/auth_session.dart';
+import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/utils/validators.dart';
@@ -26,6 +28,22 @@ class LoginViewState extends State<LoginView> {
   final TextEditingController _passwordController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    // Signed out because the account is suspended or banned: say why.
+    if (getIt<AuthSession>().takeBlocked()) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          AppSnackBar.error(
+            context,
+            AppLocalizations.of(context).accountBlocked,
+          );
+        }
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
@@ -48,6 +66,10 @@ class LoginViewState extends State<LoginView> {
       listener: (BuildContext context, LoginState state) {
         if (state is LoginSuccess) {
           context.goNamed(RouteNames.otp, extra: state.user.email);
+        } else if (state is LoginFailureState &&
+            isEmailNotConfirmed(state.failure)) {
+          AppSnackBar.info(context, l10n.emailNotConfirmed);
+          context.goNamed(RouteNames.otp, extra: _emailController.text.trim());
         } else if (state is LoginFailureState) {
           AppSnackBar.error(context, loginFailureMessage(l10n, state.failure));
         }

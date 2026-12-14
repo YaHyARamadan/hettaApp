@@ -6,10 +6,20 @@ import 'package:material_ui/material_ui.dart';
 /// so the child keeps its own tap handling (InkWell, buttons). One place,
 /// so every card, tile and button feels the same.
 class AppPressable extends StatefulWidget {
-  const AppPressable({super.key, required this.child, this.enabled = true});
+  const AppPressable({
+    super.key,
+    required this.child,
+    this.enabled = true,
+    this.builder,
+  });
 
   final Widget child;
   final bool enabled;
+
+  /// Builds the child knowing whether the pointer hovers it, for surfaces
+  /// that also deepen their shadow or border on hover.
+  final Widget Function(BuildContext context, bool hovered, Widget child)?
+  builder;
 
   @override
   State<AppPressable> createState() => _AppPressableState();
@@ -56,9 +66,24 @@ class _AppPressableState extends State<AppPressable> {
       onPointerCancel: (_) => _setPressed(false),
       child: AnimatedScale(
         scale: _scale,
-        duration: const Duration(milliseconds: 140),
-        curve: Curves.easeOutCubic,
-        child: widget.child,
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutBack,
+        // Hovered, the surface also lifts a little off the page.
+        child: AnimatedSlide(
+          offset: Offset(
+            0,
+            widget.enabled && _hovered && !_pressed ? -0.02 : 0,
+          ),
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOutCubic,
+          child: widget.builder == null
+              ? widget.child
+              : widget.builder!(
+                  context,
+                  widget.enabled && _hovered,
+                  widget.child,
+                ),
+        ),
       ),
     ),
   );

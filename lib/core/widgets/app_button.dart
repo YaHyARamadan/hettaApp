@@ -1,9 +1,11 @@
+import 'package:hetta/core/theme/app_motion.dart';
+import 'package:hetta/core/theme/app_radii.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The shared black pill button used by onboarding and authentication.
+/// The main dark button: onboarding, sign in and the main action of a page.
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -24,35 +26,50 @@ class AppButton extends StatelessWidget {
     child: FilledButton(
       onPressed: isLoading ? null : onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.onPrimary,
-        foregroundColor: AppColors.onSecondary,
-        disabledBackgroundColor: AppColors.onPrimary.withValues(alpha: 0.72),
-        minimumSize: const Size.fromHeight(56),
-        shape: const StadiumBorder(),
-        textStyle: AppTextStyles.title.copyWith(
-          fontSize: 18,
+        backgroundColor: AppColors.action,
+        foregroundColor: AppColors.onAction,
+        disabledBackgroundColor: AppColors.action.withValues(alpha: 0.82),
+        disabledForegroundColor: AppColors.onAction,
+        minimumSize: const Size.fromHeight(50),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadii.cardAll),
+        textStyle: AppTextStyles.body.copyWith(
+          fontSize: 15,
           fontWeight: FontWeight.w700,
         ),
       ),
-      child: isLoading
-          ? const SizedBox(
-              width: 22,
-              height: 22,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.5,
-                color: AppColors.primary,
-              ),
-            )
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
-                if (trailingIcon != null) ...[
-                  const SizedBox(width: 16),
-                  Icon(trailingIcon, color: AppColors.primary),
+      // The label and the spinner cross-fade; the button keeps its size.
+      child: AnimatedSwitcher(
+        duration: AppMotion.medium,
+        switchInCurve: AppMotion.emphasized,
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.85, end: 1).animate(animation),
+            child: child,
+          ),
+        ),
+        child: isLoading
+            ? const SizedBox(
+                key: ValueKey('loading'),
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: AppColors.primary,
+                ),
+              )
+            : Row(
+                key: const ValueKey('label'),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+                  if (trailingIcon != null) ...[
+                    const SizedBox(width: 12),
+                    Icon(trailingIcon, size: 20, color: AppColors.actionIcon),
+                  ],
                 ],
-              ],
-            ),
+              ),
+      ),
     ),
   );
 }

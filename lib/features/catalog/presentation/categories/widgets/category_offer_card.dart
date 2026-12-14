@@ -1,11 +1,12 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_icons.dart';
+import 'package:hetta/core/theme/app_radii.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
-const String _pizzaAsset = 'assets/images/home/offer_pizza.png';
-
-/// The "Special offers — up to 50% off" banner that opens the offers page.
+/// A slim black strip to today's offers: the brand's ink with its yellow,
+/// one line high so the products under it stay in view.
 class CategoryOfferCard extends StatelessWidget {
   const CategoryOfferCard({super.key, required this.onTap});
 
@@ -15,23 +16,36 @@ class CategoryOfferCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Material(
-      color: AppColors.primaryDeep,
-      borderRadius: BorderRadius.circular(16),
+      color: AppColors.inkSolid,
+      borderRadius: AppRadii.cardAll,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: SizedBox(
-          height: 104,
-          child: Stack(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
             children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 152, 8),
+              Container(
+                width: 36,
+                height: 36,
+                decoration: const BoxDecoration(
+                  color: AppColors.primary,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  AppIcons.offer,
+                  size: 20,
+                  color: AppColors.onPrimary,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       l10n.categoriesOfferTitle,
-                      style: AppTextStyles.title.copyWith(
+                      style: AppTextStyles.body.copyWith(
                         fontWeight: FontWeight.w700,
                         color: AppColors.onSecondary,
                       ),
@@ -39,23 +53,16 @@ class CategoryOfferCard extends StatelessWidget {
                     Text(
                       l10n.categoriesOfferSubtitle,
                       style: AppTextStyles.caption.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.onSecondary,
+                        color: AppColors.onSecondary.withValues(alpha: 0.7),
                       ),
                     ),
                   ],
                 ),
               ),
-              PositionedDirectional(
-                end: -24,
-                top: -8,
-                bottom: -16,
-                child: Image.asset(
-                  _pizzaAsset,
-                  width: 180,
-                  fit: BoxFit.contain,
-                  excludeFromSemantics: true,
-                ),
+              const Icon(
+                AppIcons.chevronForward,
+                size: 20,
+                color: AppColors.primary,
               ),
             ],
           ),

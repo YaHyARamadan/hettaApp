@@ -19,7 +19,7 @@ class StaffOrderDetails extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final String lang = Localizations.localeOf(context).languageCode;
     final TextStyle muted = AppTextStyles.caption.copyWith(
-      color: AppColors.onSurface.withValues(alpha: 0.7),
+      color: AppColors.ink500,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,7 +29,7 @@ class StaffOrderDetails extends StatelessWidget {
             Expanded(
               child: Text(
                 l10n.orderDetailsOrderNumber(order.id),
-                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w800),
+                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
               ),
             ),
             OrderStatusChip(status: order.status),
@@ -76,11 +76,15 @@ class StaffOrderDetails extends StatelessWidget {
             const Spacer(),
             Text(
               Formatters.formatPiasters(order.totalInPiasters, lang),
-              style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w800),
+              style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
             ),
           ],
         ),
-        if (order.paymentMethod == 'cash') Text(l10n.staffCash, style: muted),
+        Text(switch (order.paymentMethod) {
+          'card' => l10n.staffCard,
+          'instapay' || 'vodafone_cash' => l10n.staffTransfer,
+          _ => l10n.staffCash,
+        }, style: muted),
         if (order.extraFeeInPiasters > 0)
           Text(
             l10n.staffExtraFee(

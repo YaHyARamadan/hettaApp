@@ -39,6 +39,8 @@ final class ProductDetailsCubit extends Cubit<ProductDetailsState> {
     return state.copyWith(selectedAddOnIds: ids);
   });
 
+  void setNote(String note) => _update((state) => state.copyWith(note: note));
+
   void increment() =>
       _update((state) => state.copyWith(quantity: state.quantity + 1));
 

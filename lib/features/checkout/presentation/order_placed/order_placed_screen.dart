@@ -31,7 +31,7 @@ class OrderPlacedScreen extends StatelessWidget {
             label: AppLocalizations.of(context).orderPlacedTrack,
             trailingIcon: AppIcons.arrowForward,
             onPressed: () => context.goNamed(
-              RouteNames.orderTracking,
+              RouteNames.orderDetails,
               pathParameters: {'orderId': orderId},
             ),
           ),

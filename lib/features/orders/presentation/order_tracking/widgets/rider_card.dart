@@ -40,7 +40,7 @@ class RiderCard extends StatelessWidget {
                 Text(
                   l10n.trackingYourRider,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                    color: AppColors.ink500,
                   ),
                 ),
                 Text(
@@ -54,11 +54,7 @@ class RiderCard extends StatelessWidget {
                 ),
                 Row(
                   children: [
-                    const Icon(
-                      AppIcons.star,
-                      size: 16,
-                      color: AppColors.primary,
-                    ),
+                    Icon(AppIcons.star, size: 16, color: AppColors.star),
                     const SizedBox(width: 4),
                     Text(
                       rider.rating.toStringAsFixed(1),

@@ -18,8 +18,14 @@ void registerChatFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(
       () => SendChatMessageUseCase(getIt<ChatRepository>()),
     )
+    ..registerLazySingleton(
+      () => AnswerChatCardUseCase(getIt<ChatRepository>()),
+    )
     ..registerFactory(
-      () =>
-          ChatCubit(getIt<WatchChatUseCase>(), getIt<SendChatMessageUseCase>()),
+      () => ChatCubit(
+        getIt<WatchChatUseCase>(),
+        getIt<SendChatMessageUseCase>(),
+        getIt<AnswerChatCardUseCase>(),
+      ),
     );
 }

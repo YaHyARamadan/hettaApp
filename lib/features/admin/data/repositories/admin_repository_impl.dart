@@ -58,7 +58,10 @@ final class AdminRepositoryImpl implements AdminRepository {
   Future<Either<Failure, String>> uploadPicture(
     Uint8List bytes, {
     required String extension,
-  }) => guardRequest(() => _source.uploadPicture(bytes, extension: extension));
+    String? storeId,
+  }) => guardRequest(
+    () => _source.uploadPicture(bytes, extension: extension, storeId: storeId),
+  );
 
   @override
   Future<Either<Failure, List<ManagedOffer>>> getOffers({String? storeId}) =>

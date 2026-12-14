@@ -6,16 +6,24 @@ import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
 import 'package:hetta/features/catalog/presentation/store/store_screen.dart';
 import 'package:hetta/features/chat/presentation/chat/chat_screen.dart';
+import 'package:hetta/features/couriers/presentation/courier_apply/courier_apply_screen.dart';
 import 'package:hetta/features/merchant/presentation/store_dashboard/store_dashboard_screen.dart';
 import 'package:hetta/features/places/places.dart';
 import 'package:hetta/features/reports/domain/entities/report.dart';
+import 'package:hetta/features/reports/reports.dart';
 import 'package:hetta/features/reports/presentation/report_thread/report_thread_screen.dart';
 import 'package:hetta/features/reports/presentation/reports/reports_screen.dart';
 import 'package:hetta/features/requests/presentation/my_requests/my_requests_screen.dart';
 import 'package:hetta/features/requests/presentation/new_request/new_request_screen.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/admin_dashboard_screen.dart';
+import 'package:hetta/features/admin/presentation/admin_order/admin_order_screen.dart';
 import 'package:hetta/features/admin/presentation/product_editor/product_editor_screen.dart';
+import 'package:hetta/features/rider/presentation/rider_active/rider_active_order_screen.dart';
 import 'package:hetta/features/rider/presentation/rider_home/rider_home_screen.dart';
+import 'package:hetta/features/rider/presentation/rider_order/rider_order_screen.dart';
+import 'package:hetta/features/rider/presentation/rider_orders/rider_orders_screen.dart';
+import 'package:hetta/features/rider/presentation/rider_shell/rider_shell.dart';
+import 'package:hetta/features/rider/presentation/rider_wallet_page/rider_wallet_screen.dart';
 import 'package:hetta/features/addresses/presentation/add_address/add_address_screen.dart';
 import 'package:hetta/features/addresses/presentation/addresses/addresses_screen.dart';
 import 'package:hetta/features/addresses/presentation/pick_place/pick_place_screen.dart';
@@ -37,7 +45,6 @@ import 'package:hetta/features/notifications/presentation/notifications/notifica
 import 'package:hetta/features/offers/presentation/offers/offers_screen.dart';
 import 'package:hetta/features/onboarding/presentation/onboarding/onboarding_screen.dart';
 import 'package:hetta/features/orders/presentation/order_details/order_details_screen.dart';
-import 'package:hetta/features/orders/presentation/order_tracking/order_tracking_screen.dart';
 import 'package:hetta/features/orders/presentation/orders/orders_screen.dart';
 import 'package:hetta/features/payment/presentation/payment/payment_screen.dart';
 import 'package:hetta/features/profile/presentation/edit_profile/edit_profile_screen.dart';
@@ -47,11 +54,16 @@ import 'package:hetta/features/search/presentation/search/search_screen.dart';
 /// Where [location] should go instead, or null to stay. Pages before
 /// onboarding go to onboarding; signed-out users only see the auth pages;
 /// signed-in users never see the auth pages or onboarding again.
+///
+/// Riders and customer service work from their own page ([staffHomeOf]) and
+/// never see the shopping pages: no home, categories, cart or checkout.
 String? authRedirect(
   String location, {
   required bool onboardingSeen,
   required bool signedIn,
   bool recovering = false,
+  String role = 'customer',
+  bool shopping = false,
 }) {
   if (location == _splashPath) return null;
   if (!onboardingSeen) {
@@ -62,8 +74,60 @@ String? authRedirect(
     return location == _resetPath ? null : _resetPath;
   }
   if (!signedIn) return onAuthPage ? null : _loginPath;
-  return onAuthPage || location == _onboardingPath ? _homePath : null;
+  // A rider using the app as a customer shops like one.
+  final String? staffHome = role == 'rider' && shopping
+      ? null
+      : staffHomeOf(role);
+  final String home = staffHome ?? _homePath;
+  if (onAuthPage || location == _onboardingPath) return home;
+  // A rider's account page is their Account tab (a wallet alert opens it).
+  if (staffHome == _riderPath && location == '/profile') {
+    return '$_riderPath/profile';
+  }
+  if (staffHome != null && _isShoppingPage(location)) return staffHome;
+  // The dashboard is the admins' and managers' (the database refuses its
+  // data to everyone else as well).
+  if (_isAdminPage(location) && role != 'admin' && role != 'manager') {
+    return home;
+  }
+  return null;
 }
+
+bool _isAdminPage(String location) =>
+    location == '/admin' || location.startsWith('/admin/');
+
+/// The page a rider or customer service account starts on, or null for
+/// accounts that use the shop (customers, admins, managers, stores).
+String? staffHomeOf(String role) => switch (role) {
+  'rider' => _riderPath,
+  'support' => _reportsPath,
+  _ => null,
+};
+
+bool _isShoppingPage(String location) =>
+    location == _homePath ||
+    _shoppingPrefixes.any(
+      (prefix) => location == prefix || location.startsWith('$prefix/'),
+    );
+
+const List<String> _shoppingPrefixes = [
+  '/search',
+  '/categories',
+  '/orders',
+  '/profile',
+  '/cart',
+  '/checkout',
+  '/order-placed',
+  '/favorites',
+  '/offers',
+  '/product',
+  '/store',
+  '/addresses',
+  '/payment',
+  '/request',
+  '/requests',
+  '/pick-place',
+];
 
 /// Builds the app router. Local storage is initialized before `runApp`, so
 /// the redirect can read it synchronously. The router re-checks the redirect
@@ -83,6 +147,8 @@ GoRouter createAppRouter(
     onboardingSeen: localStorage.getOnboardingSeen(),
     signedIn: session.isSignedIn,
     recovering: session.isRecovering,
+    role: session.role,
+    shopping: session.isShopping,
   ),
   routes: [
     GoRoute(
@@ -120,6 +186,25 @@ GoRouter createAppRouter(
       name: RouteNames.otp,
       builder: (context, state) => OtpScreen(email: state.extra as String?),
     ),
+    // Addresses and payment sit on the root navigator so they open on top of
+    // any page (checkout, home, profile), never behind it.
+    GoRoute(
+      path: '/addresses',
+      name: RouteNames.addresses,
+      builder: (context, state) => const AddressesScreen(),
+      routes: [
+        GoRoute(
+          path: 'add',
+          name: RouteNames.addAddress,
+          builder: (context, state) => const AddAddressScreen(),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/payment',
+      name: RouteNames.payment,
+      builder: (context, state) => const PaymentScreen(),
+    ),
     GoRoute(
       path: '/product/:productId',
       name: RouteNames.product,
@@ -130,6 +215,12 @@ GoRouter createAppRouter(
       path: '/admin',
       name: RouteNames.admin,
       builder: (context, state) => const AdminDashboardScreen(),
+    ),
+    GoRoute(
+      path: '/admin/order/:orderId',
+      name: RouteNames.adminOrder,
+      builder: (context, state) =>
+          AdminOrderScreen(orderId: state.pathParameters['orderId']!),
     ),
     GoRoute(
       path: '/admin/product',
@@ -149,9 +240,13 @@ GoRouter createAppRouter(
       builder: (context, state) => const StoreDashboardScreen(),
     ),
     GoRoute(
-      path: '/reports',
+      path: _reportsPath,
       name: RouteNames.reports,
-      builder: (context, state) => const ReportsScreen(),
+      // ?new=1&order=123 opens a new report about that order at once.
+      builder: (context, state) => ReportsScreen(
+        openNew: state.uri.queryParameters['new'] == '1',
+        orderId: state.uri.queryParameters['order'],
+      ),
     ),
     GoRoute(
       path: '/reports/:reportId',
@@ -167,6 +262,12 @@ GoRouter createAppRouter(
       builder: (context, state) =>
           NewRequestScreen(place: state.extra as PartnerPlace?),
     ),
+    // "Register as a partner": a customer applies and follows the answer.
+    GoRoute(
+      path: '/partner',
+      name: RouteNames.partner,
+      builder: (context, state) => const CourierApplyScreen(),
+    ),
     GoRoute(
       path: '/requests',
       name: RouteNames.myRequests,
@@ -175,18 +276,81 @@ GoRouter createAppRouter(
     GoRoute(
       path: '/chat/:orderId',
       name: RouteNames.orderChat,
-      builder: (context, state) =>
-          ChatScreen(orderId: state.pathParameters['orderId']!),
+      builder: (context, state) => ChatScreen(
+        orderId: state.pathParameters['orderId']!,
+        readOnly: state.uri.queryParameters['review'] == '1',
+      ),
     ),
     GoRoute(
       path: '/pick-place',
       name: RouteNames.pickPlace,
       builder: (context, state) => const PickPlaceScreen(),
     ),
+    // The rider's full pages, over their tabs.
     GoRoute(
-      path: '/rider',
-      name: RouteNames.rider,
-      builder: (context, state) => const RiderHomeScreen(),
+      path: '$_riderPath/order/:orderId',
+      name: RouteNames.riderOrder,
+      builder: (context, state) =>
+          RiderOrderScreen(orderId: state.pathParameters['orderId']!),
+    ),
+    GoRoute(
+      path: '$_riderPath/active/:orderId',
+      name: RouteNames.riderActive,
+      builder: (context, state) =>
+          RiderActiveOrderScreen(orderId: state.pathParameters['orderId']!),
+    ),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          RiderShell(navigationShell: navigationShell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: _riderPath,
+              name: RouteNames.rider,
+              builder: (context, state) => const RiderHomeScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '$_riderPath/orders',
+              name: RouteNames.riderOrders,
+              builder: (context, state) => const RiderOrdersScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '$_riderPath/wallet',
+              name: RouteNames.riderWallet,
+              builder: (context, state) => const RiderWalletScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '$_riderPath/profile',
+              name: RouteNames.riderProfile,
+              builder: (context, state) => const ProfileScreen(),
+            ),
+          ],
+        ),
+      ],
+    ),
+    // The account page outside the tabs, for riders and customer service.
+    GoRoute(
+      path: '/account',
+      name: RouteNames.account,
+      builder: (context, state) => const ProfileScreen(standalone: true),
+    ),
+    GoRoute(
+      path: '/edit-profile',
+      name: RouteNames.editProfile,
+      builder: (context, state) => const EditProfileScreen(),
     ),
     GoRoute(
       path: '/favorites',
@@ -270,14 +434,22 @@ GoRouter createAppRouter(
                   name: RouteNames.orderDetails,
                   builder: (context, state) => OrderDetailsScreen(
                     orderId: state.pathParameters['orderId']!,
+                    askRating: state.uri.queryParameters['rate'] == '1',
                   ),
                 ),
                 GoRoute(
-                  path: 'tracking/:orderId',
-                  name: RouteNames.orderTracking,
-                  builder: (context, state) => OrderTrackingScreen(
+                  path: 'problem/:orderId',
+                  name: RouteNames.orderProblem,
+                  builder: (context, state) => OrderProblemScreen(
                     orderId: state.pathParameters['orderId']!,
                   ),
+                ),
+                // Old links (notifications, older app versions): the
+                // tracking lives on the order's page now.
+                GoRoute(
+                  path: 'tracking/:orderId',
+                  redirect: (context, state) =>
+                      '/orders/details/${state.pathParameters['orderId']}',
                 ),
               ],
             ),
@@ -289,30 +461,6 @@ GoRouter createAppRouter(
               path: '/profile',
               name: RouteNames.profile,
               builder: (context, state) => const ProfileScreen(),
-              routes: [
-                GoRoute(
-                  path: 'edit',
-                  name: RouteNames.editProfile,
-                  builder: (context, state) => const EditProfileScreen(),
-                ),
-                GoRoute(
-                  path: 'addresses',
-                  name: RouteNames.addresses,
-                  builder: (context, state) => const AddressesScreen(),
-                  routes: [
-                    GoRoute(
-                      path: 'add',
-                      name: RouteNames.addAddress,
-                      builder: (context, state) => const AddAddressScreen(),
-                    ),
-                  ],
-                ),
-                GoRoute(
-                  path: 'payment',
-                  name: RouteNames.payment,
-                  builder: (context, state) => const PaymentScreen(),
-                ),
-              ],
             ),
           ],
         ),
@@ -329,4 +477,6 @@ const String _otpPath = '/otp';
 const String _forgotPath = '/forgot-password';
 const String _resetPath = '/reset-password';
 const String _homePath = '/';
+const String _riderPath = '/rider';
+const String _reportsPath = '/reports';
 const Set<String> _authPaths = {_loginPath, _signupPath, _otpPath, _forgotPath};

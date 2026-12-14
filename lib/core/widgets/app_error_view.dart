@@ -2,6 +2,7 @@ import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_role_style.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_button.dart';
@@ -64,7 +65,7 @@ class AppErrorView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTextStyles.title.copyWith(
                 fontWeight: FontWeight.w700,
-                color: AppColors.onSurface,
+                color: AppRoleStyle.of(context).contentForeground,
               ),
             ),
             const SizedBox(height: 8),
@@ -72,7 +73,8 @@ class AppErrorView extends StatelessWidget {
               body,
               textAlign: TextAlign.center,
               style: AppTextStyles.body.copyWith(
-                color: AppColors.onSurface.withValues(alpha: 0.8),
+                color: AppRoleStyle.of(context).contentForeground
+                    .withValues(alpha: 0.8),
               ),
             ),
             const SizedBox(height: 24),

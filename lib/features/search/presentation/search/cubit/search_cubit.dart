@@ -1,3 +1,5 @@
+import 'package:hetta/features/search/domain/entities/search_sort.dart';
+
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,6 +58,13 @@ final class SearchCubit extends Cubit<SearchState> {
 
   Future<void> retry() => _search(state.query);
 
+  /// Orders the results by [sort] and searches again.
+  Future<void> setSort(SearchSort sort) {
+    if (sort == state.sort) return Future.value();
+    emit(state.copyWith(sort: sort));
+    return _search(state.query);
+  }
+
   Future<void> _loadPopular() async {
     final result = await _getPopularSearches(languageCode: _languageCode);
     if (isClosed) return;
@@ -72,6 +81,7 @@ final class SearchCubit extends Cubit<SearchState> {
     final result = await _searchProducts(
       query: query,
       languageCode: _languageCode,
+      sort: state.sort,
     );
     if (isClosed || request != _latestRequest) return;
     result.fold(

@@ -6,6 +6,7 @@ import 'package:hetta/features/auth/data/repositories/supabase_auth_repository.d
 import 'package:hetta/features/auth/domain/repositories/auth_repository.dart';
 import 'package:hetta/features/auth/domain/usecases/login_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/logout_usecase.dart';
+import 'package:hetta/features/auth/domain/usecases/refresh_account_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/register_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/resend_otp_usecase.dart';
 import 'package:hetta/features/auth/domain/usecases/verify_otp_usecase.dart';
@@ -17,8 +18,7 @@ import 'package:hetta/features/auth/presentation/otp/cubit/otp_resend_cubit.dart
 import 'package:hetta/features/auth/presentation/signup/cubit/signup_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
-/// Auth: Supabase when configured, otherwise the REST repository on the dev
-/// mock data source (swap in AuthRemoteDataSourceImpl for a REST backend).
+/// Auth: the Supabase repository (sign-in, sign-up, OTP and password reset).
 void registerAuthFeature(GetIt getIt, {required SupabaseClient supabase}) {
   getIt.registerLazySingleton<AuthRepository>(
     () => SupabaseAuthRepository(supabase, getIt<AuthSession>()),
@@ -29,6 +29,9 @@ void registerAuthFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerLazySingleton(() => VerifyOtpUseCase(getIt<AuthRepository>()))
     ..registerLazySingleton(() => ResendOtpUseCase(getIt<AuthRepository>()))
     ..registerLazySingleton(() => LogoutUseCase(getIt<AuthRepository>()))
+    ..registerLazySingleton(
+      () => RefreshAccountUseCase(getIt<AuthRepository>()),
+    )
     ..registerLazySingleton(
       () => ChangePasswordUseCase(getIt<AuthRepository>()),
     )

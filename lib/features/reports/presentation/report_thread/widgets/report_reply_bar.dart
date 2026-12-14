@@ -44,7 +44,7 @@ class _ReportReplyBarState extends State<ReportReplyBar> {
                 filled: true,
                 fillColor: AppColors.surfaceCream,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide.none,
                 ),
               ),

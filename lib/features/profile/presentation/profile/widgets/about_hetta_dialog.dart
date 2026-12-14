@@ -15,12 +15,12 @@ abstract final class AboutHettaDialog {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         backgroundColor: AppColors.surfaceCream,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         icon: const HettaLogo(width: 96),
         title: Text(
           l10n.appName,
           textAlign: TextAlign.center,
-          style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w800),
+          style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w700),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -33,9 +33,7 @@ abstract final class AboutHettaDialog {
             const SizedBox(height: 12),
             Text(
               l10n.aboutVersion(info.version, info.buildNumber),
-              style: AppTextStyles.caption.copyWith(
-                color: AppColors.onSurface.withValues(alpha: 0.6),
-              ),
+              style: AppTextStyles.caption.copyWith(color: AppColors.ink500),
             ),
           ],
         ),

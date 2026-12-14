@@ -40,12 +40,14 @@ final class CartCubit extends Cubit<CartState> {
     ProductOption? size,
     List<ProductOption> addOns = const [],
     int quantity = 1,
+    String note = '',
   }) {
     final CartItem added = CartItem(
       product: product,
       size: size,
       addOns: addOns,
       quantity: quantity,
+      note: note.trim(),
     );
     final int index = state.items.indexWhere((item) => item.key == added.key);
     final List<CartItem> items = [...state.items];

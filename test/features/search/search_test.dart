@@ -1,3 +1,4 @@
+import 'package:hetta/features/search/domain/entities/search_sort.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/shared/data/models/product_model.dart';
@@ -42,6 +43,7 @@ final class _InstantSearchDataSource implements SearchRemoteDataSource {
   Future<List<ProductModel>> searchProducts({
     required String query,
     required String languageCode,
+    SearchSort sort = SearchSort.relevance,
   }) async => [
     for (final ProductModel product in _products)
       if (product.name.toLowerCase().contains(query.toLowerCase())) product,

@@ -19,7 +19,7 @@ class AddAddressButton extends StatelessWidget {
       foregroundColor: AppColors.onSurface,
       minimumSize: const Size.fromHeight(56),
       shape: const StadiumBorder(),
-      side: const BorderSide(color: AppColors.onSurface, width: 1.5),
+      side: BorderSide(color: AppColors.onSurface, width: 1.5),
       textStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
     ),
   );

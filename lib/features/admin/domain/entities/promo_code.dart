@@ -12,6 +12,7 @@ final class PromoCode extends Equatable {
     this.maxUses,
     this.used = 0,
     this.active = true,
+    this.showOnHome = false,
   });
 
   final String code;
@@ -23,6 +24,9 @@ final class PromoCode extends Equatable {
   final int used;
   final bool active;
 
+  /// Listed in the home page's coupons (Hetta-wide codes only).
+  final bool showOnHome;
+
   @override
   List<Object?> get props => [
     code,
@@ -33,5 +37,6 @@ final class PromoCode extends Equatable {
     maxUses,
     used,
     active,
+    showOnHome,
   ];
 }

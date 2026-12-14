@@ -19,7 +19,7 @@ class ProductList extends StatelessWidget {
     children: [
       for (final Product product in products)
         Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.only(bottom: 8),
           child: ProductListTile(
             product: product,
             onTap: () => onOpen(product),

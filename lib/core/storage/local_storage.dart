@@ -20,6 +20,12 @@ class LocalStorage {
       _prefs.setBool(_onboardingSeenKey, seen);
   Future<void> removeOnboardingSeen() => _prefs.remove(_onboardingSeenKey);
 
+  static const String _requestIntroKey = 'order_anything_intro_seen';
+
+  /// `false` until the user has read how "order anything" works.
+  bool getRequestIntroSeen() => _prefs.getBool(_requestIntroKey) ?? false;
+  Future<void> setRequestIntroSeen() => _prefs.setBool(_requestIntroKey, true);
+
   static const String _recentSearchesKey = 'recent_searches';
 
   /// The user's recent search queries, newest first.
@@ -40,4 +46,25 @@ class LocalStorage {
   String? getPreferredPaymentMethod() => _prefs.getString(_preferredPaymentKey);
   Future<void> setPreferredPaymentMethod(String id) =>
       _prefs.setString(_preferredPaymentKey, id);
+
+  static const String _themeKey = 'theme_mode';
+
+  /// `system`, `light` or `dark`, as saved by [setThemeMode].
+  String? getThemeMode() => _prefs.getString(_themeKey);
+  Future<void> setThemeMode(String mode) => _prefs.setString(_themeKey, mode);
+
+  static const String _roleKey = 'account_role';
+
+  /// The signed-in account's role, so the first screen after a cold start is
+  /// already the right one (riders land on their dashboard).
+  String? getRole() => _prefs.getString(_roleKey);
+  Future<void> setRole(String role) => _prefs.setString(_roleKey, role);
+
+  static const String _shoppingKey = 'rider_shopping';
+
+  /// True while a rider uses the app as a customer, so a cold start opens
+  /// the same side.
+  bool getShopping() => _prefs.getBool(_shoppingKey) ?? false;
+  Future<void> setShopping(bool shopping) =>
+      _prefs.setBool(_shoppingKey, shopping);
 }

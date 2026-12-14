@@ -35,7 +35,7 @@ class LocationProblemBanner extends StatelessWidget {
           child: Material(
             color: AppColors.surfaceCream,
             elevation: 3,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Row(

@@ -52,7 +52,9 @@ final class AddAddressState extends Equatable {
   /// own dragging.
   final int moveToken;
 
-  bool get canSave => !isSaving && !isResolving && street.trim().isNotEmpty;
+  /// A slow address lookup never blocks saving: what the user typed or what
+  /// was found so far is enough.
+  bool get canSave => !isSaving && street.trim().isNotEmpty;
 
   AddAddressState copyWith({
     GeoPoint? point,

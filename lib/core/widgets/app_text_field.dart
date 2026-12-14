@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
+import 'package:hetta/core/theme/app_colors.dart';
 
 /// Shared form field with the app's themed decoration and password toggle.
 class AppTextField extends StatefulWidget {
@@ -17,6 +18,7 @@ class AppTextField extends StatefulWidget {
     this.autocorrect = true,
     this.enableSuggestions = true,
     this.onFieldSubmitted,
+    this.onChanged,
   });
 
   final String label;
@@ -31,6 +33,7 @@ class AppTextField extends StatefulWidget {
   final bool autocorrect;
   final bool enableSuggestions;
   final ValueChanged<String>? onFieldSubmitted;
+  final ValueChanged<String>? onChanged;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -55,7 +58,11 @@ class _AppTextFieldState extends State<AppTextField> {
         alignment: AlignmentDirectional.centerStart,
         child: Text(
           widget.label,
-          style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
+          style: AppTextStyles.caption.copyWith(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: AppColors.ink700,
+          ),
         ),
       ),
       const SizedBox(height: 6),
@@ -70,6 +77,7 @@ class _AppTextFieldState extends State<AppTextField> {
         autocorrect: widget.autocorrect,
         enableSuggestions: widget.enableSuggestions,
         onFieldSubmitted: widget.onFieldSubmitted,
+        onChanged: widget.onChanged,
         decoration: InputDecoration(
           hintText: widget.hint,
           prefixIcon: widget.prefixIcon == null

@@ -10,7 +10,8 @@ import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/role_l
 import 'package:hetta/shared/domain/entities/user_role.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A team member with their role and a menu to change or remove it.
+/// A team member with their role and a menu to change or remove it. The
+/// super admin has no menu: nobody changes them from the app.
 class TeamMemberTile extends StatelessWidget {
   const TeamMemberTile({super.key, required this.member, required this.onRole});
 
@@ -26,7 +27,7 @@ class TeamMemberTile extends StatelessWidget {
       child: Row(
         children: [
           Icon(switch (member.role) {
-            UserRole.admin => AppIcons.shield,
+            UserRole.admin || UserRole.manager => AppIcons.shield,
             UserRole.support => AppIcons.support,
             _ => AppIcons.delivery,
           }, color: AppColors.accent),
@@ -42,11 +43,12 @@ class TeamMemberTile extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${roleLabel(l10n, member.role)} · ${member.email}',
+                  '${member.isSuperAdmin ? l10n.adminSuperAdmin : roleLabel(l10n, member.role)}'
+                  ' · ${member.email}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                    color: AppColors.ink500,
                   ),
                 ),
                 if (member.role == UserRole.rider)
@@ -72,23 +74,34 @@ class TeamMemberTile extends StatelessWidget {
               onPressed: () => ExternalLinks.call(member.phone),
               icon: const Icon(AppIcons.call),
             ),
-          PopupMenuButton<UserRole>(
-            onSelected: onRole,
-            itemBuilder: (context) => [
-              for (final UserRole role in UserRole.values)
-                if (role != member.role)
-                  PopupMenuItem(
-                    value: role,
-                    child: Text(switch (role) {
-                      UserRole.admin => l10n.adminMakeAdmin,
-                      UserRole.rider => l10n.adminMakeRider,
-                      UserRole.support => l10n.adminMakeSupport,
-                      UserRole.merchant => l10n.roleMerchant,
-                      UserRole.customer => l10n.adminRemoveFromTeam,
-                    }),
-                  ),
-            ],
-          ),
+          if (member.isSuperAdmin)
+            Tooltip(
+              message: l10n.adminSuperAdminProtected,
+              child: const Padding(
+                padding: EdgeInsets.all(12),
+                child: Icon(AppIcons.lock),
+              ),
+            )
+          else
+            PopupMenuButton<UserRole>(
+              onSelected: onRole,
+              itemBuilder: (context) => [
+                for (final UserRole role in UserRole.values)
+                  // Store accounts are opened from the store, not given here.
+                  if (role != member.role && role != UserRole.merchant)
+                    PopupMenuItem(
+                      value: role,
+                      child: Text(switch (role) {
+                        UserRole.admin => l10n.adminMakeAdmin,
+                        UserRole.manager => l10n.adminMakeManager,
+                        UserRole.rider => l10n.adminMakeRider,
+                        UserRole.support => l10n.adminMakeSupport,
+                        UserRole.merchant => l10n.roleMerchant,
+                        UserRole.customer => l10n.adminRemoveFromTeam,
+                      }),
+                    ),
+              ],
+            ),
         ],
       ),
     );

@@ -1,8 +1,12 @@
+import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/widgets/language_switch_button.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The yellow page every auth screen sits on: safe area, tap anywhere to
-/// close the keyboard, and a scroll view so the form stays reachable.
+/// The page every auth screen sits on: the calm grey page with the brand
+/// glow: safe area, tap anywhere to
+/// close the keyboard, the language switch, and a scroll view so the form
+/// stays reachable.
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
@@ -15,8 +19,8 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.primary,
-    body: SafeArea(
+    backgroundColor: AppColors.page,
+    body: AppGradientBackground(
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => FocusScope.of(context).unfocus(),
@@ -24,7 +28,16 @@ class AuthScaffold extends StatelessWidget {
           physics: const ClampingScrollPhysics(),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: padding,
-          child: child,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: LanguageSwitchButton(),
+              ),
+              child,
+            ],
+          ),
         ),
       ),
     ),

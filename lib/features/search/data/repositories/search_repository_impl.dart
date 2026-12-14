@@ -1,3 +1,4 @@
+import 'package:hetta/features/search/domain/entities/search_sort.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
@@ -25,10 +26,12 @@ final class SearchRepositoryImpl implements SearchRepository {
   Future<Either<Failure, List<Product>>> searchProducts({
     required String query,
     required String languageCode,
+    SearchSort sort = SearchSort.relevance,
   }) => guardRequest(() async {
     final models = await _dataSource.searchProducts(
       query: query,
       languageCode: languageCode,
+      sort: sort,
     );
     return [for (final model in models) model.toEntity()];
   });

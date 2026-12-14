@@ -20,7 +20,11 @@ class OnboardingWordmark extends StatelessWidget {
           maxLines: 1,
           softWrap: false,
           textAlign: TextAlign.center,
-          style: AppTextStyles.wordmark.copyWith(color: AppColors.onPrimary),
+          style: AppTextStyles.wordmark.copyWith(
+            fontSize: 56,
+            letterSpacing: 2,
+            color: AppColors.ink900,
+          ),
         ),
       ),
     );

@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_icons.dart';
+import 'package:hetta/core/utils/external_links.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/features/addresses/presentation/add_address/cubit/add_address_cubit.dart';
@@ -37,7 +39,7 @@ class PickPlacePanel extends StatelessWidget {
                   Text(
                     l10n.pickPlaceHint,
                     style: AppTextStyles.caption.copyWith(
-                      color: AppColors.onSurface.withValues(alpha: 0.7),
+                      color: AppColors.ink500,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -49,7 +51,16 @@ class PickPlacePanel extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => ExternalLinks.directions(
+                      latitude: state.point.latitude,
+                      longitude: state.point.longitude,
+                    ),
+                    icon: const Icon(AppIcons.route),
+                    label: Text(l10n.placeRoute),
+                  ),
+                  const SizedBox(height: 8),
                   AppButton(
                     label: l10n.pickPlaceConfirm,
                     onPressed: state.isResolving

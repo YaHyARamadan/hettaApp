@@ -28,7 +28,7 @@ class AppSectionHeader extends StatelessWidget {
             title,
             style: AppTextStyles.title.copyWith(
               fontWeight: FontWeight.w700,
-              color: AppColors.onSurface,
+              color: AppColors.ink900,
             ),
           ),
         ),
@@ -36,10 +36,9 @@ class AppSectionHeader extends StatelessWidget {
           TextButton(
             onPressed: onAction,
             style: TextButton.styleFrom(
-              foregroundColor: AppColors.onSurface,
+              foregroundColor: AppColors.ink500,
               textStyle: AppTextStyles.body.copyWith(
                 fontWeight: FontWeight.w600,
-                decoration: TextDecoration.underline,
               ),
             ),
             child: Text(actionLabel!),

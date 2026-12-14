@@ -21,17 +21,14 @@ class PlaceSuggestionList extends StatelessWidget {
     child: Material(
       color: AppColors.surfaceCream,
       elevation: 3,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(14),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           for (final Place place in places)
             ListTile(
               dense: true,
-              leading: const Icon(
-                AppIcons.location,
-                color: AppColors.onSurface,
-              ),
+              leading: Icon(AppIcons.location, color: AppColors.onSurface),
               title: Text(
                 place.street,
                 maxLines: 1,

@@ -32,7 +32,8 @@ class ManagedProductTile extends StatelessWidget {
             height: 56,
             child: AppNetworkImage(
               source: product.imageUrl,
-              fit: BoxFit.contain,
+              fit: AppNetworkImage.pictureFit(product.imageUrl),
+              borderRadius: BorderRadius.circular(10),
             ),
           ),
           const SizedBox(width: 12),
@@ -51,21 +52,21 @@ class ManagedProductTile extends StatelessWidget {
                 Text(
                   product.categoryId,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                    color: AppColors.ink500,
                   ),
                 ),
               ],
             ),
           ),
           if (product.isPopular)
-            const Padding(
-              padding: EdgeInsetsDirectional.only(end: 6),
-              child: Icon(AppIcons.star, color: AppColors.primary, size: 18),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 6),
+              child: Icon(AppIcons.star, color: AppColors.star, size: 18),
             ),
           Text(
             Formatters.formatPiasters(product.priceInPiasters, lang),
             style: AppTextStyles.body.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.accent,
             ),
           ),

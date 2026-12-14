@@ -32,10 +32,10 @@ final class _Requests implements RequestsRepository {
   Future<Either<Failure, Unit>> offer({
     required String requestId,
     required int itemsInPiasters,
-    required int deliveryInPiasters,
+    required int extraInPiasters,
     String note = '',
   }) async {
-    made.add('$requestId:$itemsInPiasters+$deliveryInPiasters');
+    made.add('$requestId:$itemsInPiasters+$extraInPiasters');
     return const Right(unit);
   }
 
@@ -92,22 +92,25 @@ void main() {
     expect(repo.saved, ['HETTA20']);
   });
 
-  test('a rider price needs a delivery fee', () async {
+  test('a rider raise is optional and capped', () async {
     final repo = _Requests();
     final offer = MakeOfferUseCase(repo);
 
-    final bad = await offer(
+    final negative = await offer(
       requestId: '1',
       itemsInPiasters: 5000,
-      deliveryInPiasters: 0,
+      extraInPiasters: -100,
     );
-    await offer(
+    final tooHigh = await offer(
       requestId: '1',
       itemsInPiasters: 5000,
-      deliveryInPiasters: 1500,
+      extraInPiasters: MakeOfferUseCase.maxExtraInPiasters + 1,
     );
+    await offer(requestId: '1', itemsInPiasters: 5000, extraInPiasters: 0);
+    await offer(requestId: '1', itemsInPiasters: 5000, extraInPiasters: 1500);
 
-    expect(bad.getLeft().toNullable(), isA<ValidationFailure>());
-    expect(repo.made, ['1:5000+1500']);
+    expect(negative.getLeft().toNullable(), isA<ValidationFailure>());
+    expect(tooHigh.getLeft().toNullable(), isA<ValidationFailure>());
+    expect(repo.made, ['1:5000+0', '1:5000+1500']);
   });
 }

@@ -13,6 +13,7 @@ class AppQuantityStepper extends StatelessWidget {
     required this.onIncrement,
     required this.onDecrement,
     this.filled = false,
+    this.compact = false,
   });
 
   final int quantity;
@@ -21,6 +22,9 @@ class AppQuantityStepper extends StatelessWidget {
 
   /// Yellow buttons (product page) instead of plain ones (cart).
   final bool filled;
+
+  /// Smaller buttons and number, for a line in a list.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -32,23 +36,27 @@ class AppQuantityStepper extends StatelessWidget {
           icon: Icons.remove_rounded,
           tooltip: l10n.commonDecrease,
           filled: filled,
+          compact: compact,
           onPressed: onDecrement,
         ),
         SizedBox(
-          width: 32,
+          width: compact ? 24 : 32,
           child: Text(
             '$quantity',
             textAlign: TextAlign.center,
-            style: AppTextStyles.title.copyWith(
-              color: AppColors.onSurface,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
+            style: (compact ? AppTextStyles.body : AppTextStyles.title)
+                .copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.onSurface,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
           ),
         ),
         AppStepButton(
           icon: AppIcons.add,
           tooltip: l10n.commonIncrease,
           filled: filled,
+          compact: compact,
           onPressed: onIncrement,
         ),
       ],

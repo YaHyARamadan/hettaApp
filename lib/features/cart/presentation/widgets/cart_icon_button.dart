@@ -9,7 +9,7 @@ import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_state.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A cart icon with the item count, which bounces when the count changes.
+/// A cart icon with the item count in a small yellow badge.
 /// Opens the cart.
 class CartIconButton extends StatelessWidget {
   const CartIconButton({super.key});
@@ -22,20 +22,19 @@ class CartIconButton extends StatelessWidget {
       onPressed: () => context.pushNamed(RouteNames.cart),
       icon: Badge(
         isLabelVisible: state.itemCount > 0,
-        backgroundColor: AppColors.error,
-        label: TweenAnimationBuilder<double>(
-          key: ValueKey<int>(state.itemCount),
-          tween: Tween(begin: 1.4, end: 1),
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOutBack,
-          builder: (_, double scale, Widget? child) =>
-              Transform.scale(scale: scale, child: child),
-          child: Text(
-            '${state.itemCount}',
-            style: AppTextStyles.caption.copyWith(color: AppColors.onError),
-          ),
+        // Yellow and black, the brand's "you have something here".
+        backgroundColor: AppColors.primary,
+        textColor: AppColors.onPrimary,
+        largeSize: 18,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
+        offset: const Offset(8, -6),
+        textStyle: AppTextStyles.caption.copyWith(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          height: 1,
         ),
-        child: const Icon(AppIcons.cart, color: AppColors.onSurface),
+        label: Text('${state.itemCount > 99 ? '99+' : state.itemCount}'),
+        child: Icon(AppIcons.cart, color: AppColors.onSurface),
       ),
     ),
   );

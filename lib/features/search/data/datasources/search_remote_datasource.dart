@@ -1,3 +1,4 @@
+import 'package:hetta/features/search/domain/entities/search_sort.dart';
 import 'package:hetta/shared/data/models/product_model.dart';
 
 /// API contract (both with the `Accept-Language: ar|en` header):
@@ -10,5 +11,6 @@ abstract interface class SearchRemoteDataSource {
   Future<List<ProductModel>> searchProducts({
     required String query,
     required String languageCode,
+    SearchSort sort = SearchSort.relevance,
   });
 }

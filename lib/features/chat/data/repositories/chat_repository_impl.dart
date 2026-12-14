@@ -30,4 +30,22 @@ final class ChatRepositoryImpl implements ChatRepository {
         await _source.send(orderId, body);
         return unit;
       });
+
+  @override
+  Future<Either<Failure, Unit>> answerPrice(
+    String changeId, {
+    required bool accept,
+  }) => guardRequest(() async {
+    await _source.answerPrice(changeId, accept: accept);
+    return unit;
+  });
+
+  @override
+  Future<Either<Failure, Unit>> answerPayment(
+    String entryId, {
+    required bool mine,
+  }) => guardRequest(() async {
+    await _source.answerPayment(entryId, mine: mine);
+    return unit;
+  });
 }

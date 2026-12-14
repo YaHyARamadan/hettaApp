@@ -2,6 +2,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
+import 'package:hetta/core/utils/app_layout.dart';
 import 'package:material_ui/material_ui.dart';
 
 const String _pizzaAsset = 'assets/images/home/offer_pizza.png';
@@ -22,7 +23,7 @@ class CravingBanner extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColors.primary,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Stack(
         children: [
@@ -52,8 +53,8 @@ class CravingBanner extends StatelessWidget {
                   icon: const Icon(AppIcons.arrowForward, size: 16),
                   label: Text(l10n.favoritesBrowseNow),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.onSurface,
-                    foregroundColor: AppColors.onSecondary,
+                    backgroundColor: AppColors.action,
+                    foregroundColor: AppColors.onAction,
                     minimumSize: const Size(0, 48),
                     shape: const StadiumBorder(),
                   ),
@@ -67,7 +68,7 @@ class CravingBanner extends StatelessWidget {
             bottom: -24,
             child: Image.asset(
               _pizzaAsset,
-              width: 160,
+              width: context.scaled(160),
               fit: BoxFit.contain,
               excludeFromSemantics: true,
             ),

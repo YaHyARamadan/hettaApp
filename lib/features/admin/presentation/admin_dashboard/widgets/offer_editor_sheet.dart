@@ -2,11 +2,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/core/widgets/app_text_field.dart';
+import 'package:hetta/core/widgets/app_field_group.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_offers_cubit.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/offer_picture_field.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/offer_switches.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/offer_theme_picker.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Adds or edits an offer in a bottom sheet.
@@ -45,7 +53,14 @@ class _OfferEditorSheetState extends State<OfferEditorSheet> {
     text: _start.subtitleAr,
   );
   late bool _active = _start.active;
+  late bool _featured = _start.featured;
+  late OfferTheme _theme = _start.theme;
+  late String _imageUrl = _start.imageUrl;
+  late final TextEditingController _priority = TextEditingController(
+    text: '${_start.priority}',
+  );
   bool _saving = false;
+  bool _uploading = false;
 
   @override
   void dispose() {
@@ -53,6 +68,7 @@ class _OfferEditorSheetState extends State<OfferEditorSheet> {
     _titleAr.dispose();
     _subtitleEn.dispose();
     _subtitleAr.dispose();
+    _priority.dispose();
     super.dispose();
   }
 
@@ -66,11 +82,12 @@ class _OfferEditorSheetState extends State<OfferEditorSheet> {
         titleAr: _titleAr.text,
         subtitleEn: _subtitleEn.text,
         subtitleAr: _subtitleAr.text,
-        imageUrl: _start.imageUrl.isEmpty
-            ? 'assets/images/home/offer_pizza.png'
-            : _start.imageUrl,
+        imageUrl: _imageUrl,
         active: _active,
         storeId: context.read<AdminOffersCubit>().storeId,
+        featured: _featured,
+        theme: _theme,
+        priority: (int.tryParse(_priority.text.trim()) ?? 0).clamp(0, 100),
       ),
     );
     if (!mounted) return;
@@ -88,6 +105,25 @@ class _OfferEditorSheetState extends State<OfferEditorSheet> {
     }
   }
 
+  Future<void> _upload(XFile picked) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final AdminOffersCubit cubit = context.read<AdminOffersCubit>();
+    setState(() => _uploading = true);
+    final String extension = picked.name.toLowerCase().endsWith('.png')
+        ? 'png'
+        : 'jpg';
+    final result = await cubit.uploadPicture(
+      await picked.readAsBytes(),
+      extension: extension,
+    );
+    if (!mounted) return;
+    setState(() => _uploading = false);
+    result.fold(
+      (failure) => AppSnackBar.error(context, failureMessage(l10n, failure)),
+      (url) => setState(() => _imageUrl = url),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -102,31 +138,43 @@ class _OfferEditorSheetState extends State<OfferEditorSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            AppTextField(
-              label: l10n.adminTitleEn,
-              hint: '',
-              controller: _titleEn,
+            OfferPictureField(
+              imageUrl: _imageUrl,
+              isUploading: _uploading,
+              onPicked: _upload,
+            ),
+            const SizedBox(height: 12),
+            AppFieldGroup(
+              fields: [
+                (l10n.adminTitleEn, _titleEn),
+                (l10n.adminTitleAr, _titleAr),
+                (l10n.adminSubtitleEn, _subtitleEn),
+                (l10n.adminSubtitleAr, _subtitleAr),
+              ],
+            ),
+            const SizedBox(height: 12),
+            OfferThemePicker(
+              selected: _theme,
+              onChanged: (theme) => setState(() => _theme = theme),
             ),
             AppTextField(
-              label: l10n.adminTitleAr,
-              hint: '',
-              controller: _titleAr,
+              label: l10n.adminOfferPriority,
+              hint: '0',
+              controller: _priority,
+              keyboardType: TextInputType.number,
             ),
-            AppTextField(
-              label: l10n.adminSubtitleEn,
-              hint: '',
-              controller: _subtitleEn,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                l10n.adminOfferPriorityHint,
+                style: AppTextStyles.caption.copyWith(color: AppColors.ink500),
+              ),
             ),
-            AppTextField(
-              label: l10n.adminSubtitleAr,
-              hint: '',
-              controller: _subtitleAr,
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.adminOfferActive),
-              value: _active,
-              onChanged: (value) => setState(() => _active = value),
+            OfferSwitches(
+              featured: _featured,
+              active: _active,
+              onFeatured: (value) => setState(() => _featured = value),
+              onActive: (value) => setState(() => _active = value),
             ),
             const SizedBox(height: 8),
             SizedBox(
@@ -134,7 +182,7 @@ class _OfferEditorSheetState extends State<OfferEditorSheet> {
               child: AppButton(
                 label: l10n.adminSave,
                 isLoading: _saving,
-                onPressed: _save,
+                onPressed: _uploading ? null : _save,
               ),
             ),
           ],

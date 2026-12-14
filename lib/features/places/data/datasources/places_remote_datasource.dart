@@ -9,6 +9,9 @@ abstract interface class PlacesRemoteDataSource {
   Future<void> delete(String placeId);
 }
 
+List<String> _texts(Object? value) =>
+    value is List ? [for (final v in value) '$v'] : const [];
+
 String _hhmm(Object? value) {
   final String text = '${value ?? ''}';
   return text.length >= 5 ? text.substring(0, 5) : '';
@@ -46,6 +49,15 @@ final class PlacesSupabaseDataSource implements PlacesRemoteDataSource {
               opensAt: _hhmm(row['opens_at']),
               closesAt: _hhmm(row['closes_at']),
               acceptsOrders: row['accepts_orders'] != false,
+              logoUrl: '${row['logo_url'] ?? ''}',
+              coverUrl: '${row['cover_url'] ?? ''}',
+              rating: (row['rating'] as num?)?.toDouble(),
+              priceForTwoPiasters: (row['price_for_two_piasters'] as num?)
+                  ?.toInt(),
+              discountPercent: (row['discount_percent'] as num?)?.toInt(),
+              menuImages: _texts(row['menu_images']),
+              galleryImages: _texts(row['gallery_images']),
+              amenities: _texts(row['amenities']),
             ),
         ];
       });
@@ -67,6 +79,14 @@ final class PlacesSupabaseDataSource implements PlacesRemoteDataSource {
       'opens_at': place.opensAt.isEmpty ? null : place.opensAt,
       'closes_at': place.closesAt.isEmpty ? null : place.closesAt,
       'accepts_orders': place.acceptsOrders,
+      'logo_url': place.logoUrl,
+      'cover_url': place.coverUrl,
+      'rating': place.rating,
+      'price_for_two_piasters': place.priceForTwoPiasters,
+      'discount_percent': place.discountPercent,
+      'menu_images': place.menuImages,
+      'gallery_images': place.galleryImages,
+      'amenities': place.amenities,
     };
     if (place.isNew) {
       await _client.from('partner_places').insert(row);

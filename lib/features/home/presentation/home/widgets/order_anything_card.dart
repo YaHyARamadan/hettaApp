@@ -1,3 +1,4 @@
+import 'package:hetta/core/theme/app_radii.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
@@ -15,16 +16,24 @@ class OrderAnythingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       child: AppSurfaceCard(
-        color: AppColors.onSurface,
+        color: AppColors.primary,
         onTap: () => context.pushNamed(RouteNames.newRequest),
         child: Row(
           children: [
-            const Icon(
-              Icons.shopping_bag_rounded,
-              color: AppColors.primary,
-              size: 36,
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppColors.inkSolid,
+                borderRadius: AppRadii.cardAll,
+              ),
+              child: const Icon(
+                AppIcons.bag,
+                size: 20,
+                color: AppColors.primary,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -33,21 +42,28 @@ class OrderAnythingCard extends StatelessWidget {
                 children: [
                   Text(
                     l10n.requestTitle,
-                    style: AppTextStyles.title.copyWith(
-                      color: AppColors.onSecondary,
-                      fontWeight: FontWeight.w800,
+                    style: AppTextStyles.body.copyWith(
+                      fontSize: 15,
+                      color: AppColors.onPrimary,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   Text(
                     l10n.requestCardHint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.caption.copyWith(
-                      color: AppColors.onSecondary.withValues(alpha: 0.8),
+                      color: AppColors.onPrimary.withValues(alpha: 0.78),
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(AppIcons.arrowForward, color: AppColors.primary),
+            const Icon(
+              AppIcons.arrowForward,
+              size: 20,
+              color: AppColors.onPrimary,
+            ),
           ],
         ),
       ),

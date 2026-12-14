@@ -17,13 +17,13 @@ final class OpenRequestsCubit extends LoadCubit<List<CustomRequest>> {
   Future<Failure?> offer({
     required String requestId,
     required int itemsInPiasters,
-    required int deliveryInPiasters,
+    required int extraInPiasters,
     String note = '',
   }) async {
     final result = await _offer(
       requestId: requestId,
       itemsInPiasters: itemsInPiasters,
-      deliveryInPiasters: deliveryInPiasters,
+      extraInPiasters: extraInPiasters,
       note: note,
     );
     if (isClosed) return null;

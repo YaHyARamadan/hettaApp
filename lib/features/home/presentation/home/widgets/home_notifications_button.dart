@@ -19,7 +19,7 @@ class HomeNotificationsButton extends StatelessWidget {
       label: l10n.homeNotificationsLabel,
       child: InkWell(
         onTap: () => context.pushNamed(RouteNames.notifications),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(14),
         child: Stack(
           clipBehavior: Clip.none,
           children: [

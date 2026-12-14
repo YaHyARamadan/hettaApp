@@ -3,14 +3,15 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
-import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_icon_circle.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:hetta/shared/domain/entities/product.dart';
+import 'package:hetta/shared/presentation/widgets/product_price_line.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A product row: image, name, short description, price and quick add.
+/// A product row: image, name, short description, price (with the old
+/// price and discount when on sale) and quick add.
 class ProductListTile extends StatelessWidget {
   const ProductListTile({
     super.key,
@@ -25,23 +26,22 @@ class ProductListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String lang = Localizations.localeOf(context).languageCode;
     return AppSurfaceCard(
       onTap: onTap,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
       child: Row(
         children: [
           Hero(
             tag: 'product-${product.id}',
             child: AppNetworkImage(
               source: product.imageUrl,
-              width: 88,
-              height: 88,
-              fit: BoxFit.contain,
-              borderRadius: BorderRadius.circular(16),
+              width: 72,
+              height: 72,
+              fit: AppNetworkImage.pictureFit(product.imageUrl),
+              borderRadius: BorderRadius.circular(10),
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,18 +61,11 @@ class ProductListTile extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                    color: AppColors.ink500,
                   ),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  Formatters.formatPiasters(product.priceInPiasters, lang),
-                  style: AppTextStyles.body.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.onSurface,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
+                const SizedBox(height: 6),
+                ProductPriceLine(product: product),
               ],
             ),
           ),
@@ -82,7 +75,7 @@ class ProductListTile extends StatelessWidget {
               HapticFeedback.lightImpact();
               onAdd();
             },
-            icon: const AppIconCircle(icon: AppIcons.add, size: 32),
+            icon: const AppIconCircle(icon: AppIcons.add, size: 30),
           ),
         ],
       ),

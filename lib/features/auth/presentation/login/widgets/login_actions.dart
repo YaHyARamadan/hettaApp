@@ -48,7 +48,7 @@ class LoginActions extends StatelessWidget {
               ),
               child: Text(
                 l10n.createAccount,
-                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w800),
+                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
               ),
             ),
           ],

@@ -8,11 +8,12 @@ import 'package:hetta/core/widgets/app_bottom_action_bar.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
-import 'package:hetta/core/widgets/app_text_field.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
 import 'package:hetta/features/admin/presentation/product_editor/cubit/product_editor_cubit.dart';
 import 'package:hetta/features/admin/presentation/product_editor/cubit/product_editor_state.dart';
 import 'package:hetta/features/admin/presentation/product_editor/widgets/product_picture_field.dart';
+import 'package:hetta/features/admin/presentation/product_editor/widgets/product_price_fields.dart';
+import 'package:hetta/features/admin/presentation/product_editor/widgets/product_text_fields.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The product form: picture, names, descriptions, category, prices and
@@ -123,25 +124,11 @@ class _ProductEditorViewState extends State<ProductEditorView> {
                 ),
                 const ProductPictureField(),
                 const SizedBox(height: 12),
-                AppTextField(
-                  label: l10n.adminNameEn,
-                  hint: '',
-                  controller: _nameEn,
-                ),
-                AppTextField(
-                  label: l10n.adminNameAr,
-                  hint: '',
-                  controller: _nameAr,
-                ),
-                AppTextField(
-                  label: l10n.adminDescriptionEn,
-                  hint: '',
-                  controller: _descEn,
-                ),
-                AppTextField(
-                  label: l10n.adminDescriptionAr,
-                  hint: '',
-                  controller: _descAr,
+                ProductTextFields(
+                  nameEn: _nameEn,
+                  nameAr: _nameAr,
+                  descEn: _descEn,
+                  descAr: _descAr,
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
@@ -159,22 +146,7 @@ class _ProductEditorViewState extends State<ProductEditorView> {
                   onChanged: (value) => _categoryId = value ?? '',
                 ),
                 const SizedBox(height: 8),
-                AppTextField(
-                  label: l10n.adminPrice,
-                  hint: '0.00',
-                  controller: _price,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                ),
-                AppTextField(
-                  label: l10n.adminOldPrice,
-                  hint: '',
-                  controller: _oldPrice,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                ),
+                ProductPriceFields(price: _price, oldPrice: _oldPrice),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(l10n.adminPopular),

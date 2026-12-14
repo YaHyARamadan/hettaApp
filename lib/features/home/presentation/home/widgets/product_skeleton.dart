@@ -6,16 +6,13 @@ class ProductSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 190,
+    height: 200,
     child: ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       scrollDirection: Axis.horizontal,
       itemCount: 4,
       separatorBuilder: (_, _) => const SizedBox(width: 8),
-      itemBuilder: (_, _) => const SizedBox(
-        width: 132,
-        child: SkeletonBox(borderRadius: BorderRadius.all(Radius.circular(18))),
-      ),
+      itemBuilder: (_, _) => const SizedBox(width: 132, child: SkeletonBox()),
     ),
   );
 }

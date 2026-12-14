@@ -15,7 +15,7 @@ final class AddressSupabaseDataSource implements AddressRemoteDataSource {
       supabaseGuard(() async {
         final rows = await _client
             .from('addresses')
-            .select('id,type,label,street,city,is_default')
+            .select('id,type,label,street,city,is_default,lat,lng')
             .order('is_default', ascending: false)
             .order('created_at', ascending: true);
         return rows.map(AddressModel.fromJson).toList();
@@ -28,7 +28,7 @@ final class AddressSupabaseDataSource implements AddressRemoteDataSource {
         final row = await _client
             .from('addresses')
             .insert(address.toJson())
-            .select('id,type,label,street,city,is_default')
+            .select('id,type,label,street,city,is_default,lat,lng')
             .single();
         return AddressModel.fromJson(row);
       });

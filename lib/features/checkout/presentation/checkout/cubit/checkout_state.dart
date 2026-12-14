@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/addresses/domain/entities/address.dart';
+import 'package:hetta/features/checkout/domain/entities/delivery_quote.dart';
 import 'package:hetta/features/payment/domain/entities/payment_method.dart';
 import 'package:hetta/shared/domain/entities/pickup_point.dart';
 
@@ -36,6 +37,10 @@ final class CheckoutReady extends CheckoutState {
     this.placedOrderId,
     this.placeFailure,
     this.pickup,
+    this.paymentReference = '',
+    this.quote,
+    this.isQuoting = false,
+    this.useCredit = false,
   });
 
   final List<Address> addresses;
@@ -49,13 +54,37 @@ final class CheckoutReady extends CheckoutState {
   /// A shop the customer wants the order bought from, if they chose one.
   final PickupPoint? pickup;
 
+  /// For InstaPay and Vodafone Cash: the transfer number or the phone the
+  /// money was sent from.
+  final String paymentReference;
+
+  /// The server's delivery price for the chosen address and pickup.
+  final DeliveryQuote? quote;
+  final bool isQuoting;
+
+  /// Pay what the customer's Hetta credit covers.
+  final bool useCredit;
+
   Address? get selectedAddress =>
       addresses.where((a) => a.id == selectedAddressId).firstOrNull;
 
+  PaymentMethod? get selectedMethod =>
+      methods.where((m) => m.id == selectedMethodId).firstOrNull;
+
+  /// A transfer method still waiting for its details.
+  bool get needsReference =>
+      (selectedMethod?.needsTransfer ?? false) &&
+      paymentReference.trim().length < 4;
+
   bool get canPlace =>
-      selectedAddressId != null && selectedMethodId != null && !isPlacing;
+      selectedAddress != null &&
+      selectedMethod != null &&
+      !needsReference &&
+      !isQuoting &&
+      !isPlacing;
 
   CheckoutReady copyWith({
+    List<Address>? addresses,
     String? selectedAddressId,
     String? selectedMethodId,
     bool? isPlacing,
@@ -63,8 +92,13 @@ final class CheckoutReady extends CheckoutState {
     Failure? placeFailure,
     PickupPoint? pickup,
     bool clearPickup = false,
+    String? paymentReference,
+    DeliveryQuote? quote,
+    bool clearQuote = false,
+    bool? isQuoting,
+    bool? useCredit,
   }) => CheckoutReady(
-    addresses: addresses,
+    addresses: addresses ?? this.addresses,
     methods: methods,
     selectedAddressId: selectedAddressId ?? this.selectedAddressId,
     selectedMethodId: selectedMethodId ?? this.selectedMethodId,
@@ -72,6 +106,10 @@ final class CheckoutReady extends CheckoutState {
     placedOrderId: placedOrderId,
     placeFailure: placeFailure,
     pickup: clearPickup ? null : pickup ?? this.pickup,
+    paymentReference: paymentReference ?? this.paymentReference,
+    quote: clearQuote ? null : quote ?? this.quote,
+    isQuoting: isQuoting ?? this.isQuoting,
+    useCredit: useCredit ?? this.useCredit,
   );
 
   @override
@@ -84,5 +122,9 @@ final class CheckoutReady extends CheckoutState {
     placedOrderId,
     placeFailure,
     pickup,
+    paymentReference,
+    quote,
+    isQuoting,
+    useCredit,
   ];
 }

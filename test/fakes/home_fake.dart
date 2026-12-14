@@ -3,6 +3,8 @@ import 'package:hetta/features/home/data/datasources/home_remote_datasource.dart
 import 'fake_catalog.dart';
 
 import 'package:hetta/features/home/data/models/home_content_model.dart';
+import 'package:hetta/features/home/data/models/home_voucher_model.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/shared/data/models/offer_model.dart';
 import 'package:hetta/shared/data/models/product_model.dart';
 
@@ -47,6 +49,16 @@ final class HomeMockDataSource implements HomeRemoteDataSource {
         for (final ProductModel product in MockCatalog.products(languageCode))
           if (MockCatalog.popularIds.contains(product.id)) product,
       ],
+      discountedProducts: [
+        for (final ProductModel product in MockCatalog.products(languageCode))
+          if ((product.originalPriceInPiasters ?? 0) > product.priceInPiasters)
+            product,
+      ],
+      vouchers: const [
+        HomeVoucherModel(code: 'HETTA20', percentOff: 20),
+        HomeVoucherModel(code: 'FREEDEL', percentOff: 50, kind: 'delivery'),
+      ],
+      userPoint: const GeoPoint(31.2001, 29.9187),
     );
   }
 }

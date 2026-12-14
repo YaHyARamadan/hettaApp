@@ -10,11 +10,12 @@ import 'package:hetta/features/admin/domain/entities/team_member.dart';
 import 'package:hetta/shared/data/models/category_model.dart';
 import 'package:hetta/shared/data/models/staff_order_model.dart';
 import 'package:hetta/shared/domain/entities/category.dart';
+import 'package:hetta/shared/domain/entities/offer.dart';
 import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/shared/domain/entities/staff_order.dart';
 import 'package:hetta/shared/domain/entities/user_role.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show FileOptions, SupabaseClient;
+    show FileOptions, PostgrestException, SupabaseClient;
 
 abstract interface class AdminRemoteDataSource {
   Future<List<StaffOrder>> getOrders();
@@ -23,7 +24,11 @@ abstract interface class AdminRemoteDataSource {
   Future<List<Category>> getCategories(String languageCode);
   Future<void> saveProduct(ManagedProduct product);
   Future<void> deleteProduct(String productId);
-  Future<String> uploadPicture(Uint8List bytes, {required String extension});
+  Future<String> uploadPicture(
+    Uint8List bytes, {
+    required String extension,
+    String? storeId,
+  });
   Future<List<ManagedOffer>> getOffers({String? storeId});
   Future<List<PromoCode>> getPromos({String? storeId});
   Future<void> savePromo(PromoCode promo);
@@ -146,30 +151,34 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
   );
 
   @override
-  Future<String> uploadPicture(Uint8List bytes, {required String extension}) =>
-      supabaseGuard(() async {
-        final String path =
-            'items/${DateTime.now().millisecondsSinceEpoch}.$extension';
-        await _client.storage
-            .from('catalog')
-            .uploadBinary(
-              path,
-              bytes,
-              fileOptions: FileOptions(
-                contentType: extension == 'png' ? 'image/png' : 'image/jpeg',
-              ),
-            );
-        return _client.storage.from('catalog').getPublicUrl(path);
-      });
+  Future<String> uploadPicture(
+    Uint8List bytes, {
+    required String extension,
+    String? storeId,
+  }) => supabaseGuard(() async {
+    // A restaurant may only write into its own folder (migration 0017).
+    final String folder = storeId == null ? 'items' : 'stores/$storeId';
+    final String path =
+        '$folder/${DateTime.now().millisecondsSinceEpoch}.$extension';
+    await _client.storage
+        .from('catalog')
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(
+            contentType: extension == 'png' ? 'image/png' : 'image/jpeg',
+          ),
+        );
+    return _client.storage.from('catalog').getPublicUrl(path);
+  });
 
   @override
   Future<List<ManagedOffer>> getOffers({String? storeId}) =>
       supabaseGuard(() async {
         var query = _client
             .from('offers')
-            .select(
-              'id,title_en,title_ar,subtitle_en,subtitle_ar,image_url,active,store_id',
-            );
+            // '*': works before and after migration 0017 (featured, theme).
+            .select();
         query = storeId == null
             ? query.isFilter('store_id', null)
             : query.eq('store_id', storeId);
@@ -185,13 +194,16 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
               imageUrl: '${json['image_url'] ?? ''}',
               active: json['active'] == true,
               storeId: json['store_id']?.toString(),
+              featured: json['featured'] == true,
+              theme: OfferTheme.parse(json['theme']),
+              priority: _intOrNull(json['priority']) ?? 0,
             ),
         ];
       });
 
   @override
   Future<void> saveOffer(ManagedOffer offer) => supabaseGuard(() async {
-    await _client.from('offers').upsert({
+    final Map<String, Object?> row = {
       'id': offer.isNew ? newId(offer.titleEn) : offer.id,
       'title_en': offer.titleEn.trim(),
       'title_ar': offer.titleAr.trim(),
@@ -200,7 +212,20 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
       'image_url': offer.imageUrl,
       'active': offer.active,
       'store_id': offer.storeId,
-    });
+    };
+    try {
+      await _client.from('offers').upsert({
+        ...row,
+        'featured': offer.featured,
+        'theme': offer.theme.name,
+        'priority': offer.priority.clamp(0, 100),
+      });
+    } on PostgrestException catch (error) {
+      // PGRST204: a column the database does not have yet (before
+      // migration 0017). Save the offer without its style.
+      if (error.code != 'PGRST204') rethrow;
+      await _client.from('offers').upsert(row);
+    }
   });
 
   @override
@@ -226,6 +251,7 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
               maxUses: _intOrNull(row['max_uses']),
               used: _intOrNull(row['used']) ?? 0,
               active: row['active'] == true,
+              showOnHome: row['show_on_home'] == true,
             ),
         ];
       });
@@ -240,6 +266,8 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
       'expires_at': promo.expiresAt?.toUtc().toIso8601String(),
       'max_uses': promo.maxUses,
       'active': promo.active,
+      // Only Hetta-wide codes can be on the home page.
+      'show_on_home': promo.storeId == null && promo.showOnHome,
     }),
   );
 
@@ -265,7 +293,10 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
 
   @override
   Future<List<TeamMember>> getTeam() => supabaseGuard(() async {
-    final List<dynamic> rows = await _client.rpc<List<dynamic>>('admin_team');
+    final (List<dynamic> rows, String? owner) = await (
+      _client.rpc<List<dynamic>>('admin_team'),
+      _superAdminId(),
+    ).wait;
     return [
       for (final row in rows.cast<Map<String, dynamic>>())
         TeamMember(
@@ -278,9 +309,20 @@ final class AdminSupabaseDataSource implements AdminRemoteDataSource {
           deliveredToday: _intOrNull(row['delivered_today']) ?? 0,
           deliveredTotal: _intOrNull(row['delivered_total']) ?? 0,
           extraFeesInPiasters: _intOrNull(row['extra_fees_piasters']) ?? 0,
+          isSuperAdmin: owner != null && '${row['id']}' == owner,
         ),
     ];
   });
+
+  /// The protected owner (migration 0031); none on an older database.
+  Future<String?> _superAdminId() async {
+    try {
+      final Object? id = await _client.rpc<Object?>('super_admin_id');
+      return id == null ? null : '$id';
+    } on PostgrestException {
+      return null;
+    }
+  }
 
   @override
   Future<List<ActivityEntry>> getActivity() => supabaseGuard(() async {

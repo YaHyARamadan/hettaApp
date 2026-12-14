@@ -1,4 +1,5 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/shared/domain/entities/order_status.dart';
 import 'package:hetta/shared/presentation/order_status_style.dart';
@@ -12,13 +13,11 @@ class OrderStatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = status.color;
+    final Color fill = AppColors.tintFill(status.color);
+    final Color color = AppColors.readableOn(fill, status.color);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: ShapeDecoration(
-        color: color.withValues(alpha: 0.15),
-        shape: const StadiumBorder(),
-      ),
+      decoration: ShapeDecoration(color: fill, shape: const StadiumBorder()),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

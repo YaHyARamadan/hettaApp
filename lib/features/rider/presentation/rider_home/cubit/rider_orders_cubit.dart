@@ -1,67 +1,113 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/features/addresses/domain/usecases/location_usecases.dart';
+import 'package:hetta/features/rider/domain/entities/rider_board.dart';
 import 'package:hetta/features/rider/domain/usecases/rider_usecases.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/shared/domain/entities/staff_order.dart';
 
-/// ViewModel for the rider: open orders and their own, re-read every
-/// [refreshEvery] so new orders appear without pulling.
-final class RiderOrdersCubit extends LoadCubit<List<StaffOrder>> {
+/// ViewModel for the rider: the orders they can take, the ones they asked
+/// a price for and their own, re-read every [refreshEvery] so new orders
+/// appear without pulling. While there is work it also reads where the
+/// rider is (for the distance to each pickup) and, while they carry an
+/// order, shares it with the customer's map.
+final class RiderOrdersCubit extends LoadCubit<RiderBoard> {
   RiderOrdersCubit(
     this._getOrders,
     this._claim,
-    this._pickUp,
-    this._deliver,
+    this._markStep,
     this._reject, [
     this._currentPoint,
     this._shareLocation,
+    this._offerPrice,
+    this._withdrawPrice,
+    this._rateCustomer,
+    this._setPurchase,
   ]) {
     _timer = Timer.periodic(refreshEvery, (_) => load(silent: true));
   }
 
   final GetRiderOrdersUseCase _getOrders;
   final ClaimOrderUseCase _claim;
-  final PickUpOrderUseCase _pickUp;
-  final DeliverOrderUseCase _deliver;
+  final MarkRiderStepUseCase _markStep;
   final RejectOrderUseCase _reject;
   final GetCurrentPointUseCase? _currentPoint;
   final ShareRiderLocationUseCase? _shareLocation;
+  final OfferPriceUseCase? _offerPrice;
+  final WithdrawPriceUseCase? _withdrawPrice;
+  final RateCustomerUseCase? _rateCustomer;
+  final SetPurchaseUseCase? _setPurchase;
   late final Timer _timer;
 
   static const Duration refreshEvery = Duration(seconds: 15);
 
   @override
-  Future<Either<Failure, List<StaffOrder>>> request() async {
+  Future<Either<Failure, RiderBoard>> request() async {
     final result = await _getOrders();
-    final List<StaffOrder> orders = result.getOrElse((_) => const []);
-    if (orders.any((o) => o.assignedToMe && o.status.isActive)) {
-      unawaited(_reportLocation());
+    final List<StaffOrder>? orders = result.toNullable();
+    if (orders == null) return result.map((_) => const RiderBoard());
+    final RiderBoard board = RiderBoard(orders: orders);
+    if (board.available.isEmpty && board.active.isEmpty) return Right(board);
+    final GeoPoint? here = await _here();
+    if (here != null && board.active.isNotEmpty) {
+      unawaited(_shareLocation?.call(here));
     }
-    return result;
+    return Right(RiderBoard(orders: orders, here: here));
   }
 
-  /// While carrying an order, the rider's position goes to the customer's
-  /// map. A missing permission or fix is skipped quietly; it retries on the
-  /// next refresh.
-  Future<void> _reportLocation() async {
+  /// Where the rider is, or null without a permission or a fix (it tries
+  /// again on the next refresh).
+  Future<GeoPoint?> _here() async {
     final GetCurrentPointUseCase? currentPoint = _currentPoint;
-    final ShareRiderLocationUseCase? share = _shareLocation;
-    if (currentPoint == null || share == null) return;
+    if (currentPoint == null) return null;
     final point = await currentPoint();
-    await point.fold((_) async {}, (p) async => share(p));
+    return point.toNullable();
   }
 
-  Future<Failure?> claim(String orderId, {int extraFeeInPiasters = 0}) =>
-      _act(_claim(orderId, extraFeeInPiasters: extraFeeInPiasters));
+  Future<Failure?> claim(String orderId) => _act(_claim(orderId));
 
   Future<Failure?> reject(String orderId) => _act(_reject(orderId));
 
-  Future<Failure?> pickUp(String orderId) => _act(_pickUp(orderId));
+  /// Marks the order's next step: at the restaurant, picked up, at the
+  /// door, delivered. Picking up and delivering need [photo].
+  Future<Failure?> advance(StaffOrder order, {Uint8List? photo}) =>
+      _act(_markStep(order, photo: photo));
 
-  Future<Failure?> deliver(String orderId) => _act(_deliver(orderId));
+  /// Takes [order] for its price plus [extraInPiasters], if the customer
+  /// accepts.
+  Future<Failure?> offerPrice(StaffOrder order, int extraInPiasters) async {
+    final OfferPriceUseCase? offer = _offerPrice;
+    if (offer == null) return null;
+    return _act(offer(order, extraInPiasters));
+  }
+
+  Future<Failure?> withdrawPrice(StaffOrder order) async {
+    final WithdrawPriceUseCase? withdraw = _withdrawPrice;
+    if (withdraw == null) return null;
+    return _act(withdraw(order));
+  }
+
+  Future<Failure?> rateCustomer(StaffOrder order, int stars) async {
+    final RateCustomerUseCase? rate = _rateCustomer;
+    if (rate == null) return null;
+    final result = await rate(order, stars);
+    return result.getLeft().toNullable();
+  }
+
+  /// Records what a private order cost, with the receipt's photo.
+  Future<Failure?> setPurchase(
+    StaffOrder order,
+    int amountInPiasters,
+    Uint8List? receipt,
+  ) async {
+    final SetPurchaseUseCase? set = _setPurchase;
+    if (set == null) return null;
+    return _act(set(order, amountInPiasters, receipt));
+  }
 
   Future<Failure?> _act(Future<Either<Failure, Unit>> action) async {
     final result = await action;

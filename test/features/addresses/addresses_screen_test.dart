@@ -67,7 +67,7 @@ void main() {
       _screen(_FakeAddressRepository(const Right([_home, _work]))),
     );
 
-    expect(find.text('Your Addresses'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Your Addresses')), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Work'), findsOneWidget);
     expect(find.text('Default'), findsOneWidget);

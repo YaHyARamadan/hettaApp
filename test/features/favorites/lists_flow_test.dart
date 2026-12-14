@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hetta/app.dart';
 import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/features/home/presentation/home/widgets/home_notifications_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -51,8 +52,21 @@ void main() {
     expect(find.text('Buy 1 Get 1 Free'), findsOneWidget);
   });
 
-  testWidgets('notifications show their text and how long ago', (tester) async {
-    await openFromProfile(tester, 'Notifications');
+  testWidgets('notifications open from the home bell, not the profile', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(480, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const HettaApp());
+    await _settle(tester);
+    await tester.tap(find.text('Profile').last);
+    await _settle(tester);
+    expect(find.text('Notifications'), findsNothing);
+    await tester.tap(find.text('Home').last);
+    await _settle(tester);
+    await tester.tap(find.byType(HomeNotificationsButton));
+    await _settle(tester);
 
     expect(find.text('Special Offer!'), findsOneWidget);
     expect(find.text('2h ago'), findsOneWidget);
@@ -67,10 +81,11 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const HettaApp());
     await _settle(tester);
-    // "Popular now" is below the fold, so scroll to it first.
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -420));
+    // The burger is on sale and popular; the first card is under "Deals".
+    final Finder burger = find.text('Classic Burger').first;
+    await tester.ensureVisible(burger);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Classic Burger'));
+    await tester.tap(burger);
     await _settle(tester);
 
     // The burger is one of the seeded favorites, so its heart starts filled.

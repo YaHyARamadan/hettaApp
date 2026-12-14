@@ -10,14 +10,17 @@ class AppIconCircle extends StatelessWidget {
     this.size = 48,
     this.iconSize,
     this.backgroundColor = AppColors.primary,
-    this.iconColor = AppColors.onSurface,
+    this.iconColor,
   });
 
   final IconData icon;
   final double size;
   final double? iconSize;
   final Color backgroundColor;
-  final Color iconColor;
+
+  /// Dark ink by default, made lighter when [backgroundColor] is dark (a
+  /// tint at night), so the icon always shows.
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -25,6 +28,12 @@ class AppIconCircle extends StatelessWidget {
     height: size,
     decoration: BoxDecoration(color: backgroundColor, shape: BoxShape.circle),
     alignment: Alignment.center,
-    child: Icon(icon, size: iconSize ?? size * 0.5, color: iconColor),
+    child: Icon(
+      icon,
+      size: iconSize ?? size * 0.5,
+      color:
+          iconColor ??
+          AppColors.readableOn(backgroundColor, AppColors.onPrimary),
+    ),
   );
 }

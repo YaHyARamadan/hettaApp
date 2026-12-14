@@ -9,15 +9,25 @@ import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeProductCard extends StatelessWidget {
-  const HomeProductCard({super.key, required this.product});
+  const HomeProductCard({
+    super.key,
+    required this.product,
+    this.flyToPage = true,
+  });
 
   final Product product;
+
+  /// Fly the picture into the product page. Only one card per product on
+  /// a page may do it (a product can be both popular and on sale).
+  final bool flyToPage;
 
   @override
   Widget build(BuildContext context) => AppProductCard(
     name: product.name,
     priceInPiasters: product.priceInPiasters,
     imageUrl: product.imageUrl,
+    originalPriceInPiasters: product.originalPriceInPiasters,
+    heroTag: flyToPage ? 'product-${product.id}' : null,
     addLabel: AppLocalizations.of(context).homeAddToCartLabel,
     onTap: () => context.pushNamed(
       RouteNames.product,

@@ -1,4 +1,5 @@
 import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_radii.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/shared/domain/entities/product_option.dart';
@@ -23,28 +24,33 @@ class SizeOption extends StatelessWidget {
       selected: selected,
       inMutuallyExclusiveGroup: true,
       child: Material(
-        color: selected ? AppColors.primary : AppColors.surfaceCream,
-        borderRadius: BorderRadius.circular(16),
+        color: selected ? AppColors.primary : AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadii.cardAll,
+          side: BorderSide(
+            color: selected ? AppColors.primary : AppColors.line,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
+            constraints: const BoxConstraints(minHeight: 48),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   option.name,
                   style: AppTextStyles.body.copyWith(
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                    color: AppColors.onSurface,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: selected ? AppColors.onPrimary : AppColors.onSurface,
                   ),
                 ),
                 if (option.priceDeltaInPiasters > 0)
                   Text(
                     '+ ${Formatters.formatPiasters(option.priceDeltaInPiasters, lang)}',
                     style: AppTextStyles.caption.copyWith(
-                      color: AppColors.onSurface.withValues(alpha: 0.6),
+                      color: selected ? AppColors.onPrimary : AppColors.ink500,
                     ),
                   ),
               ],

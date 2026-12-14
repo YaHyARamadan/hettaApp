@@ -21,7 +21,7 @@ class DeliveryTimeCard extends StatelessWidget {
     return AppSurfaceCard(
       child: Row(
         children: [
-          const Icon(AppIcons.timer, color: AppColors.onSurface),
+          Icon(AppIcons.timer, color: AppColors.onSurface),
           const SizedBox(width: 12),
           Expanded(
             child: Text(

@@ -25,6 +25,8 @@ final class AddressMockDataSource implements AddressRemoteDataSource {
         street: isArabic ? '123 شارع مين' : '123 Main Street',
         city: city,
         isDefault: _defaultId == 'home',
+        latitude: 31.2001,
+        longitude: 29.9187,
       ),
       AddressModel(
         id: 'work',
@@ -33,6 +35,8 @@ final class AddressMockDataSource implements AddressRemoteDataSource {
         street: isArabic ? '45 شارع البيزنس' : '45 Business Ave',
         city: city,
         isDefault: _defaultId == 'work',
+        latitude: 31.2156,
+        longitude: 29.9553,
       ),
       AddressModel(
         id: 'grandma',
@@ -71,6 +75,8 @@ final class AddressMockDataSource implements AddressRemoteDataSource {
       street: address.street,
       city: address.city,
       isDefault: false,
+      latitude: address.latitude,
+      longitude: address.longitude,
     );
     _added.add(created);
     return created;

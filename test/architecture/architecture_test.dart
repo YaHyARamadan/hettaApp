@@ -88,7 +88,7 @@ void main() {
   test('every screen file stays short', () {
     final long = [
       for (final File f in files)
-        if (f.path.endsWith('_screen.dart') && f.readAsLinesSync().length > 140)
+        if (f.path.endsWith('_screen.dart') && f.readAsLinesSync().length > 80)
           '${norm(f.path)}: ${f.readAsLinesSync().length} lines',
     ];
     expect(long, isEmpty, reason: long.join('\n'));
@@ -107,6 +107,22 @@ void main() {
           norm(f.path),
     ];
     expect(privateWidgets, isEmpty, reason: privateWidgets.join('\n'));
+  });
+
+  test('one widget per file', () {
+    final crowded = [
+      for (final File f in [
+        ...files,
+        ...Directory('lib/core/widgets').listSync().whereType<File>(),
+      ])
+        if (RegExp(
+              r'^class \w+ extends (StatelessWidget|StatefulWidget)',
+              multiLine: true,
+            ).allMatches(f.readAsStringSync()).length >
+            1)
+          norm(f.path),
+    ];
+    expect(crowded, isEmpty, reason: crowded.join('\n'));
   });
 
   test('no mock or fake data ships in lib', () {

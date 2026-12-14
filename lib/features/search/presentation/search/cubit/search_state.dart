@@ -1,3 +1,4 @@
+import 'package:hetta/features/search/domain/entities/search_sort.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/shared/domain/entities/product.dart';
@@ -12,6 +13,7 @@ final class SearchState extends Equatable {
     this.resultsStatus = SearchResultsStatus.loading,
     this.results = const [],
     this.failure,
+    this.sort = SearchSort.relevance,
   });
 
   final String query;
@@ -20,6 +22,7 @@ final class SearchState extends Equatable {
   final SearchResultsStatus resultsStatus;
   final List<Product> results;
   final Failure? failure;
+  final SearchSort sort;
 
   SearchState copyWith({
     String? query,
@@ -28,6 +31,7 @@ final class SearchState extends Equatable {
     SearchResultsStatus? resultsStatus,
     List<Product>? results,
     Failure? failure,
+    SearchSort? sort,
   }) => SearchState(
     query: query ?? this.query,
     recentSearches: recentSearches ?? this.recentSearches,
@@ -35,6 +39,7 @@ final class SearchState extends Equatable {
     resultsStatus: resultsStatus ?? this.resultsStatus,
     results: results ?? this.results,
     failure: failure,
+    sort: sort ?? this.sort,
   );
 
   @override
@@ -45,5 +50,6 @@ final class SearchState extends Equatable {
     resultsStatus,
     results,
     failure,
+    sort,
   ];
 }

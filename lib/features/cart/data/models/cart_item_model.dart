@@ -18,6 +18,7 @@ abstract final class CartItemModel {
     'size': item.size == null ? null : _optionToJson(item.size!),
     'addOns': [for (final addOn in item.addOns) _optionToJson(addOn)],
     'quantity': item.quantity,
+    if (item.note.isNotEmpty) 'note': item.note,
   };
 
   static CartItem fromJson(Map<String, dynamic> json) {
@@ -42,6 +43,7 @@ abstract final class CartItemModel {
           if (addOn is Map) _optionFromJson(Map<String, dynamic>.from(addOn)),
       ],
       quantity: json['quantity'] as int? ?? 1,
+      note: '${json['note'] ?? ''}',
     );
   }
 

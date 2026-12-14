@@ -46,7 +46,7 @@ class ManagedOfferTile extends StatelessWidget {
                   Text(
                     ar ? offer.subtitleAr : offer.subtitleEn,
                     style: AppTextStyles.caption.copyWith(
-                      color: AppColors.onSurface.withValues(alpha: 0.6),
+                      color: AppColors.ink500,
                     ),
                   ),
                 ],

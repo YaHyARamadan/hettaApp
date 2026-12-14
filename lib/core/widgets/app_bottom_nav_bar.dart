@@ -1,3 +1,6 @@
+import 'package:flutter/services.dart';
+import 'package:hetta/core/theme/app_radii.dart';
+import 'package:hetta/core/theme/app_shadows.dart';
 import 'package:hetta/core/widgets/app_nav_item_content.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/widgets/app_pressable.dart';
@@ -23,19 +26,16 @@ class AppBottomNavBar extends StatelessWidget {
   final ValueChanged<int> onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    // Fill the rounded corners too, so the transparent page underneath cannot
-    // show through as black artifacts on the navigation bar edges.
-    color: AppColors.surfaceCream,
-    child: Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: AppColors.surfaceCream,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
-      child: SafeArea(
-        top: false,
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.surface,
+      border: Border(top: BorderSide(color: AppColors.line)),
+      boxShadow: AppShadows.lifted,
+    ),
+    child: SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
         child: Row(
           children: [
             for (int index = 0; index < items.length; index++)
@@ -46,31 +46,19 @@ class AppBottomNavBar extends StatelessWidget {
                   label: items[index].label,
                   child: AppPressable(
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(24),
-                      onTap: () => onTap(index),
+                      borderRadius: AppRadii.cardAll,
+                      onTap: () {
+                        if (selectedIndex != index) {
+                          HapticFeedback.selectionClick();
+                        }
+                        onTap(index);
+                      },
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 5),
-                        child: selectedIndex == index
-                            ? Container(
-                                constraints: const BoxConstraints(
-                                  minHeight: 50,
-                                ),
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary,
-                                  borderRadius: BorderRadius.circular(24),
-                                ),
-                                child: AppNavItemContent(
-                                  item: items[index],
-                                  selected: true,
-                                ),
-                              )
-                            : AppNavItemContent(
-                                item: items[index],
-                                selected: false,
-                              ),
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: AppNavItemContent(
+                          item: items[index],
+                          selected: selectedIndex == index,
+                        ),
                       ),
                     ),
                   ),

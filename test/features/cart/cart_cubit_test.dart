@@ -2,6 +2,7 @@ import 'package:hetta/features/cart/domain/entities/promo.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
+import 'package:hetta/features/cart/data/models/cart_item_model.dart';
 import 'package:hetta/features/cart/domain/entities/cart_item.dart';
 import 'package:hetta/features/cart/domain/entities/pricing.dart';
 import 'package:hetta/features/cart/domain/repositories/cart_repository.dart';
@@ -171,5 +172,27 @@ void main() {
     await cubit.add(_cola);
     expect(cubit.state.pricing.isLoaded, isFalse);
     expect(cubit.state.summary.deliveryFeeInPiasters, 0);
+  });
+
+  test('a note makes its own line and is kept with the cart', () async {
+    await cubit.add(_burger);
+    await cubit.add(_burger, note: '  no onions ');
+    await cubit.add(_burger, note: 'no onions');
+
+    expect(cubit.state.items, hasLength(2));
+    expect(cubit.state.items.last.note, 'no onions');
+    expect(cubit.state.items.last.quantity, 2);
+    expect(repository.stored.last.note, 'no onions');
+  });
+
+  test('a saved note survives the trip to the device and back', () {
+    const CartItem item = CartItem(
+      product: _burger,
+      quantity: 1,
+      note: 'extra sauce',
+    );
+    final CartItem back = CartItemModel.fromJson(CartItemModel.toJson(item));
+    expect(back.note, 'extra sauce');
+    expect(back.key, item.key);
   });
 }

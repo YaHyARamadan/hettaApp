@@ -8,6 +8,12 @@ abstract interface class OrderTrackingRepository {
     required String languageCode,
   });
 
+  /// Accepts or declines a new total the rider asked for.
+  Future<Either<Failure, Unit>> respondToPrice(
+    String changeId, {
+    required bool accept,
+  });
+
   /// Accepts or declines the extra fee the rider asked for.
   Future<Either<Failure, Unit>> respondToFee(
     String orderId, {

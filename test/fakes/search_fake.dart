@@ -1,3 +1,4 @@
+import 'package:hetta/features/search/domain/entities/search_sort.dart';
 import 'package:hetta/shared/data/models/product_model.dart';
 import 'package:hetta/features/search/data/datasources/search_remote_datasource.dart';
 
@@ -27,6 +28,7 @@ final class SearchMockDataSource implements SearchRemoteDataSource {
   Future<List<ProductModel>> searchProducts({
     required String query,
     required String languageCode,
+    SearchSort sort = SearchSort.relevance,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 400));
     final bool isArabic = _isArabic(languageCode);

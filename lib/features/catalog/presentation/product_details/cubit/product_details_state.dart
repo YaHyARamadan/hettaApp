@@ -29,12 +29,16 @@ final class ProductDetailsLoaded extends ProductDetailsState {
     required this.selectedSizeId,
     this.selectedAddOnIds = const {},
     this.quantity = 1,
+    this.note = '',
   });
 
   final ProductDetails details;
   final String? selectedSizeId;
   final Set<String> selectedAddOnIds;
   final int quantity;
+
+  /// The customer's note for this product ("no onions").
+  final String note;
 
   ProductOption? get selectedSize =>
       details.sizes.where((s) => s.id == selectedSizeId).firstOrNull;
@@ -55,11 +59,13 @@ final class ProductDetailsLoaded extends ProductDetailsState {
     String? selectedSizeId,
     Set<String>? selectedAddOnIds,
     int? quantity,
+    String? note,
   }) => ProductDetailsLoaded(
     details: details,
     selectedSizeId: selectedSizeId ?? this.selectedSizeId,
     selectedAddOnIds: selectedAddOnIds ?? this.selectedAddOnIds,
     quantity: quantity ?? this.quantity,
+    note: note ?? this.note,
   );
 
   @override
@@ -68,5 +74,6 @@ final class ProductDetailsLoaded extends ProductDetailsState {
     selectedSizeId,
     selectedAddOnIds,
     quantity,
+    note,
   ];
 }

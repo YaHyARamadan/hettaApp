@@ -1,4 +1,6 @@
 import 'package:get_it/get_it.dart';
+import 'package:hetta/features/addresses/domain/usecases/get_addresses_usecase.dart';
+import 'package:hetta/features/catalog/domain/usecases/get_store_page_usecase.dart';
 import 'package:hetta/features/catalog/presentation/store/cubit/store_cubit.dart';
 import 'package:hetta/features/places/places.dart';
 import 'package:hetta/features/catalog/data/datasources/catalog_remote_datasource.dart';
@@ -20,7 +22,7 @@ void registerCatalogFeature(GetIt getIt, {required SupabaseClient supabase}) {
       () => CatalogRepositoryImpl(getIt<CatalogRemoteDataSource>()),
     )
     ..registerLazySingleton(
-      () => GetCategoriesUseCase(getIt<CatalogRepository>()),
+      () => GetCategoryShelvesUseCase(getIt<CatalogRepository>()),
     )
     ..registerLazySingleton(
       () => GetCategoryProductsUseCase(getIt<CatalogRepository>()),
@@ -31,7 +33,7 @@ void registerCatalogFeature(GetIt getIt, {required SupabaseClient supabase}) {
     // param1: languageCode.
     ..registerFactoryParam<CategoriesCubit, String, void>(
       (languageCode, _) => CategoriesCubit(
-        getIt<GetCategoriesUseCase>(),
+        getIt<GetCategoryShelvesUseCase>(),
         languageCode: languageCode,
       ),
     )
@@ -46,12 +48,15 @@ void registerCatalogFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerFactory(
       () => ProductDetailsCubit(getIt<GetProductDetailsUseCase>()),
     )
-    ..registerFactoryParam<StoreCubit, String, String>(
-      (storeId, languageCode) => StoreCubit(
+    ..registerLazySingleton(
+      () => GetStorePageUseCase(
         getIt<GetPlaceUseCase>(),
         getIt<CatalogRepository>(),
-        storeId,
-        languageCode,
+        getIt<GetAddressesUseCase>(),
       ),
+    )
+    ..registerFactoryParam<StoreCubit, String, String>(
+      (storeId, languageCode) =>
+          StoreCubit(getIt<GetStorePageUseCase>(), storeId, languageCode),
     );
 }

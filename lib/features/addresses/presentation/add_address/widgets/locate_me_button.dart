@@ -28,7 +28,7 @@ class LocateMeButton extends StatelessWidget {
                     Localizations.localeOf(context).languageCode,
                   ),
             icon: state.isLocating
-                ? const SizedBox(
+                ? SizedBox(
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(

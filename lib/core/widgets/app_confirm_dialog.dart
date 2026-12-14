@@ -1,11 +1,11 @@
-import 'package:hetta/core/l10n/app_localizations.dart';
-import 'package:hetta/core/theme/app_colors.dart';
-import 'package:hetta/core/theme/app_text_styles.dart';
-import 'package:hetta/core/widgets/app_icon_circle.dart';
+import 'package:flutter/services.dart';
+import 'package:hetta/core/widgets/app_confirm_card.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A cream confirmation dialog with Cancel and a confirm button, for actions
-/// that are hard to undo. Set [destructive] for the red confirm button.
+/// A confirmation for actions that are hard to undo: it rises and scales in
+/// over a dimmed page, with the icon in a softly pulsing ring, the question,
+/// and two full-width buttons (the confirm one on top, in the thumb's way).
+/// Set [destructive] for the red confirm button.
 abstract final class AppConfirmDialog {
   /// Shows the dialog and returns true when the user confirmed it.
   static Future<bool> show(
@@ -16,68 +16,34 @@ abstract final class AppConfirmDialog {
     IconData? icon,
     bool destructive = false,
   }) async {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final bool? confirmed = await showDialog<bool>(
+    HapticFeedback.lightImpact();
+    final bool? confirmed = await showGeneralDialog<bool>(
       context: context,
-      builder: (BuildContext context) => AlertDialog(
-        backgroundColor: AppColors.surfaceCream,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        icon: icon == null
-            ? null
-            : AppIconCircle(
-                icon: icon,
-                size: 64,
-                backgroundColor: destructive
-                    ? AppColors.error
-                    : AppColors.primary,
-                iconColor: destructive
-                    ? AppColors.onError
-                    : AppColors.onSurface,
-              ),
-        title: Text(
-          title,
-          textAlign: TextAlign.center,
-          style: AppTextStyles.title.copyWith(
-            fontWeight: FontWeight.w700,
-            color: AppColors.onSurface,
-          ),
-        ),
-        content: Text(
-          message,
-          textAlign: TextAlign.center,
-          style: AppTextStyles.body.copyWith(
-            color: AppColors.onSurface.withValues(alpha: 0.8),
-          ),
-        ),
-        actionsAlignment: MainAxisAlignment.center,
-        actionsOverflowButtonSpacing: 8,
-        actions: [
-          OutlinedButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.onSurface,
-              minimumSize: const Size(112, 48),
-              shape: const StadiumBorder(),
-              side: const BorderSide(color: AppColors.onSurface, width: 1.5),
-            ),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: FilledButton.styleFrom(
-              backgroundColor: destructive
-                  ? AppColors.error
-                  : AppColors.primary,
-              foregroundColor: destructive
-                  ? AppColors.onError
-                  : AppColors.onSurface,
-              minimumSize: const Size(112, 48),
-              shape: const StadiumBorder(),
-            ),
-            child: Text(confirmLabel),
-          ),
-        ],
+      barrierDismissible: true,
+      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      barrierColor: const Color(0x8A0B0D12),
+      transitionDuration: const Duration(milliseconds: 280),
+      pageBuilder: (context, _, _) => AppConfirmCard(
+        title: title,
+        message: message,
+        confirmLabel: confirmLabel,
+        icon: icon,
+        destructive: destructive,
       ),
+      transitionBuilder: (context, animation, _, child) {
+        final CurvedAnimation curve = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutBack,
+          reverseCurve: Curves.easeInCubic,
+        );
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.9, end: 1).animate(curve),
+            child: child,
+          ),
+        );
+      },
     );
     return confirmed ?? false;
   }

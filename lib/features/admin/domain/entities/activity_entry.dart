@@ -16,7 +16,7 @@ final class ActivityEntry extends Equatable {
   final String actorRole;
 
   /// placed, status, claimed, released, fee_proposed, fee_accepted,
-  /// fee_declined.
+  /// fee_declined, admin_cancel (the detail is the reason).
   final String kind;
   final String detail;
   final DateTime at;

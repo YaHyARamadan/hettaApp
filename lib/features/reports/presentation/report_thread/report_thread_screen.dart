@@ -1,5 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/auth/auth_session.dart';
 import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/theme/staff_look.dart';
+import 'package:hetta/core/widgets/app_role_scope.dart';
 import 'package:hetta/features/reports/domain/entities/report.dart';
 import 'package:hetta/features/reports/presentation/report_thread/cubit/report_thread_cubit.dart';
 import 'package:hetta/features/reports/presentation/report_thread/widgets/report_thread_view.dart';
@@ -13,9 +16,20 @@ class ReportThreadScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) =>
-        getIt<ReportThreadCubit>()
-          ..open(reportId, report?.status ?? ReportStatus.open),
-    child: ReportThreadView(subject: report?.subject ?? '#$reportId'),
+    create: (_) => getIt<ReportThreadCubit>()
+      ..open(
+        reportId,
+        report?.status ?? ReportStatus.open,
+        decided: report?.decided ?? false,
+        creditGivenInPiasters: report?.creditGivenInPiasters ?? 0,
+        codeGiven: report?.codeGiven ?? '',
+      ),
+    child: AppRoleScope(
+      look: StaffLook.of(getIt<AuthSession>().role),
+      child: ReportThreadView(
+        subject: report?.subject ?? '#$reportId',
+        report: report,
+      ),
+    ),
   );
 }

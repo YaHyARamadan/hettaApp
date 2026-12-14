@@ -34,7 +34,7 @@ class PaymentMethodList extends StatelessWidget {
             selected: method.id == selectedMethodId,
             onTap: () => onSelect(method.id),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
         ],
         if (onAddCard case final VoidCallback addCard)
           PaymentMethodTile(
@@ -52,6 +52,8 @@ class PaymentMethodList extends StatelessWidget {
         PaymentMethodType.cash => l10n.paymentCashTitle,
         PaymentMethodType.card => l10n.paymentCardTitle,
         PaymentMethodType.wallet => l10n.paymentWalletTitle,
+        PaymentMethodType.instapay => l10n.paymentInstapayTitle,
+        PaymentMethodType.vodafoneCash => l10n.paymentVodafoneTitle,
       };
 
   static String _subtitle(AppLocalizations l10n, PaymentMethodType type) =>
@@ -59,5 +61,7 @@ class PaymentMethodList extends StatelessWidget {
         PaymentMethodType.cash => l10n.paymentCashSubtitle,
         PaymentMethodType.card => l10n.paymentCardSubtitle,
         PaymentMethodType.wallet => l10n.paymentWalletSubtitle,
+        PaymentMethodType.instapay => l10n.paymentInstapaySubtitle,
+        PaymentMethodType.vodafoneCash => l10n.paymentVodafoneSubtitle,
       };
 }

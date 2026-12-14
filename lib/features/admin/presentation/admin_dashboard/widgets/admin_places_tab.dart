@@ -1,3 +1,4 @@
+import 'package:hetta/core/auth/auth_session.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/errors/failure_message.dart';
@@ -9,6 +10,7 @@ import 'package:hetta/core/widgets/app_empty_view.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/core/widgets/app_swipe_to_delete.dart';
+import 'package:hetta/features/admin/domain/usecases/admin_catalog_usecases.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/place_editor_sheet.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/staff_list_skeleton.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/store_owner_sheet.dart';
@@ -18,6 +20,14 @@ import 'package:material_ui/material_ui.dart';
 /// Partner places: add with their map location, edit, swipe to delete.
 class AdminPlacesTab extends StatelessWidget {
   const AdminPlacesTab({super.key});
+
+  /// Pictures go to the place's own folder; a new place's to the shared one.
+  static PlacePictureUpload _uploader(String? placeId) =>
+      (bytes, extension) => getIt<UploadCatalogPictureUseCase>()(
+        bytes,
+        extension: extension,
+        storeId: placeId,
+      );
 
   @override
   Widget build(BuildContext context) => BlocProvider(
@@ -31,7 +41,8 @@ class AdminPlacesTab extends StatelessWidget {
           backgroundColor: Colors.transparent,
           floatingActionButton: FloatingActionButton.extended(
             heroTag: 'add-place',
-            onPressed: () => PlaceEditorSheet.show(context),
+            onPressed: () =>
+                PlaceEditorSheet.show(context, upload: _uploader(null)),
             icon: const Icon(AppIcons.add),
             label: Text(l10n.placesAdd),
           ),
@@ -86,17 +97,24 @@ class AdminPlacesTab extends StatelessWidget {
                                       onTap: () => PlaceEditorSheet.show(
                                         context,
                                         place: place,
+                                        upload: _uploader(place.id),
                                       ),
-                                      trailing: IconButton(
-                                        tooltip: l10n.storeCreateOwner,
-                                        icon: const Icon(
-                                          Icons.person_add_alt_1,
-                                        ),
-                                        onPressed: () => StoreOwnerSheet.show(
-                                          context,
-                                          storeId: place.id,
-                                        ),
-                                      ),
+                                      // Store owner accounts are the main
+                                      // admin's, not a company manager's.
+                                      trailing:
+                                          getIt<AuthSession>().role == 'manager'
+                                          ? null
+                                          : IconButton(
+                                              tooltip: l10n.storeCreateOwner,
+                                              icon: const Icon(
+                                                Icons.person_add_alt_1,
+                                              ),
+                                              onPressed: () =>
+                                                  StoreOwnerSheet.show(
+                                                    context,
+                                                    storeId: place.id,
+                                                  ),
+                                            ),
                                     ),
                                   ),
                                 ),

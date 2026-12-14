@@ -19,14 +19,14 @@ class HomeLocationChip extends StatelessWidget {
       button: true,
       label: l10n.homeLocationLabel,
       child: InkWell(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(14),
         onTap: () => context.pushNamed(RouteNames.addresses),
         child: Container(
           constraints: const BoxConstraints(maxWidth: 170),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
             color: AppColors.surfaceCream.withValues(alpha: 0.9),
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

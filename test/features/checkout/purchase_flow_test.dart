@@ -26,10 +26,11 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const HettaApp());
     await _settle(tester);
-    // "Popular now" is below the fold, so it isn't built until scrolled to.
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -420));
+    // The burger is on sale and popular; the first card is under "Deals".
+    final Finder burger = find.text('Classic Burger').first;
+    await tester.ensureVisible(burger);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Classic Burger'));
+    await tester.tap(burger);
     await _settle(tester);
   }
 
@@ -38,18 +39,36 @@ void main() {
   ) async {
     await openBurger(tester);
 
-    expect(find.text('Add to Cart • EGP 120'), findsOneWidget);
+    expect(find.text('Add to Cart · EGP 120'), findsOneWidget);
 
     await tester.tap(find.text('Large'));
     await tester.pumpAndSettle();
-    expect(find.text('Add to Cart • EGP 140'), findsOneWidget);
+    expect(find.text('Add to Cart · EGP 140'), findsOneWidget);
 
     // The add-ons are below the fold of the product page.
     await tester.drag(find.byType(ListView), const Offset(0, -300));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Extra Cheese'));
     await tester.pumpAndSettle();
-    expect(find.text('Add to Cart • EGP 155'), findsOneWidget);
+    expect(find.text('Add to Cart · EGP 155'), findsOneWidget);
+  });
+
+  testWidgets('a note on the product goes with it to the cart', (tester) async {
+    await openBurger(tester);
+    final Finder note = find.byType(TextField);
+    await tester.ensureVisible(note);
+    await tester.pumpAndSettle();
+    await tester.enterText(note, 'No onions');
+    await tester.pump();
+    await tester.tap(find.textContaining('Add to Cart'));
+    await _settle(tester);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 2000));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('View Cart').first);
+    await _settle(tester);
+    expect(find.text('Classic Burger'), findsOneWidget);
+    expect(find.text('No onions'), findsOneWidget);
   });
 
   testWidgets('add to cart, check out and reach the confirmation', (

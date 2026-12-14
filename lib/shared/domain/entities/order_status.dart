@@ -6,14 +6,6 @@ enum OrderStatus {
   delivered,
   cancelled;
 
-  /// The step of the tracking timeline this status falls on: preparing,
-  /// on the way, delivered.
-  int get trackingStep => switch (this) {
-    OrderStatus.pending || OrderStatus.preparing || OrderStatus.cancelled => 0,
-    OrderStatus.onTheWay => 1,
-    OrderStatus.delivered => 2,
-  };
-
   /// The customer can cancel until the order is on its way.
   bool get canCancel =>
       this == OrderStatus.pending || this == OrderStatus.preparing;

@@ -4,7 +4,9 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
 import 'package:hetta/features/reports/data/datasources/reports_remote_datasource.dart';
+import 'package:hetta/features/reports/domain/entities/money_decision.dart';
 import 'package:hetta/features/reports/domain/entities/report.dart';
+import 'package:hetta/features/reports/domain/entities/report_photo.dart';
 import 'package:hetta/features/reports/domain/repositories/reports_repository.dart';
 
 final class ReportsRepositoryImpl implements ReportsRepository {
@@ -48,4 +50,39 @@ final class ReportsRepositoryImpl implements ReportsRepository {
     await _source.setStatus(reportId, status);
     return unit;
   });
+
+  @override
+  Future<Either<Failure, String>> openOrderProblem({
+    required String orderId,
+    required String body,
+    ReportPhoto? photo,
+  }) => guardRequest(() => _source.openOrderProblem(orderId, body, photo));
+
+  @override
+  Future<Either<Failure, Unit>> giveCredit(
+    String reportId, {
+    required int amountInPiasters,
+  }) => guardRequest(() async {
+    await _source.giveCredit(reportId, amountInPiasters);
+    return unit;
+  });
+
+  @override
+  Future<Either<Failure, String>> sendCode(
+    String reportId, {
+    required int percentOff,
+  }) => guardRequest(() => _source.sendCode(reportId, percentOff));
+
+  @override
+  Future<Either<Failure, Unit>> decide(
+    String reportId,
+    MoneyDecision decision,
+  ) => guardRequest(() async {
+    await _source.decide(reportId, decision);
+    return unit;
+  });
+
+  @override
+  Future<Either<Failure, String>> evidence(String reportId) =>
+      guardRequest(() => _source.evidence(reportId));
 }

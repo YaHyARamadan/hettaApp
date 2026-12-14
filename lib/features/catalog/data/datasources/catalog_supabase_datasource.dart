@@ -12,6 +12,8 @@ final class CatalogSupabaseDataSource implements CatalogRemoteDataSource {
 
   final SupabaseClient _client;
 
+  static const int _ownProductsLimit = 300;
+
   @override
   Future<List<CategoryModel>> getCategories({required String languageCode}) =>
       supabaseGuard(() async {
@@ -29,18 +31,30 @@ final class CatalogSupabaseDataSource implements CatalogRemoteDataSource {
     required String categoryId,
     required String languageCode,
   }) => supabaseGuard(() async {
-    final rows = await _client
+    final bool ofStore = categoryId.startsWith('store:');
+    var query = _client
         .from('products')
-        .select(SupabaseColumns.product(languageCode))
-        .eq(
-          categoryId.startsWith('store:') ? 'store_id' : 'category_id',
-          categoryId.startsWith('store:')
-              ? categoryId.substring(6)
-              : categoryId,
-        )
-        .order('sort', ascending: true);
+        .select(SupabaseColumns.product(languageCode));
+    // A category lists Hetta's own products; a restaurant's products show
+    // on its page (`store:<id>`) only.
+    query = ofStore
+        ? query.eq('store_id', categoryId.substring(6))
+        : query.eq('category_id', categoryId).isFilter('store_id', null);
+    final rows = await query.order('sort', ascending: true);
     return rows.map(ProductModel.fromJson).toList();
   });
+
+  @override
+  Future<List<ProductModel>> getOwnProducts({required String languageCode}) =>
+      supabaseGuard(() async {
+        final rows = await _client
+            .from('products')
+            .select(SupabaseColumns.product(languageCode))
+            .isFilter('store_id', null)
+            .order('sort', ascending: true)
+            .limit(_ownProductsLimit);
+        return rows.map(ProductModel.fromJson).toList();
+      });
 
   @override
   Future<ProductDetailsModel> getProductDetails({
@@ -53,7 +67,9 @@ final class CatalogSupabaseDataSource implements CatalogRemoteDataSource {
           '${SupabaseColumns.product(languageCode)},'
           'product_options(id,kind,sort,'
           '${SupabaseColumns.localized('name', languageCode)},'
-          'price_delta_piasters)',
+          'price_delta_piasters),'
+          'store:partner_places(id,'
+          '${SupabaseColumns.localized('name', languageCode)},logo_url)',
         )
         .eq('id', productId)
         .maybeSingle();
@@ -72,10 +88,12 @@ final class CatalogSupabaseDataSource implements CatalogRemoteDataSource {
       for (final option in options)
         if (option['kind'] == kind) ProductOptionModel.fromJson(option),
     ];
+    final Object? store = row['store'];
     return ProductDetailsModel(
       product: ProductModel.fromJson(row),
       sizes: ofKind('size'),
       addOns: ofKind('addon'),
+      store: store is Map ? Map<String, dynamic>.from(store) : null,
     );
   });
 }

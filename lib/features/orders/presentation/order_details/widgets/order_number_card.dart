@@ -23,7 +23,7 @@ class OrderNumberCard extends StatelessWidget {
     return AppSurfaceCard(
       child: Row(
         children: [
-          const Icon(AppIcons.receipt, color: AppColors.onSurface),
+          Icon(AppIcons.receipt, color: AppColors.onSurface),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -41,7 +41,7 @@ class OrderNumberCard extends StatelessWidget {
                     Formatters.formatDateTime(createdAt),
                   ),
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                    color: AppColors.ink500,
                   ),
                 ),
               ],

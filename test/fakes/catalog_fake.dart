@@ -35,6 +35,17 @@ final class CatalogMockDataSource implements CatalogRemoteDataSource {
   }
 
   @override
+  Future<List<ProductModel>> getOwnProducts({
+    required String languageCode,
+  }) async {
+    await Future<void>.delayed(delay);
+    return [
+      for (final ProductModel product in MockCatalog.products(languageCode))
+        if (product.storeId == null) product,
+    ];
+  }
+
+  @override
   Future<ProductDetailsModel> getProductDetails({
     required String productId,
     required String languageCode,

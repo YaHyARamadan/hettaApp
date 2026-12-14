@@ -1,10 +1,12 @@
 import 'package:flutter_map/flutter_map.dart';
-import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/rider_glide_layer.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/widgets/tracking_map_status_chip.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_map_marker.dart';
 import 'package:hetta/core/widgets/app_map_tiles.dart';
+import 'package:hetta/features/directions/domain/entities/road_route.dart';
 import 'package:hetta/features/orders/domain/entities/tracking_map.dart';
 import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:latlong2/latlong.dart';
@@ -13,9 +15,12 @@ import 'package:material_ui/material_ui.dart';
 /// A live map of the order: your door, the shop you chose and the rider.
 /// The screen re-reads the order every few seconds, so the rider's pin moves.
 class TrackingMapCard extends StatelessWidget {
-  const TrackingMapCard({super.key, required this.map});
+  const TrackingMapCard({super.key, required this.map, this.route});
 
   final TrackingMap map;
+
+  /// The road to follow, drawn under the pins; null while it loads.
+  final RoadRoute? route;
 
   static LatLng _ll(GeoPoint p) => LatLng(p.latitude, p.longitude);
 
@@ -44,19 +49,34 @@ class TrackingMapCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(14),
       child: SizedBox(
         height: 220,
         child: Stack(
           children: [
             FlutterMap(
-              // A new key when the points change, so the camera refits.
-              key: ValueKey(map),
+              // A new key only when the fixed points change, so the camera
+              // refits for a new trip but the moving rider never resets it.
+              key: ValueKey((map.destination, map.pickup)),
               options: _options(),
               children: [
                 const AppMapTiles(),
+                if (route case final RoadRoute r when r.path.length > 1)
+                  PolylineLayer(
+                    polylines: [
+                      Polyline(
+                        points: [for (final p in r.path) _ll(p)],
+                        strokeWidth: 6,
+                        color: AppColors.ink700,
+                        borderStrokeWidth: 2,
+                        borderColor: AppColors.primary,
+                        pattern: r.followsRoads
+                            ? const StrokePattern.solid()
+                            : StrokePattern.dashed(segments: const [12, 8]),
+                      ),
+                    ],
+                  ),
                 MarkerLayer(
                   markers: [
                     if (map.destination case final GeoPoint p)
@@ -76,42 +96,18 @@ class TrackingMapCard extends StatelessWidget {
                           color: AppColors.accent,
                         ),
                       ),
-                    if (map.rider case final GeoPoint p)
-                      Marker(
-                        point: _ll(p),
-                        width: 44,
-                        height: 44,
-                        child: const AppMapMarker(
-                          icon: AppIcons.delivery,
-                          color: AppColors.success,
-                        ),
-                      ),
                   ],
                 ),
+                if (map.rider case final GeoPoint p)
+                  RiderGlideLayer(point: _ll(p)),
               ],
             ),
             PositionedDirectional(
               start: 12,
               top: 12,
-              child: DecoratedBox(
-                decoration: ShapeDecoration(
-                  color: AppColors.surfaceCream,
-                  shape: const StadiumBorder(),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  child: Text(
-                    map.rider == null
-                        ? l10n.trackingMapWaiting
-                        : l10n.trackingMapLive,
-                    style: AppTextStyles.caption.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
+              child: TrackingMapStatusChip(
+                live: map.rider != null,
+                route: route,
               ),
             ),
             PositionedDirectional(

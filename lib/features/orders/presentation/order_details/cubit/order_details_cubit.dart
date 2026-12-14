@@ -13,14 +13,17 @@ final class OrderDetailsCubit extends Cubit<OrderDetailsState> {
   final CancelOrderUseCase _cancel;
   final ReorderUseCase _reorder;
 
-  Future<void> load(String orderId) async {
-    emit(const OrderDetailsLoading());
+  /// Loads the order. With [silent] set, the page stays on screen while it
+  /// is read again, and a failure keeps what was shown.
+  Future<void> load(String orderId, {bool silent = false}) async {
+    if (!silent || state is! OrderDetailsLoaded) {
+      emit(const OrderDetailsLoading());
+    }
     final result = await _getDetails(orderId);
     if (isClosed) return;
-    result.fold(
-      (failure) => emit(OrderDetailsError(failure)),
-      (details) => emit(OrderDetailsLoaded(details)),
-    );
+    result.fold((failure) {
+      if (state is! OrderDetailsLoaded) emit(OrderDetailsError(failure));
+    }, (details) => emit(OrderDetailsLoaded(details)));
   }
 
   Future<void> rate(int stars) async {

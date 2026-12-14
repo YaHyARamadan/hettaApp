@@ -1,5 +1,6 @@
 import 'package:hetta/features/addresses/domain/entities/address.dart';
 import 'package:hetta/features/addresses/domain/entities/new_address.dart';
+import 'package:hetta/shared/domain/entities/geo_point.dart';
 
 final class AddressModel {
   const AddressModel({
@@ -9,6 +10,8 @@ final class AddressModel {
     required this.street,
     required this.city,
     required this.isDefault,
+    this.latitude,
+    this.longitude,
   });
 
   final String id;
@@ -17,6 +20,8 @@ final class AddressModel {
   final String street;
   final String city;
   final bool isDefault;
+  final double? latitude;
+  final double? longitude;
 
   factory AddressModel.fromJson(Map<String, dynamic> json) => AddressModel(
     id: '${json['id'] ?? ''}',
@@ -25,6 +30,8 @@ final class AddressModel {
     street: '${json['street'] ?? ''}',
     city: '${json['city'] ?? ''}',
     isDefault: (json['isDefault'] ?? json['is_default']) == true,
+    latitude: (json['lat'] as num?)?.toDouble(),
+    longitude: (json['lng'] as num?)?.toDouble(),
   );
 
   Address toEntity() => Address(
@@ -34,6 +41,11 @@ final class AddressModel {
     street: street,
     city: city,
     isDefault: isDefault,
+    point: switch ((latitude, longitude)) {
+      (final double lat, final double lng) when lat != 0 || lng != 0 =>
+        GeoPoint(lat, lng),
+      _ => null,
+    },
   );
 }
 

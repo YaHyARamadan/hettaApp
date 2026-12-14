@@ -27,48 +27,55 @@ class OrdersView extends StatelessWidget {
         child: RefreshIndicator(
           onRefresh: () => cubit.load(silent: true),
           child: BlocBuilder<OrdersCubit, OrdersState>(
-            builder: (BuildContext context, OrdersState state) => ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            builder: (BuildContext context, OrdersState state) => Column(
               children: [
-                OrdersHeader(
-                  onClear: state.orders.any((o) => !o.status.isActive)
-                      ? cubit.clearHistory
-                      : null,
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 4, 0),
+                  child: OrdersHeader(
+                    onClear: state.orders.any((o) => !o.status.isActive)
+                        ? cubit.clearHistory
+                        : null,
+                  ),
                 ),
-                const SizedBox(height: 16),
                 OrderFilterBar(
                   selected: state.filter,
                   onSelected: cubit.selectFilter,
                 ),
-                const SizedBox(height: 16),
-                switch (state.status) {
-                  OrdersLoadStatus.loading => const OrdersSkeleton(),
-                  OrdersLoadStatus.error => AppErrorView(
-                    failure: state.failure!,
-                    onRetry: cubit.load,
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                    children: [
+                      switch (state.status) {
+                        OrdersLoadStatus.loading => const OrdersSkeleton(),
+                        OrdersLoadStatus.error => AppErrorView(
+                          failure: state.failure!,
+                          onRetry: cubit.load,
+                        ),
+                        OrdersLoadStatus.loaded when state.filtered.isEmpty =>
+                          AppEmptyView(
+                            icon: AppIcons.receipt,
+                            title: state.orders.isEmpty
+                                ? l10n.ordersEmptyTitle
+                                : null,
+                            message: state.orders.isEmpty
+                                ? l10n.ordersEmpty
+                                : l10n.ordersEmptyFilter,
+                            actionLabel: state.orders.isEmpty
+                                ? l10n.ordersStartOrdering
+                                : null,
+                            onAction: () => context.goNamed(RouteNames.home),
+                          ),
+                        OrdersLoadStatus.loaded => OrdersList(
+                          orders: state.filtered,
+                          onOpen: (order) => context.pushNamed(
+                            RouteNames.orderDetails,
+                            pathParameters: {'orderId': order.id},
+                          ),
+                        ),
+                      },
+                    ],
                   ),
-                  OrdersLoadStatus.loaded when state.filtered.isEmpty =>
-                    AppEmptyView(
-                      icon: AppIcons.receipt,
-                      title: state.orders.isEmpty
-                          ? l10n.ordersEmptyTitle
-                          : null,
-                      message: state.orders.isEmpty
-                          ? l10n.ordersEmpty
-                          : l10n.ordersEmptyFilter,
-                      actionLabel: state.orders.isEmpty
-                          ? l10n.ordersStartOrdering
-                          : null,
-                      onAction: () => context.goNamed(RouteNames.home),
-                    ),
-                  OrdersLoadStatus.loaded => OrdersList(
-                    orders: state.filtered,
-                    onOpen: (order) => context.pushNamed(
-                      RouteNames.orderDetails,
-                      pathParameters: {'orderId': order.id},
-                    ),
-                  ),
-                },
+                ),
               ],
             ),
           ),

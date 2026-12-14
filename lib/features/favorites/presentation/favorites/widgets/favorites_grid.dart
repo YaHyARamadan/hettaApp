@@ -6,6 +6,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_product_card.dart';
 import 'package:hetta/shared/domain/entities/product.dart';
+import 'package:hetta/core/widgets/app_stagger_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The favorites as two columns of product cards. A card opens the product;
@@ -30,19 +31,23 @@ class FavoritesGrid extends StatelessWidget {
       ),
       itemBuilder: (BuildContext context, int index) {
         final Product product = products[index];
-        return AppProductCard(
-          name: product.name,
-          priceInPiasters: product.priceInPiasters,
-          imageUrl: product.imageUrl,
-          addLabel: l10n.homeAddToCartLabel,
-          onTap: () => context.pushNamed(
-            RouteNames.product,
-            pathParameters: {'productId': product.id},
+        return AppStaggerIn(
+          index: index,
+          child: AppProductCard(
+            name: product.name,
+            priceInPiasters: product.priceInPiasters,
+            imageUrl: product.imageUrl,
+            originalPriceInPiasters: product.originalPriceInPiasters,
+            addLabel: l10n.homeAddToCartLabel,
+            onTap: () => context.pushNamed(
+              RouteNames.product,
+              pathParameters: {'productId': product.id},
+            ),
+            onAdd: () {
+              context.read<CartCubit>().add(product);
+              AppSnackBar.success(context, l10n.productAdded);
+            },
           ),
-          onAdd: () {
-            context.read<CartCubit>().add(product);
-            AppSnackBar.success(context, l10n.productAdded);
-          },
         );
       },
     );

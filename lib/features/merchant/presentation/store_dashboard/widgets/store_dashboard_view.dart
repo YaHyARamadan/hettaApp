@@ -71,7 +71,7 @@ class StoreDashboardView extends StatelessWidget {
                     alpha: 0.6,
                   ),
                   labelStyle: AppTextStyles.body.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                   indicatorColor: AppColors.accent,
                   tabs: [for (final (title, _) in tabs) Tab(text: title)],

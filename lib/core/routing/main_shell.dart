@@ -4,6 +4,8 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The customer's tabs: Home, Categories, Orders and Account, one branch
+/// each and in the same order.
 class MainShell extends StatelessWidget {
   const MainShell({super.key, required this.navigationShell});
 

@@ -8,13 +8,13 @@ class TrackingHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 200,
+    height: 124,
     child: Stack(
       alignment: Alignment.bottomCenter,
       children: [
         Image.asset(
           _riderAsset,
-          height: 192,
+          height: 120,
           fit: BoxFit.contain,
           excludeFromSemantics: true,
         ),

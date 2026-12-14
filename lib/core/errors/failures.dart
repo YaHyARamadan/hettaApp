@@ -35,6 +35,10 @@ final class CacheFailure extends Failure {
   const CacheFailure(super.message);
 }
 
+/// The message of the [UnauthorizedFailure] for a suspended or banned
+/// account.
+const String accountBlockedMessage = 'account suspended';
+
 final class UnauthorizedFailure extends Failure {
   const UnauthorizedFailure(super.message);
 }

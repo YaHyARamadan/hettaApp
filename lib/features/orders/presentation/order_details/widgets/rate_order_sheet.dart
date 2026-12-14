@@ -52,7 +52,7 @@ class _RateOrderSheetState extends State<RateOrderSheet> {
                     icon: Icon(
                       star <= _stars ? AppIcons.star : AppIcons.rate,
                       size: 36,
-                      color: AppColors.primaryDeep,
+                      color: AppColors.star,
                     ),
                   ),
               ],

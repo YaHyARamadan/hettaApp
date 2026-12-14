@@ -1,5 +1,7 @@
 import 'package:hetta/shared/domain/entities/extra_fee_status.dart';
 import 'package:hetta/shared/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/price_change.dart';
+import 'package:hetta/shared/domain/entities/rider_step.dart';
 import 'package:hetta/features/orders/data/models/order_item_model.dart';
 import 'package:hetta/features/orders/data/models/rider_model.dart';
 import 'package:hetta/features/orders/domain/entities/order_tracking.dart';
@@ -16,6 +18,9 @@ final class OrderTrackingModel {
     this.map = const TrackingMap(),
     this.extraFeeInPiasters = 0,
     this.extraFeeStatus = '',
+    this.riderStep = '',
+    this.priceChange,
+    this.totalInPiasters = 0,
   });
 
   final String orderId;
@@ -26,6 +31,9 @@ final class OrderTrackingModel {
   final TrackingMap map;
   final int extraFeeInPiasters;
   final String extraFeeStatus;
+  final String riderStep;
+  final PriceChange? priceChange;
+  final int totalInPiasters;
 
   /// Reads a row of the `order_live_map` function.
   static TrackingMap mapFromJson(Map<String, dynamic>? row) {
@@ -64,14 +72,21 @@ final class OrderTrackingModel {
     );
   }
 
-  OrderTracking toEntity() => OrderTracking(
-    orderId: orderId,
-    status: OrderStatus.values.asNameMap()[status] ?? OrderStatus.preparing,
-    etaMinutes: etaMinutes,
-    rider: rider?.toEntity(),
-    items: [for (final item in items) item.toEntity()],
-    map: map,
-    extraFeeInPiasters: extraFeeInPiasters,
-    extraFeeStatus: ExtraFeeStatus.parse(extraFeeStatus),
-  );
+  OrderTracking toEntity() {
+    final OrderStatus parsed =
+        OrderStatus.values.asNameMap()[status] ?? OrderStatus.preparing;
+    return OrderTracking(
+      orderId: orderId,
+      status: parsed,
+      etaMinutes: etaMinutes,
+      rider: rider?.toEntity(),
+      items: [for (final item in items) item.toEntity()],
+      map: map,
+      extraFeeInPiasters: extraFeeInPiasters,
+      extraFeeStatus: ExtraFeeStatus.parse(extraFeeStatus),
+      riderStep: rider == null ? null : RiderStep.resolve(riderStep, parsed),
+      priceChange: priceChange,
+      totalInPiasters: totalInPiasters,
+    );
+  }
 }

@@ -26,7 +26,7 @@ class OrderStatusBanner extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
@@ -52,7 +52,7 @@ class OrderStatusBanner extends StatelessWidget {
                   Text(
                     l10n.orderDetailsDelivered,
                     style: AppTextStyles.caption.copyWith(
-                      color: AppColors.onSurface.withValues(alpha: 0.8),
+                      color: AppColors.ink700,
                     ),
                   ),
               ],

@@ -1,4 +1,4 @@
-import 'package:hetta/features/catalog/presentation/product_details/widgets/discount_badge.dart';
+import 'package:hetta/core/widgets/app_discount_badge.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
@@ -22,23 +22,28 @@ class ProductInfoSection extends StatelessWidget {
       children: [
         Text(
           product.name,
-          style: AppTextStyles.headline.copyWith(color: AppColors.onSurface),
+          style: AppTextStyles.title.copyWith(
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
+            color: AppColors.onSurface,
+          ),
         ),
         if (product.description.isNotEmpty) ...[
           const SizedBox(height: 4),
           Text(
             product.description,
-            style: AppTextStyles.body.copyWith(
-              color: AppColors.onSurface.withValues(alpha: 0.8),
-            ),
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.body.copyWith(color: AppColors.ink500),
           ),
         ],
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         Row(
           children: [
             Text(
               Formatters.formatPiasters(product.priceInPiasters, lang),
-              style: AppTextStyles.headline.copyWith(
+              style: AppTextStyles.title.copyWith(
+                fontWeight: FontWeight.w700,
                 color: AppColors.onSurface,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
@@ -48,12 +53,12 @@ class ProductInfoSection extends StatelessWidget {
               Text(
                 Formatters.formatPiasters(original, lang),
                 style: AppTextStyles.body.copyWith(
-                  color: AppColors.onSurface.withValues(alpha: 0.6),
+                  color: AppColors.ink500,
                   decoration: TextDecoration.lineThrough,
                 ),
               ),
               const Spacer(),
-              DiscountBadge(percent: discount),
+              AppDiscountBadge(percent: discount),
             ],
           ],
         ),

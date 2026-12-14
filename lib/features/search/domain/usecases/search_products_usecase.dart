@@ -1,3 +1,4 @@
+import 'package:hetta/features/search/domain/entities/search_sort.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/shared/domain/entities/product.dart';
@@ -11,8 +12,10 @@ class SearchProductsUseCase {
   Future<Either<Failure, List<Product>>> call({
     required String query,
     required String languageCode,
+    SearchSort sort = SearchSort.relevance,
   }) => _repository.searchProducts(
     query: query.trim(),
     languageCode: languageCode,
+    sort: sort,
   );
 }

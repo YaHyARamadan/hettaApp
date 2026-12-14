@@ -30,11 +30,7 @@ class OnboardingPageIndicator extends StatelessWidget {
               for (int i = 0; i < pageCount; i++)
                 SizedBox(
                   width: _slotWidth,
-                  child: Center(
-                    child: OnboardingDot(
-                      color: AppColors.onPrimary.withValues(alpha: 0.28),
-                    ),
-                  ),
+                  child: Center(child: OnboardingDot(color: AppColors.ink100)),
                 ),
             ],
           ),
@@ -45,10 +41,7 @@ class OnboardingPageIndicator extends StatelessWidget {
               pageCount == 1 ? -1 : -1 + 2 * currentIndex / (pageCount - 1),
               0,
             ),
-            child: const OnboardingDot(
-              width: _slotWidth,
-              color: AppColors.onPrimary,
-            ),
+            child: OnboardingDot(width: _slotWidth, color: AppColors.ink900),
           ),
         ],
       ),

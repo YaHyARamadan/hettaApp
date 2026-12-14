@@ -6,7 +6,7 @@ class AppMapMarker extends StatelessWidget {
   const AppMapMarker({
     super.key,
     required this.icon,
-    this.color = AppColors.onSurface,
+    this.color = AppColors.inkSolid,
   });
 
   final IconData icon;

@@ -1,15 +1,17 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/errors/guard_request.dart';
+import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/requests/data/datasources/requests_remote_datasource.dart';
 import 'package:hetta/features/requests/domain/entities/custom_request.dart';
+import 'package:hetta/features/requests/domain/entities/request_draft.dart';
 import 'package:hetta/features/requests/domain/repositories/requests_repository.dart';
-import 'package:hetta/shared/domain/entities/pickup_point.dart';
 
 final class RequestsRepositoryImpl implements RequestsRepository {
-  const RequestsRepositoryImpl(this._source);
+  const RequestsRepositoryImpl(this._source, this._storage);
 
   final RequestsRemoteDataSource _source;
+  final LocalStorage _storage;
 
   Future<Either<Failure, Unit>> _done(Future<void> Function() call) =>
       guardRequest(() async {
@@ -18,12 +20,8 @@ final class RequestsRepositoryImpl implements RequestsRepository {
       });
 
   @override
-  Future<Either<Failure, Unit>> create({
-    required String description,
-    required PickupPoint pickup,
-    required String addressId,
-    String? placeId,
-  }) => _done(() => _source.create(description, pickup, addressId, placeId));
+  Future<Either<Failure, String>> create(RequestDraft draft) =>
+      guardRequest(() => _source.create(draft));
 
   @override
   Future<Either<Failure, List<CustomRequest>>> mine() =>
@@ -34,8 +32,10 @@ final class RequestsRepositoryImpl implements RequestsRepository {
       guardRequest(() => _source.offers(requestId));
 
   @override
-  Future<Either<Failure, String>> accept(String offerId) =>
-      guardRequest(() => _source.accept(offerId));
+  Future<Either<Failure, String>> accept(
+    String offerId, {
+    String? paymentReference,
+  }) => guardRequest(() => _source.accept(offerId, paymentReference));
 
   @override
   Future<Either<Failure, Unit>> cancel(String requestId) =>
@@ -46,12 +46,18 @@ final class RequestsRepositoryImpl implements RequestsRepository {
       guardRequest(_source.open);
 
   @override
+  bool introSeen() => _storage.getRequestIntroSeen();
+
+  @override
+  Future<void> markIntroSeen() => _storage.setRequestIntroSeen();
+
+  @override
   Future<Either<Failure, Unit>> offer({
     required String requestId,
     required int itemsInPiasters,
-    required int deliveryInPiasters,
+    required int extraInPiasters,
     String note = '',
   }) => _done(
-    () => _source.offer(requestId, itemsInPiasters, deliveryInPiasters, note),
+    () => _source.offer(requestId, itemsInPiasters, extraInPiasters, note),
   );
 }

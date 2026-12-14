@@ -6,10 +6,7 @@ class OfferSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.fromLTRB(18, 14, 18, 12),
-    child: SkeletonBox(
-      height: 164,
-      borderRadius: BorderRadius.all(Radius.circular(20)),
-    ),
+    padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+    child: SkeletonBox(height: 150),
   );
 }

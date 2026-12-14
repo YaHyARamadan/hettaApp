@@ -31,12 +31,18 @@ abstract final class RouteNames {
 
   // Orders and account.
   static const String orderDetails = 'orderDetails';
-  static const String orderTracking = 'orderTracking';
+  static const String orderProblem = 'orderProblem';
   static const String editProfile = 'editProfile';
   static const String addresses = 'addresses';
   static const String admin = 'admin';
   static const String adminProduct = 'adminProduct';
+  static const String adminOrder = 'adminOrder';
   static const String rider = 'rider';
+  static const String riderOrders = 'riderOrders';
+  static const String riderWallet = 'riderWallet';
+  static const String riderProfile = 'riderProfile';
+  static const String riderOrder = 'riderOrder';
+  static const String riderActive = 'riderActive';
   static const String pickPlace = 'pickPlace';
   static const String orderChat = 'orderChat';
   static const String reports = 'reports';
@@ -47,4 +53,6 @@ abstract final class RouteNames {
   static const String storeDashboard = 'storeDashboard';
   static const String addAddress = 'addAddress';
   static const String payment = 'payment';
+  static const String account = 'account';
+  static const String partner = 'partner';
 }

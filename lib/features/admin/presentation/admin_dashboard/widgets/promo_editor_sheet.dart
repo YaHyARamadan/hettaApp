@@ -42,6 +42,7 @@ class _PromoEditorSheetState extends State<PromoEditorSheet> {
   );
   late bool _onDelivery = _p.onDelivery;
   late bool _active = _p.active;
+  late bool _showOnHome = _p.showOnHome;
   bool _saving = false;
 
   @override
@@ -62,9 +63,11 @@ class _PromoEditorSheetState extends State<PromoEditorSheet> {
         percentOff: int.tryParse(_percent.text.trim()) ?? 0,
         onDelivery: cubit.storeId == null && _onDelivery,
         storeId: cubit.storeId,
+        expiresAt: _p.expiresAt,
         maxUses: int.tryParse(_maxUses.text.trim()),
         used: _p.used,
         active: _active,
+        showOnHome: cubit.storeId == null && _showOnHome,
       ),
     );
     if (!mounted) return;
@@ -121,6 +124,13 @@ class _PromoEditorSheetState extends State<PromoEditorSheet> {
                 title: Text(l10n.promoOnDelivery),
                 value: _onDelivery,
                 onChanged: (value) => setState(() => _onDelivery = value),
+              ),
+            if (platform)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.promoShowOnHome),
+                value: _showOnHome,
+                onChanged: (value) => setState(() => _showOnHome = value),
               ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,

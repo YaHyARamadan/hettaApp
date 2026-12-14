@@ -31,10 +31,12 @@ abstract interface class AdminRepository {
 
   Future<Either<Failure, Unit>> deleteProduct(String productId);
 
-  /// Uploads a catalog picture and returns its public URL.
+  /// Uploads a catalog picture and returns its public URL. A restaurant's
+  /// pictures go to its own folder ([storeId]).
   Future<Either<Failure, String>> uploadPicture(
     Uint8List bytes, {
     required String extension,
+    String? storeId,
   });
 
   Future<Either<Failure, List<ManagedOffer>>> getOffers({String? storeId});

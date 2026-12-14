@@ -23,7 +23,7 @@ class MessageBubble extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
         constraints: const BoxConstraints(maxWidth: 280),
         decoration: BoxDecoration(
-          color: mine ? AppColors.onSurface : AppColors.surfaceCream,
+          color: mine ? AppColors.action : AppColors.surfaceCream,
           borderRadius: BorderRadiusDirectional.only(
             topStart: const Radius.circular(18),
             topEnd: const Radius.circular(18),
@@ -37,15 +37,15 @@ class MessageBubble extends StatelessWidget {
             Text(
               message.body,
               style: AppTextStyles.body.copyWith(
-                color: mine ? AppColors.onSecondary : AppColors.onSurface,
+                color: mine ? AppColors.onAction : AppColors.onSurface,
               ),
             ),
             Text(
               time,
               style: AppTextStyles.caption.copyWith(
                 fontSize: 10,
-                color: (mine ? AppColors.onSecondary : AppColors.onSurface)
-                    .withValues(alpha: 0.6),
+                color: (mine ? AppColors.onAction : AppColors.onSurface)
+                    .withValues(alpha: 0.75),
               ),
             ),
           ],

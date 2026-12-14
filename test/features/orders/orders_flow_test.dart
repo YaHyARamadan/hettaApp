@@ -40,6 +40,9 @@ void main() {
     expect(find.text('Order #12345'), findsOneWidget);
     expect(find.text('Order #12344'), findsOneWidget);
 
+    // The pills scroll sideways; the last one may start off screen.
+    await tester.ensureVisible(find.widgetWithText(AppFilterPill, 'Delivered'));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(AppFilterPill, 'Delivered'));
     await tester.pumpAndSettle();
 
@@ -67,14 +70,15 @@ void main() {
     expect(find.text('Classic Burger'), findsOneWidget);
   });
 
-  testWidgets('an order on its way offers tracking instead of rating', (
+  testWidgets('an order on its way shows its tracking on the same page', (
     tester,
   ) async {
     await openOrders(tester);
     await tester.tap(find.text('Order #12344'));
     await _settle(tester);
 
-    expect(find.text('Track Order'), findsOneWidget);
+    expect(find.text('Order progress'), findsOneWidget);
+    expect(find.text('Track Order'), findsNothing);
     expect(find.text('Rate Order'), findsNothing);
   });
 }

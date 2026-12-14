@@ -48,6 +48,9 @@ final class _Repository implements AuthRepository {
 
   @override
   Future<void> logout() => throw UnimplementedError();
+
+  @override
+  Future<void> refreshAccount() async {}
 }
 
 ChangePasswordCubit _cubit(_Repository repository) =>

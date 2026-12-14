@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hetta/app.dart';
@@ -42,30 +43,93 @@ void main() {
     await pumpHome(tester);
 
     expect(find.text('HETTA'), findsOneWidget);
-    expect(find.text('Order anything'), findsOneWidget);
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
-    await tester.pumpAndSettle();
+    // Categories in one row with no title, "See all" at its end; the only
+    // "Categories" text is the bottom bar's tab.
+    expect(find.text('Categories'), findsOneWidget);
+    expect(find.text('See All'), findsWidgets);
     expect(find.text('Special Offers'), findsOneWidget);
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
-    await tester.pumpAndSettle();
-    expect(find.text('Popular Now'), findsOneWidget);
-    // The first two popular products of the shared mock catalog.
-    expect(find.text('EGP 120'), findsOneWidget);
-    expect(find.text('EGP 150'), findsOneWidget);
+
+    Future<void> reveal(String text) async {
+      await tester.scrollUntilVisible(
+        find.text(text),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(text), findsOneWidget);
+    }
+
+    // Top to bottom: "order anything", the products behind tabs (popular,
+    // on sale), coupons, places near the customer.
+    await reveal('Order anything');
+    await reveal('Popular Now');
+    expect(find.text('On sale'), findsOneWidget);
+    // The burger is on sale: the new price, the old one struck through.
+    expect(find.text('EGP 120'), findsWidgets);
+    expect(find.text('EGP 150'), findsWidgets);
+    await reveal('Coupons for you');
+    expect(find.text('HETTA20'), findsOneWidget);
+    expect(find.text('50% off delivery'), findsOneWidget);
+    await reveal('Restaurants and shops near you');
+    expect(find.text('Hetta Grill'), findsOneWidget);
+    expect(find.text('EGP 350 for two'), findsOneWidget);
   });
 
-  testWidgets('bottom navigation switches to the categories tab', (
+  testWidgets('a coupon is copied with one tap', (tester) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await pumpHome(tester);
+    await tester.scrollUntilVisible(
+      find.text('HETTA20'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('HETTA20'));
+    await tester.pumpAndSettle();
+
+    expect(copied, 'HETTA20');
+    expect(find.text('Code copied. Paste it in the cart.'), findsOneWidget);
+  });
+
+  testWidgets('"See all" on the categories row opens all categories', (
     tester,
   ) async {
     await pumpHome(tester);
 
-    await tester.tap(find.text('Categories').last);
+    await tester.tap(find.text('See All').first);
     // The categories load through a cubit with a short mock delay.
     await tester.pump(const Duration(milliseconds: 450));
     await tester.pumpAndSettle();
 
-    expect(find.text('Find what you need'), findsOneWidget);
-    expect(find.text('Groceries'), findsOneWidget);
+    // The page's title and the bottom bar's tab.
+    expect(find.text('Categories'), findsNWidgets(2));
+    // The small card in the grid, and its tab over the products.
+    expect(find.text('Groceries'), findsNWidgets(2));
+    await tester.ensureVisible(find.text('Groceries').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Groceries').last);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Milk'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Milk'), findsOneWidget);
   });
 
   testWidgets('error state shows the retry action', (tester) async {

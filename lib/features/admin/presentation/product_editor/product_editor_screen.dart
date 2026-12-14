@@ -12,12 +12,15 @@ class ProductEditorScreen extends StatelessWidget {
   final ManagedProduct? product;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (context) => getIt<ProductEditorCubit>()
-      ..start(
-        Localizations.localeOf(context).languageCode,
-        imageUrl: product?.imageUrl ?? '',
-      ),
-    child: ProductEditorView(product: product ?? const ManagedProduct()),
-  );
+  Widget build(BuildContext context) {
+    // Read here, not in `create`: a provider's create may not depend on
+    // inherited widgets.
+    final String languageCode = Localizations.localeOf(context).languageCode;
+    return BlocProvider(
+      create: (_) =>
+          getIt<ProductEditorCubit>()
+            ..start(languageCode, imageUrl: product?.imageUrl ?? ''),
+      child: ProductEditorView(product: product ?? const ManagedProduct()),
+    );
+  }
 }

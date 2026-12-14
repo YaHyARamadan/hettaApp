@@ -1,3 +1,4 @@
+import 'package:hetta/core/theme/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_price_summary.dart';
@@ -38,12 +39,14 @@ class CartContent extends StatelessWidget {
     final CartCubit cubit = context.read<CartCubit>();
     final CartSummary summary = state.summary;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: [
         FreeDeliveryBanner(
+          subtotalInPiasters: summary.subtotalInPiasters,
           freeFromInPiasters: state.pricing.freeDeliveryFromInPiasters,
+          isMember: state.pricing.isMember,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         AppSurfaceCard(
           child: Column(
             children: [
@@ -59,7 +62,7 @@ class CartContent extends StatelessWidget {
                     onRemove: () => _remove(context, item),
                   ),
                 ),
-              const Divider(height: 24),
+              Divider(height: 20, color: AppColors.line),
               AppPriceSummary(
                 subtotalInPiasters: summary.subtotalInPiasters,
                 deliveryFeeInPiasters: summary.deliveryFeeInPiasters,
@@ -69,7 +72,7 @@ class CartContent extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         PromoCodeTile(
           status: state.promoStatus,
           appliedCode: state.promoCode,

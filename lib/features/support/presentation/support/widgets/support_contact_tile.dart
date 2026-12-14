@@ -44,13 +44,13 @@ class SupportContactTile extends StatelessWidget {
                 Text(
                   value,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.7),
+                    color: AppColors.ink500,
                   ),
                 ),
               ],
             ),
           ),
-          const Icon(AppIcons.chevronForward, color: AppColors.onSurface),
+          Icon(AppIcons.chevronForward, color: AppColors.onSurface),
         ],
       ),
     ),

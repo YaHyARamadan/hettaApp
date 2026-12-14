@@ -1,11 +1,11 @@
 # Native splash screen. Re-run `dart run flutter_native_splash:create` after
-# any change here.
+# any change here. Plain brand yellow (AppColors.primary): the Flutter splash
+# (SplashScreen) starts on the same yellow and brings the logo in, so the
+# hand-off is seamless.
 flutter_native_splash:
-  # Keep in sync with AppColors.primary; a Dart constant cannot be read here.
   color: "#FFC107"
-  image: assets/images/hetta_logo.png
 
-  # Android 12+ shows its own system splash screen.
+  # Android 12+ always shows the app icon on its system splash.
   android_12:
     color: "#FFC107"
-    image: assets/images/hetta_logo.png
+    icon_background_color: "#FFC107"

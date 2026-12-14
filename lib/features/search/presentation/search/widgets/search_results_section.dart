@@ -1,3 +1,7 @@
+import 'package:hetta/features/search/domain/entities/search_sort.dart';
+import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_text_styles.dart';
+import 'package:hetta/features/search/presentation/search/widgets/search_sort_chips.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_empty_view.dart';
@@ -17,11 +21,13 @@ class SearchResultsSection extends StatelessWidget {
     required this.state,
     required this.onRetry,
     required this.onAddToCart,
+    required this.onSort,
   });
 
   final SearchState state;
   final VoidCallback onRetry;
   final ValueChanged<Product> onAddToCart;
+  final ValueChanged<SearchSort> onSort;
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +37,24 @@ class SearchResultsSection extends StatelessWidget {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 8, 4, 4),
           sliver: SliverToBoxAdapter(
-            child: AppSectionHeader(title: l10n.searchResults),
+            child: AppSectionHeader(
+              title: l10n.searchResults,
+              trailing: state.resultsStatus == SearchResultsStatus.loaded
+                  ? Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 12),
+                      child: Text(
+                        l10n.searchResultCount(state.results.length),
+                        style: AppTextStyles.caption.copyWith(
+                          color: AppColors.ink500,
+                        ),
+                      ),
+                    )
+                  : null,
+            ),
           ),
+        ),
+        SliverToBoxAdapter(
+          child: SearchSortChips(selected: state.sort, onSelected: onSort),
         ),
         switch (state.resultsStatus) {
           SearchResultsStatus.loading => const SearchSkeleton(),

@@ -45,6 +45,9 @@ final class _FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> logout() => throw UnimplementedError();
+
+  @override
+  Future<void> refreshAccount() async {}
 }
 
 void main() {

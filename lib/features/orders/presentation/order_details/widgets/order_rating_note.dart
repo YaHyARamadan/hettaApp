@@ -14,7 +14,7 @@ class OrderRatingNote extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      Icon(AppIcons.star, color: AppColors.primaryDeep),
+      Icon(AppIcons.star, color: AppColors.star),
       const SizedBox(width: 8),
       Text(
         AppLocalizations.of(context).orderRatedAs(stars),

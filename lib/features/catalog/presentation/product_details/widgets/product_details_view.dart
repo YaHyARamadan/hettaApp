@@ -27,6 +27,7 @@ class ProductDetailsView extends StatelessWidget {
       size: state.selectedSize,
       addOns: state.selectedAddOns,
       quantity: state.quantity,
+      note: state.note,
     );
     HapticFeedback.mediumImpact();
     AppSnackBar.success(context, AppLocalizations.of(context).productAdded);
@@ -41,6 +42,11 @@ class ProductDetailsView extends StatelessWidget {
         bottomNavigationBar: state is ProductDetailsLoaded
             ? AddToCartBar(
                 totalInPiasters: state.totalInPiasters,
+                quantity: state.quantity,
+                onIncrement: context.read<ProductDetailsCubit>().increment,
+                onDecrement: state.quantity > 1
+                    ? context.read<ProductDetailsCubit>().decrement
+                    : null,
                 onPressed: () => _addToCart(context, state),
               )
             : null,

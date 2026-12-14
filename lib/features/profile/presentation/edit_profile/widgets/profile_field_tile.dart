@@ -29,9 +29,7 @@ class ProfileFieldTile extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     decoration: BoxDecoration(
-      border: Border(
-        bottom: BorderSide(color: AppColors.onSurface.withValues(alpha: 0.1)),
-      ),
+      border: Border(bottom: BorderSide(color: AppColors.line)),
     ),
     child: Row(
       children: [

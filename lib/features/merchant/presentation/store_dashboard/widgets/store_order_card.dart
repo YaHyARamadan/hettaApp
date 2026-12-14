@@ -34,7 +34,7 @@ class StoreOrderCard extends StatelessWidget {
                   child: Text(
                     l10n.orderDetailsOrderNumber(order.id),
                     style: AppTextStyles.body.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -49,7 +49,7 @@ class StoreOrderCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               Formatters.formatPiasters(order.totalInPiasters, lang),
-              style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w800),
+              style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
             ),
             if (order.riderName.isNotEmpty) Text('🛵 ${order.riderName}'),
             if (order.status == OrderStatus.pending) ...[

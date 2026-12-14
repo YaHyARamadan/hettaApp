@@ -1,10 +1,11 @@
-import 'package:hetta/features/catalog/presentation/categories/widgets/categories_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/catalog/presentation/categories/cubit/categories_cubit.dart';
+import 'package:hetta/features/catalog/presentation/categories/widgets/categories_view.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The categories tab: every category, then the current offer.
+/// The categories tab: every category, the offers, and each category's
+/// products behind tabs.
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
 

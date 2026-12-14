@@ -27,7 +27,7 @@ void main() {
       PaymentScreen(cubit: buildPaymentCubit(FakePaymentRepository())),
     );
 
-    expect(find.text('Choose Your Payment Method'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Choose Your Payment Method')), findsOneWidget);
     expect(find.text('Cash on Delivery'), findsOneWidget);
     expect(find.text('Visa / Mastercard'), findsOneWidget);
     // Adding a card needs a payment provider, so the row is not offered yet.

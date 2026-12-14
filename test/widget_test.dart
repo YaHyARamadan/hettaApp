@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hetta/app.dart';
 import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/presentation/locale_cubit.dart';
 import 'package:hetta/core/storage/local_storage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,7 +33,7 @@ void main() {
   });
 
   testWidgets('uses the locale saved by the user', (tester) async {
-    await getIt<LocalStorage>().setLocale('ar');
+    await getIt<LocaleCubit>().choose('ar');
 
     await pumpApp(tester);
 
@@ -42,6 +43,27 @@ void main() {
       TextDirection.rtl,
     );
   });
+
+  testWidgets(
+    'the language switch on login turns the app Arabic and keeps it',
+    (tester) async {
+      await pumpApp(tester);
+
+      await tester.tap(find.text('العربية'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('أهلاً بيك في حتة'), findsOneWidget);
+      expect(
+        Directionality.of(tester.element(find.byType(Scaffold))),
+        TextDirection.rtl,
+      );
+      expect(getIt<LocalStorage>().getLocale(), 'ar');
+
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+      expect(find.text('Welcome to Hetta'), findsOneWidget);
+    },
+  );
 
   testWidgets('falls back to Arabic for an unsupported device locale', (
     tester,

@@ -38,9 +38,7 @@ class OrderPlacedHeader extends StatelessWidget {
         Text(
           l10n.orderPlacedSubtitle(orderId),
           textAlign: TextAlign.center,
-          style: AppTextStyles.body.copyWith(
-            color: AppColors.onSurface.withValues(alpha: 0.8),
-          ),
+          style: AppTextStyles.body.copyWith(color: AppColors.ink700),
         ),
       ],
     );

@@ -14,7 +14,10 @@ Future<void> pumpLocalized(
     MaterialApp(
       theme: AppTheme.light,
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       supportedLocales: AppLocalizations.supportedLocales,
       home: screen,
     ),

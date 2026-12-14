@@ -11,6 +11,7 @@ import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_cubit.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_state.dart';
+import 'package:hetta/features/checkout/presentation/checkout/widgets/checkout_cart_sync.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/checkout_form.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/checkout_skeleton.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/place_order_bar.dart';
@@ -50,39 +51,50 @@ class CheckoutView extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return PricingRefresher(
-      child: BlocConsumer<CheckoutCubit, CheckoutState>(
-        listenWhen: (previous, current) =>
-            current is CheckoutReady &&
-            (current.placedOrderId != null || current.placeFailure != null),
-        listener: _onStateChanged,
-        builder: (BuildContext context, CheckoutState state) => Scaffold(
-          backgroundColor: Colors.transparent,
-          bottomNavigationBar: state is CheckoutReady
-              ? PlaceOrderBar(
-                  isLoading: state.isPlacing,
-                  onPressed: state.canPlace ? () => _placeOrder(context) : null,
-                )
-              : null,
-          body: AppGradientBackground(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: AppBackHeader(title: l10n.checkoutTitle),
-                ),
-                Expanded(
-                  child: switch (state) {
-                    CheckoutLoading() => const CheckoutSkeleton(),
-                    CheckoutLoadError(:final failure) => AppErrorView(
-                      failure: failure,
-                      onRetry: () => context.read<CheckoutCubit>().load(
-                        Localizations.localeOf(context).languageCode,
+      child: CheckoutCartSync(
+        child: BlocConsumer<CheckoutCubit, CheckoutState>(
+          listenWhen: (previous, current) =>
+              current is CheckoutReady &&
+              (current.placedOrderId != null || current.placeFailure != null),
+          listener: _onStateChanged,
+          builder: (BuildContext context, CheckoutState state) => Scaffold(
+            backgroundColor: Colors.transparent,
+            bottomNavigationBar: state is CheckoutReady
+                ? PlaceOrderBar(
+                    isLoading: state.isPlacing,
+                    onPressed: state.canPlace
+                        ? () => _placeOrder(context)
+                        : null,
+                    hint: state.isPlacing
+                        ? null
+                        : state.selectedAddress == null
+                        ? l10n.checkoutNoAddress
+                        : state.needsReference
+                        ? l10n.paymentReferenceNeeded
+                        : null,
+                  )
+                : null,
+            body: AppGradientBackground(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: AppBackHeader(title: l10n.checkoutTitle),
+                  ),
+                  Expanded(
+                    child: switch (state) {
+                      CheckoutLoading() => const CheckoutSkeleton(),
+                      CheckoutLoadError(:final failure) => AppErrorView(
+                        failure: failure,
+                        onRetry: () => context.read<CheckoutCubit>().load(
+                          Localizations.localeOf(context).languageCode,
+                        ),
                       ),
-                    ),
-                    CheckoutReady() => CheckoutForm(state: state),
-                  },
-                ),
-              ],
+                      CheckoutReady() => CheckoutForm(state: state),
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),

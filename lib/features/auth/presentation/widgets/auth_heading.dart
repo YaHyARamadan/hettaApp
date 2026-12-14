@@ -9,7 +9,7 @@ class AuthHeading extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.subtitleSize = 14,
-    this.gap = 2,
+    this.gap = 6,
   });
 
   final String title;
@@ -26,10 +26,7 @@ class AuthHeading extends StatelessWidget {
       Text(
         title,
         textAlign: TextAlign.center,
-        style: AppTextStyles.display.copyWith(
-          fontSize: 28,
-          color: AppColors.onPrimary,
-        ),
+        style: AppTextStyles.display.copyWith(color: AppColors.ink900),
       ),
       SizedBox(height: gap),
       Text(
@@ -37,7 +34,7 @@ class AuthHeading extends StatelessWidget {
         textAlign: TextAlign.center,
         style: AppTextStyles.body.copyWith(
           fontSize: subtitleSize,
-          color: AppColors.onPrimary,
+          color: AppColors.ink500,
         ),
       ),
     ],

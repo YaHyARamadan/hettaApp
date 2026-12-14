@@ -13,7 +13,9 @@ final class PaymentSupabaseDataSource implements PaymentRemoteDataSource {
       supabaseGuard(() async {
         final rows = await _client
             .from('payment_methods')
-            .select('id,type')
+            // '*', not a column list: works before and after migration 0016,
+            // which adds the transfer account.
+            .select('*')
             .order('sort', ascending: true);
         return rows.map(PaymentMethodModel.fromJson).toList();
       });

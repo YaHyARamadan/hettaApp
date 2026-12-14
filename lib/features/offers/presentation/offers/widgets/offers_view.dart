@@ -52,7 +52,14 @@ class OffersView extends StatelessWidget {
                   ),
                   builder: (offers) => OffersGrid(
                     offers: offers,
-                    onOrder: (_) => context.goNamed(RouteNames.categories),
+                    // A restaurant's offer opens that restaurant; Hetta's own
+                    // offers open the categories.
+                    onOrder: (offer) => offer.storeId == null
+                        ? context.goNamed(RouteNames.categories)
+                        : context.pushNamed(
+                            RouteNames.store,
+                            pathParameters: {'storeId': offer.storeId!},
+                          ),
                   ),
                 ),
               ),

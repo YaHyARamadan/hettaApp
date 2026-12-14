@@ -34,13 +34,13 @@ class ProductPictureField extends StatelessWidget {
       buildWhen: (a, b) =>
           a.imageUrl != b.imageUrl || a.isUploading != b.isUploading,
       builder: (context, state) => InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14),
         onTap: state.isUploading ? null : () => _pick(context),
         child: Ink(
           height: 160,
           decoration: BoxDecoration(
             color: AppColors.surfaceCream,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Stack(
             alignment: Alignment.center,

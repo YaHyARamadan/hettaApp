@@ -26,3 +26,18 @@ class SendChatMessageUseCase {
     return _repository.send(orderId, text);
   }
 }
+
+/// The customer answers a price card or a payment card in the chat.
+class AnswerChatCardUseCase {
+  const AnswerChatCardUseCase(this._repository);
+
+  final ChatRepository _repository;
+
+  Future<Either<Failure, Unit>> price(
+    String changeId, {
+    required bool accept,
+  }) => _repository.answerPrice(changeId, accept: accept);
+
+  Future<Either<Failure, Unit>> payment(String entryId, {required bool mine}) =>
+      _repository.answerPayment(entryId, mine: mine);
+}

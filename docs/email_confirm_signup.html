@@ -1,0 +1,28 @@
+<!--
+  Supabase: Authentication > Emails > Templates > Confirm sign up.
+  Subject: كود تأكيد حسابك في حتة | Your Hetta code
+  The app asks for the 6-digit code ({{ .Token }}), not a link.
+-->
+<div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; color: #111111;">
+  <div style="text-align: center; padding: 16px; background: #FFC107; border-radius: 16px;">
+    <strong style="font-size: 24px; letter-spacing: 3px;">HETTA</strong>
+  </div>
+
+  <div dir="rtl" style="text-align: right; margin-top: 24px;">
+    <h2 style="margin: 0 0 8px;">أهلًا بيك في حتة</h2>
+    <p style="margin: 0 0 16px;">اكتب الكود ده في التطبيق عشان تأكد حسابك:</p>
+  </div>
+
+  <div style="text-align: center; margin: 24px 0;">
+    <span style="display: inline-block; font-size: 32px; font-weight: bold; letter-spacing: 8px; padding: 12px 24px; background: #FFF1C2; border-radius: 12px;">{{ .Token }}</span>
+  </div>
+
+  <div dir="ltr" style="text-align: left;">
+    <p style="margin: 0 0 16px;">Welcome to Hetta. Enter this code in the app to confirm your account.</p>
+  </div>
+
+  <p style="font-size: 12px; color: #666666; text-align: center; margin-top: 24px;">
+    لو مش إنت اللي عملت الحساب، تجاهل الرسالة دي.<br>
+    If you didn't sign up, you can ignore this email.
+  </p>
+</div>

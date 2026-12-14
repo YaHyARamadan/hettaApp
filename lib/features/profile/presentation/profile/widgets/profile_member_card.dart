@@ -37,7 +37,7 @@ class ProfileMemberCard extends StatelessWidget {
                 Text(
                   l10n.profileMemberSubtitle,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                    color: AppColors.ink500,
                   ),
                 ),
               ],

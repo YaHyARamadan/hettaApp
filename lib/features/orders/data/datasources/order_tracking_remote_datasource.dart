@@ -11,4 +11,6 @@ abstract interface class OrderTrackingRemoteDataSource {
   });
 
   Future<void> respondToFee(String orderId, {required bool accept});
+
+  Future<void> respondToPrice(String changeId, {required bool accept});
 }

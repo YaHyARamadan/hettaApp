@@ -1,4 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/auth/auth_session.dart';
+import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/l10n/app_localizations.dart';
+import 'package:hetta/core/widgets/app_back_header.dart';
+import 'package:hetta/features/accounts/accounts.dart';
+import 'package:hetta/features/rider/rider.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
@@ -14,21 +20,32 @@ import 'package:hetta/features/profile/presentation/profile/widgets/staff_dashbo
 import 'package:hetta/shared/domain/entities/user_role.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The account, role by role: customers get their shopping shortcuts, staff
+/// their dashboard, riders their wallet, ratings and the switch to shopping,
+/// and everyone their settings.
 class ProfileView extends StatelessWidget {
-  const ProfileView({super.key});
+  const ProfileView({super.key, this.standalone = false});
+
+  final bool standalone;
 
   @override
   Widget build(BuildContext context) {
     final ProfileCubit cubit = context.read<ProfileCubit>();
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: Colors.transparent,
+      // The banner at the bottom carries the skyline: one, not two.
       body: AppGradientBackground(
+        skyline: false,
         child: RefreshIndicator(
           onRefresh: () => cubit.load(silent: true),
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
-              const ProfileHeader(),
+              if (standalone)
+                AppBackHeader(title: l10n.accountSettings)
+              else
+                const ProfileHeader(),
               const SizedBox(height: 8),
               BlocBuilder<ProfileCubit, LoadState<UserProfile>>(
                 builder: (context, state) => AppLoadStateView<UserProfile>(
@@ -42,7 +59,19 @@ class ProfileView extends StatelessWidget {
                         // Reload after editing, so the card shows the new name.
                         onEditFinished: () => cubit.load(silent: true),
                       ),
-                      if (profile.role != UserRole.customer) ...[
+                      if (profile.role == UserRole.customer)
+                        const CreditBalanceCard(),
+                      if (profile.role == UserRole.rider) ...[
+                        const SizedBox(height: 12),
+                        const RiderModeCard(),
+                        const SizedBox(height: 12),
+                        const RiderStatsCard(),
+                        const SizedBox(height: 12),
+                        const RiderRatingsCard(),
+                      ],
+                      if (profile.role != UserRole.customer &&
+                          profile.role != UserRole.rider &&
+                          !(standalone && profile.role.isFieldStaff)) ...[
                         const SizedBox(height: 12),
                         StaffDashboardCard(role: profile.role),
                       ],
@@ -55,7 +84,15 @@ class ProfileView extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              ProfileMenu(onLogOut: cubit.logOut),
+              BlocBuilder<ProfileCubit, LoadState<UserProfile>>(
+                builder: (context, state) => ProfileMenu(
+                  role: switch (state) {
+                    Loaded<UserProfile>(:final data) => data.role,
+                    _ => UserRole.parse(getIt<AuthSession>().role),
+                  },
+                  onLogOut: cubit.logOut,
+                ),
+              ),
               const SizedBox(height: 8),
               const ProfileBanner(),
             ],

@@ -30,7 +30,8 @@ class AddAddressView extends StatelessWidget {
           listener: (context, state) {
             if (state.saved != null) {
               AppSnackBar.success(context, l10n.addAddressSaved);
-              if (context.canPop()) context.pop(true);
+              // The new address id goes back to whoever opened this page.
+              if (context.canPop()) context.pop(state.saved!.id);
             } else if (state.failure != null) {
               AppSnackBar.error(context, l10n.commonServerError);
             }

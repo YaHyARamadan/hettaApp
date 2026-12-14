@@ -23,6 +23,15 @@ final class OrderTrackingRepositoryImpl implements OrderTrackingRepository {
   });
 
   @override
+  Future<Either<Failure, Unit>> respondToPrice(
+    String changeId, {
+    required bool accept,
+  }) => guardRequest(() async {
+    await _dataSource.respondToPrice(changeId, accept: accept);
+    return unit;
+  });
+
+  @override
   Future<Either<Failure, Unit>> respondToFee(
     String orderId, {
     required bool accept,

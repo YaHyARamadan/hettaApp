@@ -27,35 +27,28 @@ class HomeHeader extends StatelessWidget {
         4,
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const HettaLogo(
-                width: 58,
-                height: 48,
-                excludeFromSemantics: true,
+          const HettaLogo(width: 40, height: 40, excludeFromSemantics: true),
+          // The name only shows where the phone is wide enough for it.
+          if (MediaQuery.sizeOf(context).width >= 400) ...[
+            const SizedBox(width: 6),
+            Text(
+              l10n.appName,
+              style: AppTextStyles.title.copyWith(
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
               ),
-              const SizedBox(width: 6),
-              Text(
-                l10n.appName,
-                style: AppTextStyles.title.copyWith(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ],
+            ),
+          ],
+          const SizedBox(width: 8),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: HomeLocationChip(city: city),
+            ),
           ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              HomeLocationChip(city: city),
-              const CartIconButton(),
-              HomeNotificationsButton(unread: unread),
-            ],
-          ),
+          const CartIconButton(),
+          HomeNotificationsButton(unread: unread),
         ],
       ),
     );

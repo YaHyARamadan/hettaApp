@@ -62,7 +62,9 @@ class UploadCatalogPictureUseCase {
   Future<Either<Failure, String>> call(
     Uint8List bytes, {
     required String extension,
-  }) => _repository.uploadPicture(bytes, extension: extension);
+    String? storeId,
+  }) =>
+      _repository.uploadPicture(bytes, extension: extension, storeId: storeId);
 }
 
 class GetManagedOffersUseCase {

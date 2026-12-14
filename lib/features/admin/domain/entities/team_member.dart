@@ -13,6 +13,7 @@ final class TeamMember extends Equatable {
     this.deliveredToday = 0,
     this.deliveredTotal = 0,
     this.extraFeesInPiasters = 0,
+    this.isSuperAdmin = false,
   });
 
   final String id;
@@ -29,6 +30,9 @@ final class TeamMember extends Equatable {
   /// Extra fees customers accepted on delivered orders.
   final int extraFeesInPiasters;
 
+  /// The app's owner: nobody can change or remove them from the app.
+  final bool isSuperAdmin;
+
   @override
   List<Object?> get props => [
     id,
@@ -40,5 +44,6 @@ final class TeamMember extends Equatable {
     deliveredToday,
     deliveredTotal,
     extraFeesInPiasters,
+    isSuperAdmin,
   ];
 }

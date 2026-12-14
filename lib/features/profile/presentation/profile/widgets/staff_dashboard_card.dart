@@ -24,7 +24,7 @@ class StaffDashboardCard extends StatelessWidget {
       String title,
       String hint,
     ) = switch (role) {
-      UserRole.admin => (
+      UserRole.admin || UserRole.manager => (
         RouteNames.admin,
         AppIcons.shield,
         l10n.adminDashboard,
@@ -42,7 +42,7 @@ class StaffDashboardCard extends StatelessWidget {
         l10n.storeDashboard,
         l10n.storeDashboardHint,
       ),
-      _ => (
+      UserRole.rider || UserRole.customer => (
         RouteNames.rider,
         AppIcons.delivery,
         l10n.riderDashboard,
@@ -51,7 +51,7 @@ class StaffDashboardCard extends StatelessWidget {
     };
     return AppSurfaceCard(
       borderRadius: 16,
-      color: AppColors.onSurface,
+      color: AppColors.inkSolid,
       onTap: () => context.pushNamed(route),
       child: Row(
         children: [
@@ -65,7 +65,7 @@ class StaffDashboardCard extends StatelessWidget {
                   title,
                   style: AppTextStyles.title.copyWith(
                     color: AppColors.onSecondary,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(

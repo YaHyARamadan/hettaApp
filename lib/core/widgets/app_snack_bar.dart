@@ -30,7 +30,7 @@ abstract final class AppSnackBar {
       AppSnackBarType.info => (
         AppColors.primarySoft,
         AppIcons.check,
-        AppColors.onSurface,
+        AppColors.action,
       ),
       AppSnackBarType.success => (
         Color.alphaBlend(
@@ -58,7 +58,7 @@ abstract final class AppSnackBar {
           elevation: 0,
           margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(14),
           ),
           action: actionLabel == null
               ? null
@@ -76,7 +76,13 @@ abstract final class AppSnackBar {
                   color: iconBackground,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 18, color: AppColors.onSecondary),
+                child: Icon(
+                  icon,
+                  size: 18,
+                  color: type == AppSnackBarType.info
+                      ? AppColors.onAction
+                      : AppColors.onSecondary,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(

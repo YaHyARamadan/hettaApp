@@ -29,11 +29,7 @@ class ProfileInfoTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         border: showDivider
-            ? Border(
-                bottom: BorderSide(
-                  color: AppColors.onSurface.withValues(alpha: 0.1),
-                ),
-              )
+            ? Border(bottom: BorderSide(color: AppColors.line))
             : null,
       ),
       child: Row(
@@ -49,7 +45,7 @@ class ProfileInfoTile extends StatelessWidget {
                   Text(
                     label!,
                     style: AppTextStyles.caption.copyWith(
-                      color: AppColors.onSurface.withValues(alpha: 0.6),
+                      color: AppColors.ink500,
                     ),
                   ),
                 Text(
@@ -63,7 +59,7 @@ class ProfileInfoTile extends StatelessWidget {
             ),
           ),
           if (onTap != null)
-            const Icon(AppIcons.chevronForward, color: AppColors.onSurface),
+            Icon(AppIcons.chevronForward, color: AppColors.onSurface),
         ],
       ),
     ),

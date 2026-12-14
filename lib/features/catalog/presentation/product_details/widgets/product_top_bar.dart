@@ -15,7 +15,7 @@ class ProductTopBar extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 8),
     child: Row(
       children: [
-        const BackButton(color: AppColors.onSurface),
+        BackButton(color: AppColors.onSurface),
         const Spacer(),
         ?trailing,
       ],

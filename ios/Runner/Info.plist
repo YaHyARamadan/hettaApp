@@ -15,15 +15,15 @@
 		<key>CFBundleInfoDictionaryVersion</key>
 		<string>6.0</string>
 		<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.hetta.app</string>
-			</array>
-		</dict>
-	</array>
-	<key>CFBundleName</key>
+		<array>
+			<dict>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.hetta.app</string>
+				</array>
+			</dict>
+		</array>
+		<key>CFBundleName</key>
 		<string>hetta</string>
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
@@ -78,8 +78,8 @@
 		<key>UIStatusBarHidden</key>
 		<false/>
 		<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Hetta uses your location to set your delivery address.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Hetta uses your photos to set your profile picture.</string>
-</dict>
+		<string>Hetta uses your location to set your delivery address.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Hetta uses your photos to set your profile picture.</string>
+	</dict>
 </plist>

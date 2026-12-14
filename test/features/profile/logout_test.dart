@@ -27,7 +27,12 @@ void main() {
     await tester.pumpAndSettle();
     // The row is at the very bottom, partly under the navigation bar, so
     // scroll it fully into view like a user would.
-    await tester.drag(find.byType(ListView).first, const Offset(0, -250));
+    await tester.dragUntilVisible(
+      find.text('Log Out'),
+      find.byType(ListView).first,
+      const Offset(0, -200),
+    );
+    await tester.drag(find.byType(ListView).first, const Offset(0, -150));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Log Out'));
     await tester.pumpAndSettle();

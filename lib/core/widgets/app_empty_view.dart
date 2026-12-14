@@ -1,4 +1,5 @@
 import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_role_style.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_icon_circle.dart';
@@ -52,7 +53,7 @@ class AppEmptyView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTextStyles.title.copyWith(
                 fontWeight: FontWeight.w700,
-                color: AppColors.onSurface,
+                color: AppRoleStyle.of(context).contentForeground,
               ),
             ),
             const SizedBox(height: 4),
@@ -61,7 +62,8 @@ class AppEmptyView extends StatelessWidget {
             message,
             textAlign: TextAlign.center,
             style: AppTextStyles.body.copyWith(
-              color: AppColors.onSurface.withValues(alpha: 0.8),
+              color: AppRoleStyle.of(context).contentForeground
+                  .withValues(alpha: 0.8),
             ),
           ),
           if (actionLabel != null) ...[

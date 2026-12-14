@@ -9,10 +9,12 @@ import 'package:hetta/features/admin/domain/entities/activity_entry.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One line of the activity log: what happened, to which order, by whom.
+/// On the order's own page the order number is left out ([showOrder]).
 class ActivityTile extends StatelessWidget {
-  const ActivityTile({super.key, required this.entry});
+  const ActivityTile({super.key, required this.entry, this.showOrder = true});
 
   final ActivityEntry entry;
+  final bool showOrder;
 
   String _what(AppLocalizations l10n, String lang) {
     String egp(String piasters) =>
@@ -28,6 +30,7 @@ class ActivityTile extends StatelessWidget {
       'fee_proposed' => l10n.activityFeeProposed(egp(entry.detail)),
       'fee_accepted' => l10n.activityFeeAccepted,
       'fee_declined' => l10n.activityFeeDeclined,
+      'admin_cancel' => l10n.activityAdminCancel(entry.detail),
       _ => entry.kind,
     };
   }
@@ -51,8 +54,10 @@ class ActivityTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${l10n.orderDetailsOrderNumber(entry.orderId)} · '
-                  '${_what(l10n, lang)}',
+                  showOrder
+                      ? '${l10n.orderDetailsOrderNumber(entry.orderId)} · '
+                            '${_what(l10n, lang)}'
+                      : _what(l10n, lang),
                   style: AppTextStyles.body.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -63,7 +68,7 @@ class ActivityTile extends StatelessWidget {
                     Formatters.formatDateTime(entry.at),
                   ].join(' · '),
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.6),
+                    color: AppColors.ink500,
                   ),
                 ),
               ],

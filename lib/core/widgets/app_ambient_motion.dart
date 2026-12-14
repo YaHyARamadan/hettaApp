@@ -2,8 +2,12 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Soft light blobs drifting slowly behind a screen, so the yellow pages
-/// feel alive. Stops when the system asks for reduced motion.
+/// A slow brand glow behind a screen. Stops when the system asks for
+/// reduced motion.
+///
+/// It is drawn with plain gradients and paths, never a blur filter, so it
+/// costs almost nothing on any phone (the old blurred blobs froze slower
+/// GPUs, most of all on the tabs that keep several pages alive).
 class AppAmbientMotion extends StatefulWidget {
   const AppAmbientMotion({super.key});
 
@@ -19,7 +23,7 @@ class _AppAmbientMotionState extends State<AppAmbientMotion>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 24),
+    duration: const Duration(seconds: 18),
   );
 
   @override
@@ -45,7 +49,7 @@ class _AppAmbientMotionState extends State<AppAmbientMotion>
     child: ExcludeSemantics(
       child: RepaintBoundary(
         child: CustomPaint(
-          painter: AmbientBlobsPainter(_controller),
+          painter: GlowMotionPainter(_controller),
           size: Size.infinite,
         ),
       ),
@@ -53,41 +57,40 @@ class _AppAmbientMotionState extends State<AppAmbientMotion>
   );
 }
 
-/// Paints the drifting blobs for the animation value of [progress].
-class AmbientBlobsPainter extends CustomPainter {
-  AmbientBlobsPainter(this.progress) : super(repaint: progress);
+/// Two soft brand lights high on the page drift slowly, like light through
+/// a window. Low contrast on purpose: it gives depth without noise.
+class GlowMotionPainter extends CustomPainter {
+  GlowMotionPainter(this.progress) : super(repaint: progress);
 
   final Animation<double> progress;
 
-  // Each blob: start x and y (0..1 of the size), radius (of the width),
-  // drift and phase, and how white it is.
-  static const List<(double, double, double, double, double, double)> _blobs = [
-    (0.15, 0.12, 0.32, 0.06, 0.0, 0.22),
-    (0.85, 0.28, 0.26, 0.08, 1.7, 0.16),
-    (0.30, 0.62, 0.38, 0.05, 3.1, 0.14),
-    (0.80, 0.82, 0.30, 0.07, 4.4, 0.18),
+  // Each light: x and y (0..1), radius (of the width), drift, phase, color.
+  static const List<(double, double, double, double, double, Color)> _lights = [
+    (0.15, 0.02, 0.85, 0.06, 0.0, Color(0x40FFC107)),
+    (0.90, 0.10, 0.70, 0.07, 2.4, Color(0x26FF8A3D)),
   ];
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
     final double t = progress.value * 2 * math.pi;
-    for (final (x, y, r, drift, phase, alpha) in _blobs) {
+    for (final (x, y, r, drift, phase, color) in _lights) {
       final Offset center = Offset(
         (x + drift * math.sin(t + phase)) * size.width,
-        (y + drift * math.cos(t * 0.8 + phase)) * size.height,
+        (y + drift * math.cos(t + phase)) * size.width,
       );
       final double radius = r * size.width;
       canvas.drawCircle(
         center,
         radius,
         Paint()
-          ..color = Colors.white.withValues(alpha: alpha)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.6),
+          ..shader = RadialGradient(colors: [color, color.withValues(alpha: 0)])
+              .createShader(Rect.fromCircle(center: center, radius: radius)),
       );
     }
   }
 
   @override
-  bool shouldRepaint(AmbientBlobsPainter oldDelegate) =>
+  bool shouldRepaint(GlowMotionPainter oldDelegate) =>
       oldDelegate.progress != progress;
 }

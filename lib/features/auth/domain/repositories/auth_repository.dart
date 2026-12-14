@@ -28,6 +28,11 @@ abstract interface class AuthRepository {
   /// Emails [email] a link that opens the app to choose a new password.
   Future<Either<Failure, Unit>> requestPasswordReset(String email);
 
+  /// Reads the account again from the server (its role and status), so a
+  /// role changed meanwhile, such as an approved rider application, moves
+  /// the app to the right pages.
+  Future<void> refreshAccount();
+
   /// Ends the session.
   Future<void> logout();
 }

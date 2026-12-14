@@ -1,5 +1,8 @@
 import 'package:get_it/get_it.dart';
+import 'package:hetta/core/storage/local_storage.dart';
 import 'package:hetta/features/addresses/domain/usecases/get_addresses_usecase.dart';
+import 'package:hetta/features/checkout/domain/usecases/get_delivery_quote_usecase.dart';
+import 'package:hetta/features/payment/domain/usecases/payment_usecases.dart';
 import 'package:hetta/features/requests/data/datasources/requests_remote_datasource.dart';
 import 'package:hetta/features/requests/data/repositories/requests_repository_impl.dart';
 import 'package:hetta/features/requests/domain/repositories/requests_repository.dart';
@@ -16,9 +19,14 @@ void registerRequestsFeature(GetIt getIt, {required SupabaseClient supabase}) {
       () => RequestsSupabaseDataSource(supabase),
     )
     ..registerLazySingleton<RequestsRepository>(
-      () => RequestsRepositoryImpl(getIt<RequestsRemoteDataSource>()),
+      () => RequestsRepositoryImpl(
+        getIt<RequestsRemoteDataSource>(),
+        getIt<LocalStorage>(),
+      ),
     )
     ..registerLazySingleton(() => CreateRequestUseCase(repo()))
+    ..registerLazySingleton(() => ShouldShowRequestIntroUseCase(repo()))
+    ..registerLazySingleton(() => MarkRequestIntroSeenUseCase(repo()))
     ..registerLazySingleton(() => GetMyRequestsUseCase(repo()))
     ..registerLazySingleton(() => GetOffersUseCase(repo()))
     ..registerLazySingleton(() => AcceptOfferUseCase(repo()))
@@ -28,7 +36,12 @@ void registerRequestsFeature(GetIt getIt, {required SupabaseClient supabase}) {
     ..registerFactory(
       () => NewRequestCubit(
         getIt<GetAddressesUseCase>(),
+        getIt<GetPaymentMethodsUseCase>(),
+        getIt<GetPreferredPaymentMethodUseCase>(),
+        getIt<ShouldShowRequestIntroUseCase>(),
+        getIt<MarkRequestIntroSeenUseCase>(),
         getIt<CreateRequestUseCase>(),
+        getIt<GetDeliveryQuoteUseCase>(),
       ),
     )
     ..registerFactory(
@@ -37,6 +50,7 @@ void registerRequestsFeature(GetIt getIt, {required SupabaseClient supabase}) {
         getIt<GetOffersUseCase>(),
         getIt<AcceptOfferUseCase>(),
         getIt<CancelRequestUseCase>(),
+        getIt<GetPaymentMethodsUseCase>(),
       ),
     )
     ..registerFactory(

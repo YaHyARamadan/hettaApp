@@ -50,6 +50,7 @@ OrderLine _line(Map<String, dynamic> json) => OrderLine(
         if ('${json['add_on_names'] ?? ''}'.isNotEmpty)
           '${json['add_on_names']}',
       ].join(' • '),
+  note: '${json['note'] ?? ''}',
 );
 
 List<Map<String, dynamic>> _maps(Object? value) => [
@@ -87,33 +88,44 @@ final class OrdersSupabaseDataSource implements OrdersRemoteDataSource {
   });
 
   @override
-  Future<OrderDetails> getOrderDetails(String orderId) =>
-      supabaseGuard(() async {
-        final Map<String, dynamic>? json = await _client
-            .from('orders')
-            .select(
-              'id,status,created_at,subtotal_piasters,delivery_fee_piasters,'
-              'discount_piasters,total_piasters,rating,'
-              'order_items(product_id,name,image_url,quantity,'
-              'unit_price_piasters,size_name,add_on_names)',
-            )
-            .eq('id', int.tryParse(orderId) ?? -1)
-            .maybeSingle();
-        if (json == null) {
-          throw ServerException('Order $orderId not found.', code: 404);
-        }
-        return OrderDetails(
-          id: '${json['id']}',
-          status: _status(json['status']),
-          createdAt: _date(json['created_at']),
-          lines: _maps(json['order_items']).map(_line).toList(),
-          subtotalInPiasters: _int(json['subtotal_piasters']),
-          deliveryFeeInPiasters: _int(json['delivery_fee_piasters']),
-          discountInPiasters: _int(json['discount_piasters']),
-          totalInPiasters: _int(json['total_piasters']),
-          rating: json['rating'] == null ? null : _int(json['rating']),
-        );
-      });
+  Future<OrderDetails> getOrderDetails(
+    String orderId,
+  ) => supabaseGuard(() async {
+    final Map<String, dynamic>? json = await _client
+        .from('orders')
+        .select(
+          'id,status,created_at,subtotal_piasters,delivery_fee_piasters,'
+          'discount_piasters,total_piasters,rating,payment_method,address_text,'
+          'request_kind,purchase_piasters,receipt_url,'
+          'order_items(product_id,name,image_url,quantity,'
+          'unit_price_piasters,size_name,add_on_names,note)',
+        )
+        .eq('id', int.tryParse(orderId) ?? -1)
+        .maybeSingle();
+    if (json == null) {
+      throw ServerException('Order $orderId not found.', code: 404);
+    }
+    return OrderDetails(
+      id: '${json['id']}',
+      status: _status(json['status']),
+      createdAt: _date(json['created_at']),
+      lines: _maps(json['order_items']).map(_line).toList(),
+      subtotalInPiasters: _int(json['subtotal_piasters']),
+      deliveryFeeInPiasters: _int(json['delivery_fee_piasters']),
+      discountInPiasters: _int(json['discount_piasters']),
+      totalInPiasters: _int(json['total_piasters']),
+      rating: json['rating'] == null ? null : _int(json['rating']),
+      paymentMethod: '${json['payment_method'] ?? 'cash'}',
+      addressText: '${json['address_text'] ?? ''}',
+      isPrivate: json['request_kind'] != null,
+      purchasePending:
+          json['request_kind'] != null && json['purchase_piasters'] == null,
+      receiptUrl: switch (json['receipt_url']) {
+        final String url when url.isNotEmpty => url,
+        _ => null,
+      },
+    );
+  });
 
   @override
   Future<void> rateOrder(String orderId, int stars) => supabaseGuard(

@@ -10,6 +10,7 @@ final class OrderLine extends Equatable {
     required this.quantity,
     required this.unitPriceInPiasters,
     this.optionsLabel = '',
+    this.note = '',
   });
 
   final String productId;
@@ -21,6 +22,9 @@ final class OrderLine extends Equatable {
   /// The size and add-ons it was ordered with, for display.
   final String optionsLabel;
 
+  /// What the customer asked for this product; empty for none.
+  final String note;
+
   int get totalInPiasters => unitPriceInPiasters * quantity;
 
   @override
@@ -31,6 +35,7 @@ final class OrderLine extends Equatable {
     quantity,
     unitPriceInPiasters,
     optionsLabel,
+    note,
   ];
 }
 
@@ -46,6 +51,11 @@ final class OrderDetails extends Equatable {
     required this.discountInPiasters,
     required this.totalInPiasters,
     this.rating,
+    this.paymentMethod = 'cash',
+    this.addressText = '',
+    this.isPrivate = false,
+    this.purchasePending = false,
+    this.receiptUrl,
   });
 
   final String id;
@@ -60,6 +70,22 @@ final class OrderDetails extends Equatable {
   /// The stars the user gave, once they rated it.
   final int? rating;
 
+  /// How it is paid: cash, card, wallet, instapay or vodafone_cash.
+  final String paymentMethod;
+
+  /// Where it goes, as the customer picked it; empty when unknown.
+  final String addressText;
+
+  /// A private order ("order anything"): the rider buys the items.
+  final bool isPrivate;
+
+  /// A private order whose items the rider has not bought yet: the total
+  /// is only the delivery so far.
+  final bool purchasePending;
+
+  /// The photo of the receipt the rider bought it with.
+  final String? receiptUrl;
+
   OrderDetails withStatus(OrderStatus value) => OrderDetails(
     id: id,
     status: value,
@@ -70,6 +96,11 @@ final class OrderDetails extends Equatable {
     discountInPiasters: discountInPiasters,
     totalInPiasters: totalInPiasters,
     rating: rating,
+    paymentMethod: paymentMethod,
+    addressText: addressText,
+    isPrivate: isPrivate,
+    purchasePending: purchasePending,
+    receiptUrl: receiptUrl,
   );
 
   OrderDetails withRating(int stars) => OrderDetails(
@@ -82,6 +113,11 @@ final class OrderDetails extends Equatable {
     discountInPiasters: discountInPiasters,
     totalInPiasters: totalInPiasters,
     rating: stars,
+    paymentMethod: paymentMethod,
+    addressText: addressText,
+    isPrivate: isPrivate,
+    purchasePending: purchasePending,
+    receiptUrl: receiptUrl,
   );
 
   @override
@@ -95,5 +131,10 @@ final class OrderDetails extends Equatable {
     discountInPiasters,
     totalInPiasters,
     rating,
+    paymentMethod,
+    addressText,
+    isPrivate,
+    purchasePending,
+    receiptUrl,
   ];
 }

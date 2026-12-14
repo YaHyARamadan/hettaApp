@@ -23,11 +23,7 @@ class MapCenterPin extends StatelessWidget {
           ),
         ],
       ),
-      child: const Icon(
-        AppIcons.location,
-        size: _size,
-        color: AppColors.onSurface,
-      ),
+      child: Icon(AppIcons.location, size: _size, color: AppColors.onSurface),
     ),
   );
 }

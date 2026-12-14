@@ -32,7 +32,7 @@ class AppQuickAddButton extends StatelessWidget {
             color: AppColors.primary,
             shape: BoxShape.circle,
           ),
-          child: const Icon(AppIcons.add, size: 18, color: AppColors.onSurface),
+          child: const Icon(AppIcons.add, size: 18, color: AppColors.onPrimary),
         ),
       ),
     ),

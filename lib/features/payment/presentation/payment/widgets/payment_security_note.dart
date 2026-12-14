@@ -13,19 +13,17 @@ class PaymentSecurityNote extends StatelessWidget {
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
       color: AppColors.surfaceCream.withValues(alpha: 0.6),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
     ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Icon(AppIcons.shield, color: AppColors.onSurface),
+        Icon(AppIcons.shield, color: AppColors.onSurface),
         const SizedBox(width: 12),
         Flexible(
           child: Text(
             AppLocalizations.of(context).paymentSecurityNote,
-            style: AppTextStyles.caption.copyWith(
-              color: AppColors.onSurface.withValues(alpha: 0.8),
-            ),
+            style: AppTextStyles.caption.copyWith(color: AppColors.ink700),
           ),
         ),
       ],

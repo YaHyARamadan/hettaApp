@@ -31,7 +31,7 @@ class ExtraFeeCard extends StatelessWidget {
         children: [
           Text(
             l10n.trackingExtraFeeTitle(fee),
-            style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w800),
+            style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
           Text(l10n.trackingExtraFeeBody, style: AppTextStyles.caption),
@@ -48,8 +48,8 @@ class ExtraFeeCard extends StatelessWidget {
               Expanded(
                 child: FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.onSurface,
-                    foregroundColor: AppColors.onSecondary,
+                    backgroundColor: AppColors.action,
+                    foregroundColor: AppColors.onAction,
                   ),
                   onPressed: () => onAnswer(true),
                   child: Text(l10n.trackingExtraFeeAccept),

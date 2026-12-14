@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
+import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/features/auth/presentation/otp/cubit/otp_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pinput/pinput.dart';
@@ -27,9 +28,8 @@ class OtpCodeField extends StatelessWidget {
     final PinTheme pinTheme = PinTheme(
       width: 36,
       height: 58,
-      textStyle: const TextStyle(
+      textStyle: AppTextStyles.headline.copyWith(
         fontSize: 24,
-        fontWeight: FontWeight.w700,
         color: AppColors.onPrimary,
       ),
       decoration: const BoxDecoration(

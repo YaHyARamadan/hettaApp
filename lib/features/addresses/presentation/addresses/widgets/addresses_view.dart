@@ -46,7 +46,7 @@ class AddressesView extends StatelessWidget {
     final String languageCode = Localizations.localeOf(context).languageCode;
     final Object? added = await context.pushNamed(RouteNames.addAddress);
     // A saved address shows up in the list.
-    if (added == true) await cubit.load(languageCode);
+    if (added != null) await cubit.load(languageCode);
   }
 
   @override

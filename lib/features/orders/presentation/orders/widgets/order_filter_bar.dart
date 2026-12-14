@@ -25,6 +25,7 @@ class OrderFilterBar extends StatelessWidget {
     };
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [
           for (final MapEntry<OrdersFilter, String> entry in labels.entries)

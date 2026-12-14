@@ -58,8 +58,8 @@ class ViewCartBar extends StatelessWidget {
                           icon: const Icon(AppIcons.arrowForward),
                           label: Text(l10n.cartViewCart),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.onSurface,
-                            foregroundColor: AppColors.onSecondary,
+                            backgroundColor: AppColors.action,
+                            foregroundColor: AppColors.onAction,
                             minimumSize: const Size(0, 48),
                             shape: const StadiumBorder(),
                           ),

@@ -21,7 +21,7 @@ class MapTopBar extends StatelessWidget {
           child: IconButton(
             tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: () => context.canPop() ? context.pop() : context.go('/'),
-            icon: const Icon(AppIcons.back, color: AppColors.onSurface),
+            icon: Icon(AppIcons.back, color: AppColors.onSurface),
           ),
         ),
         const SizedBox(width: 8),

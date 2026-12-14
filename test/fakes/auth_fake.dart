@@ -79,6 +79,15 @@ final class FakeAuthRepository implements AuthRepository {
   Future<Either<Failure, Unit>> changePassword(String newPassword) async =>
       const Right(unit);
 
+  /// The role the server gives on the next [refreshAccount]; null keeps it.
+  String? roleOnServer;
+
+  @override
+  Future<void> refreshAccount() async {
+    final String? role = roleOnServer;
+    if (role != null) _session.setRole(role);
+  }
+
   @override
   Future<void> logout() async => _session.markSignedOut();
 }

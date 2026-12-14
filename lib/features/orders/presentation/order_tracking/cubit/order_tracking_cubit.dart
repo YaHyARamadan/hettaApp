@@ -16,7 +16,7 @@ final class OrderTrackingCubit extends Cubit<OrderTrackingState> {
 
   /// How often an order that is still in progress is re-read, so the screen
   /// follows the shop moving it along.
-  static const Duration refreshEvery = Duration(seconds: 15);
+  static const Duration refreshEvery = Duration(seconds: 8);
 
   /// Loads the tracking for [orderId]. With [silent] set, the current content
   /// stays on screen while it refreshes (pull to refresh).
@@ -65,10 +65,15 @@ final class OrderTrackingCubit extends Cubit<OrderTrackingState> {
     required String orderId,
     required String languageCode,
     required bool accept,
+    String? priceChangeId,
   }) async {
     final RespondToExtraFeeUseCase? respond = _respondToFee;
     if (respond == null) return null;
-    final result = await respond(orderId, accept: accept);
+    final result = await respond(
+      orderId,
+      accept: accept,
+      priceChangeId: priceChangeId,
+    );
     if (isClosed) return null;
     await load(orderId: orderId, languageCode: languageCode, silent: true);
     return result.getLeft().toNullable();

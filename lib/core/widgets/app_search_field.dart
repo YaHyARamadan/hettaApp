@@ -1,9 +1,10 @@
+import 'package:hetta/core/theme/app_radii.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The cream pill search field. With [readOnly] set it acts as a button that
+/// The search field: a quiet grey bar with the search icon. With [readOnly] set it acts as a button that
 /// opens the search screen through [onTap]; otherwise it is a real input.
 class AppSearchField extends StatelessWidget {
   const AppSearchField({
@@ -28,20 +29,11 @@ class AppSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OutlineInputBorder border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(28),
-      borderSide: BorderSide.none,
+      borderRadius: AppRadii.cardAll,
+      borderSide: BorderSide(color: AppColors.line),
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 8,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
+    return Material(
+      type: MaterialType.transparency,
       child: TextField(
         controller: controller,
         onChanged: onChanged,
@@ -53,16 +45,16 @@ class AppSearchField extends StatelessWidget {
         style: AppTextStyles.body.copyWith(color: AppColors.onSurface),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: AppTextStyles.body.copyWith(
-            color: AppColors.onSurface.withValues(alpha: 0.6),
-          ),
-          prefixIcon: const Icon(AppIcons.search, color: AppColors.onSurface),
+          hintStyle: AppTextStyles.body.copyWith(color: AppColors.ink500),
+          prefixIcon: Icon(AppIcons.search, color: AppColors.ink700),
           filled: true,
-          fillColor: AppColors.surfaceCream,
-          contentPadding: const EdgeInsets.symmetric(vertical: 16),
+          fillColor: AppColors.surface,
+          contentPadding: const EdgeInsets.symmetric(vertical: 14),
           border: border,
           enabledBorder: border,
-          focusedBorder: border,
+          focusedBorder: border.copyWith(
+            borderSide: BorderSide(color: AppColors.ink900, width: 1.2),
+          ),
         ),
       ),
     );

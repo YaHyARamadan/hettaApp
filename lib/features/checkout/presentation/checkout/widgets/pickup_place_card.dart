@@ -31,12 +31,11 @@ class PickupPlaceCard extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final PickupPoint? chosen = pickup;
     return AppSurfaceCard(
-      borderRadius: 20,
       onTap: () => _pick(context),
-      padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 4, 10),
       child: Row(
         children: [
-          const Icon(AppIcons.storefront, color: AppColors.accent),
+          Icon(AppIcons.storefront, color: AppColors.onSurface),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -53,7 +52,7 @@ class PickupPlaceCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.onSurface.withValues(alpha: 0.7),
+                    color: AppColors.ink500,
                   ),
                 ),
               ],
@@ -66,7 +65,7 @@ class PickupPlaceCard extends StatelessWidget {
               icon: const Icon(AppIcons.close),
             )
           else
-            const Icon(AppIcons.chevronForward),
+            Icon(AppIcons.chevronForward, color: AppColors.ink500),
         ],
       ),
     );

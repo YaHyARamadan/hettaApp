@@ -33,6 +33,7 @@ class SearchResultsGrid extends StatelessWidget {
             name: product.name,
             priceInPiasters: product.priceInPiasters,
             imageUrl: product.imageUrl,
+            originalPriceInPiasters: product.originalPriceInPiasters,
             addLabel: addLabel,
             onAdd: () => onAddToCart(product),
           );

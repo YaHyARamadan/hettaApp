@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
-import 'package:hetta/core/theme/app_gradients.dart';
 import 'package:hetta/features/home/presentation/home/cubit/home_cubit.dart';
 import 'package:hetta/features/home/presentation/home/cubit/home_state.dart';
 import 'package:hetta/core/errors/failure_message.dart';
+import 'package:hetta/features/home/presentation/home/widgets/home_backdrop.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeView extends StatefulWidget {
@@ -52,23 +52,24 @@ class HomeViewState extends State<HomeView> {
       child: BlocBuilder<HomeCubit, HomeState>(
         builder: (BuildContext context, HomeState state) =>
             AnnotatedRegion<SystemUiOverlayStyle>(
-              value: const SystemUiOverlayStyle(
+              value: SystemUiOverlayStyle(
                 statusBarColor: Colors.transparent,
-                statusBarIconBrightness: Brightness.dark,
-                statusBarBrightness: Brightness.light,
+                statusBarIconBrightness: AppColors.isDark
+                    ? Brightness.light
+                    : Brightness.dark,
+                statusBarBrightness: AppColors.isDark
+                    ? Brightness.dark
+                    : Brightness.light,
               ),
               child: Scaffold(
                 backgroundColor: Colors.transparent,
                 extendBodyBehindAppBar: true,
-                body: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: AppGradients.primaryVertical,
-                  ),
+                body: HomeBackdrop(
                   child: SafeArea(
                     top: false,
                     child: RefreshIndicator(
-                      color: AppColors.onPrimary,
-                      backgroundColor: AppColors.surfaceCream,
+                      color: AppColors.ink900,
+                      backgroundColor: AppColors.surface,
                       onRefresh: _refresh,
                       child: HomeScroll(state: state),
                     ),

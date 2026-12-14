@@ -53,4 +53,7 @@ final class OrderTrackingMockDataSource
 
   @override
   Future<void> respondToFee(String orderId, {required bool accept}) async {}
+
+  @override
+  Future<void> respondToPrice(String changeId, {required bool accept}) async {}
 }

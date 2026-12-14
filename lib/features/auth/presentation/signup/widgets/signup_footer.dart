@@ -48,7 +48,7 @@ class SignupFooter extends StatelessWidget {
               ),
               child: Text(
                 l10n.loginLink,
-                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w800),
+                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
               ),
             ),
           ],

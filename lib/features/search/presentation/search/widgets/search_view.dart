@@ -82,6 +82,7 @@ class SearchViewState extends State<SearchView> {
                           state: state,
                           onRetry: cubit.retry,
                           onAddToCart: _addToCart,
+                          onSort: cubit.setSort,
                         ),
                         const SliverToBoxAdapter(child: SizedBox(height: 32)),
                       ],

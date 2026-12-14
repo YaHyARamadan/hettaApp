@@ -139,7 +139,7 @@
   "@paymentCardTitle": {
     "description": "paymentCardTitle"
   },
-  "paymentCardSubtitle": "ادفع أونلاين بأمان",
+  "paymentCardSubtitle": "ادفع بالكارت للمندوب لما الطلب يوصل",
   "@paymentCardSubtitle": {
     "description": "paymentCardSubtitle"
   },
@@ -1185,14 +1185,6 @@
   "@roleRider": {
     "description": "roleRider"
   },
-  "riderTabAvailable": "متاحة",
-  "@riderTabAvailable": {
-    "description": "riderTabAvailable"
-  },
-  "riderTabMine": "توصيلاتي",
-  "@riderTabMine": {
-    "description": "riderTabMine"
-  },
   "riderNoAvailable": "مفيش طلبات متاحة دلوقتي.",
   "@riderNoAvailable": {
     "description": "riderNoAvailable"
@@ -1204,14 +1196,6 @@
   "riderClaim": "استلم الطلب",
   "@riderClaim": {
     "description": "riderClaim"
-  },
-  "riderPickedUp": "استلمته",
-  "@riderPickedUp": {
-    "description": "riderPickedUp"
-  },
-  "riderDelivered": "اتسلّم",
-  "@riderDelivered": {
-    "description": "riderDelivered"
   },
   "riderCallCustomer": "كلّم العميل",
   "@riderCallCustomer": {
@@ -1330,22 +1314,6 @@
   "riderReject": "ارفض",
   "@riderReject": {
     "description": "riderReject"
-  },
-  "riderAcceptTitle": "استلم الطلب ده",
-  "@riderAcceptTitle": {
-    "description": "riderAcceptTitle"
-  },
-  "riderExtraFeeHint": "اختياري: رسوم زيادة للطلب ده (محل بعيد أو حاجات تقيلة). لازم العميل يوافق قبل ما تستلم.",
-  "@riderExtraFeeHint": {
-    "description": "riderExtraFeeHint"
-  },
-  "riderExtraFee": "رسوم زيادة (ج.م)",
-  "@riderExtraFee": {
-    "description": "riderExtraFee"
-  },
-  "chatWithCustomer": "كلّم العميل شات",
-  "@chatWithCustomer": {
-    "description": "chatWithCustomer"
   },
   "chatWithRider": "كلّم المندوب شات",
   "@chatWithRider": {
@@ -1590,23 +1558,19 @@
   "@placesPickOnMap": {
     "description": "placesPickOnMap"
   },
-  "placesInvalid": "اكتب الاسمين وحدد المكان على الخريطة.",
+  "placesInvalid": "اكتب الاسمين وحدد المكان على الخريطة. التقييم من 0 لـ 5، والخصم من 1 لـ 90، والمواعيد زي 09:30.",
   "@placesInvalid": {
     "description": "placesInvalid"
-  },
-  "riderTabRequests": "طلبات خاصة",
-  "@riderTabRequests": {
-    "description": "riderTabRequests"
   },
   "requestTitle": "اطلب أي حاجة",
   "@requestTitle": {
     "description": "requestTitle"
   },
-  "requestCardHint": "من أي محل على الخريطة، والمناديب يبعتولك أسعار",
+  "requestCardHint": "من أي محل على الخريطة، ويوصلك زي أي طلب",
   "@requestCardHint": {
     "description": "requestCardHint"
   },
-  "requestIntro": "اكتب اللي محتاجه. المناديب هيبعتوا أسعار وانت تختار.",
+  "requestIntro": "اكتب اللي محتاجه، وطيار يشتريه ويجيبهولك.",
   "@requestIntro": {
     "description": "requestIntro"
   },
@@ -1614,23 +1578,15 @@
   "@requestHint": {
     "description": "requestHint"
   },
-  "requestPickPlace": "تشتريه منين (حدد على الخريطة)",
-  "@requestPickPlace": {
-    "description": "requestPickPlace"
-  },
-  "requestDeliverTo": "يتوصل على",
-  "@requestDeliverTo": {
-    "description": "requestDeliverTo"
-  },
-  "requestSend": "ابعت الطلب",
+  "requestSend": "اطلب دلوقتي",
   "@requestSend": {
     "description": "requestSend"
   },
-  "requestSent": "اتبعت. المناديب هيبعتولك أسعار.",
+  "requestSent": "طلبك اتسجل، وطيار هياخده قريب.",
   "@requestSent": {
     "description": "requestSent"
   },
-  "requestInvalid": "اكتب اللي عايزه وحدد المكان والعنوان.",
+  "requestInvalid": "اختار النوع واكتب اللي عايزه وحدد منين ولفين.",
   "@requestInvalid": {
     "description": "requestInvalid"
   },
@@ -1658,10 +1614,6 @@
   "@requestNoOffers": {
     "description": "requestNoOffers"
   },
-  "requestsNoneOpen": "مفيش طلبات مفتوحة دلوقتي.",
-  "@requestsNoneOpen": {
-    "description": "requestsNoneOpen"
-  },
   "requestFrom": "من",
   "@requestFrom": {
     "description": "requestFrom"
@@ -1681,10 +1633,6 @@
   "requestItemsPrice": "سعر الحاجات (ج.م)",
   "@requestItemsPrice": {
     "description": "requestItemsPrice"
-  },
-  "requestDeliveryPrice": "رسوم التوصيل (ج.م)",
-  "@requestDeliveryPrice": {
-    "description": "requestDeliveryPrice"
   },
   "requestNote": "ملاحظة (اختياري)",
   "@requestNote": {
@@ -1716,18 +1664,6 @@
     "description": "requestMyOffer",
     "placeholders": {
       "price": {
-        "type": "String"
-      }
-    }
-  },
-  "requestOfferBreakdown": "الحاجات {items} + التوصيل {delivery}",
-  "@requestOfferBreakdown": {
-    "description": "requestOfferBreakdown",
-    "placeholders": {
-      "items": {
-        "type": "String"
-      },
-      "delivery": {
         "type": "String"
       }
     }
@@ -1820,7 +1756,7 @@
   "@storeAcceptsOrders": {
     "description": "storeAcceptsOrders"
   },
-  "storeHours": "مفتوح من {from} لـ {to}",
+  "storeHours": "المواعيد من {from} لـ {to}",
   "@storeHours": {
     "description": "storeHours",
     "placeholders": {
@@ -1849,5 +1785,1636 @@
         "type": "int"
       }
     }
-  }
+  },
+  "paymentInstapayTitle": "انستاباي",
+  "@paymentInstapayTitle": {
+    "description": "paymentInstapayTitle"
+  },
+  "paymentInstapaySubtitle": "حوّل الإجمالي وبعدين اكتب بيانات التحويل",
+  "@paymentInstapaySubtitle": {
+    "description": "paymentInstapaySubtitle"
+  },
+  "paymentVodafoneTitle": "فودافون كاش",
+  "@paymentVodafoneTitle": {
+    "description": "paymentVodafoneTitle"
+  },
+  "paymentVodafoneSubtitle": "حوّل من محفظة فودافون كاش",
+  "@paymentVodafoneSubtitle": {
+    "description": "paymentVodafoneSubtitle"
+  },
+  "paymentTransferTo": "حوّل الإجمالي على",
+  "@paymentTransferTo": {
+    "description": "paymentTransferTo"
+  },
+  "paymentTransferNoAccount": "المندوب هيبعتلك الرقم في شات الطلب. اكتب رقمك تحت.",
+  "@paymentTransferNoAccount": {
+    "description": "paymentTransferNoAccount"
+  },
+  "paymentReferenceLabel": "رقم العملية أو الرقم اللي حوّلت منه",
+  "@paymentReferenceLabel": {
+    "description": "paymentReferenceLabel"
+  },
+  "paymentReferenceHint": "مثلاً 01012345678",
+  "@paymentReferenceHint": {
+    "description": "paymentReferenceHint"
+  },
+  "paymentReferenceNeeded": "اكتب بيانات التحويل علشان تأكد الطلب",
+  "@paymentReferenceNeeded": {
+    "description": "paymentReferenceNeeded"
+  },
+  "paymentAccountCopied": "اتنسخ",
+  "@paymentAccountCopied": {
+    "description": "paymentAccountCopied"
+  },
+  "checkoutAddAddress": "ضيف عنوان جديد على الخريطة",
+  "@checkoutAddAddress": {
+    "description": "checkoutAddAddress"
+  },
+  "staffCard": "كارت عند الاستلام (ماكينة)",
+  "@staffCard": {
+    "description": "staffCard"
+  },
+  "staffTransfer": "دفع بتحويل: راجع البيانات في الشات",
+  "@staffTransfer": {
+    "description": "staffTransfer"
+  },
+  "adminOfferStyle": "ستايل الإعلان",
+  "@adminOfferStyle": {
+    "description": "adminOfferStyle"
+  },
+  "adminOfferFeatured": "إعلان كبير فوق",
+  "@adminOfferFeatured": {
+    "description": "adminOfferFeatured"
+  },
+  "adminOfferFeaturedHint": "بيظهر بعرض الشاشة فوق باقي العروض",
+  "@adminOfferFeaturedHint": {
+    "description": "adminOfferFeaturedHint"
+  },
+  "riderStepAccepted": "قبل الطلب",
+  "@riderStepAccepted": {
+    "description": "riderStepAccepted"
+  },
+  "riderStepAtStore": "وصل المطعم",
+  "@riderStepAtStore": {
+    "description": "riderStepAtStore"
+  },
+  "riderStepPickedUp": "استلم الطلب",
+  "@riderStepPickedUp": {
+    "description": "riderStepPickedUp"
+  },
+  "riderStepArrived": "وصل عند العميل",
+  "@riderStepArrived": {
+    "description": "riderStepArrived"
+  },
+  "riderStepDelivered": "سلّم الطلب",
+  "@riderStepDelivered": {
+    "description": "riderStepDelivered"
+  },
+  "riderMarkAtStore": "وصلت المطعم",
+  "@riderMarkAtStore": {
+    "description": "riderMarkAtStore"
+  },
+  "riderMarkPickedUp": "استلمت الطلب",
+  "@riderMarkPickedUp": {
+    "description": "riderMarkPickedUp"
+  },
+  "riderMarkArrived": "وصلت عند العميل",
+  "@riderMarkArrived": {
+    "description": "riderMarkArrived"
+  },
+  "riderMarkDelivered": "سلّمت الطلب",
+  "@riderMarkDelivered": {
+    "description": "riderMarkDelivered"
+  },
+  "riderSteps": "خطوات التوصيل",
+  "@riderSteps": {
+    "description": "riderSteps"
+  },
+  "riderRating": "تقييمك",
+  "@riderRating": {
+    "description": "riderRating"
+  },
+  "riderRatingsCount": "{count} تقييم",
+  "@riderRatingsCount": {
+    "description": "riderRatingsCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "riderDeliveredTotal": "طلبات وصّلتها",
+  "@riderDeliveredTotal": {
+    "description": "riderDeliveredTotal"
+  },
+  "riderDeliveredToday": "النهارده",
+  "@riderDeliveredToday": {
+    "description": "riderDeliveredToday"
+  },
+  "riderNoRatingsYet": "لسه مفيش تقييمات",
+  "@riderNoRatingsYet": {
+    "description": "riderNoRatingsYet"
+  },
+  "trackProgressTitle": "حالة الطلب",
+  "@trackProgressTitle": {
+    "description": "trackProgressTitle"
+  },
+  "trackPlaced": "استلمنا طلبك",
+  "@trackPlaced": {
+    "description": "trackPlaced"
+  },
+  "trackRiderAccepted": "الطيار قبل طلبك",
+  "@trackRiderAccepted": {
+    "description": "trackRiderAccepted"
+  },
+  "trackAtStore": "الطيار في المطعم",
+  "@trackAtStore": {
+    "description": "trackAtStore"
+  },
+  "trackPickedUp": "طلبك في الطريق ليك",
+  "@trackPickedUp": {
+    "description": "trackPickedUp"
+  },
+  "trackArrived": "الطيار وصل عندك",
+  "@trackArrived": {
+    "description": "trackArrived"
+  },
+  "trackDelivered": "تم التوصيل",
+  "@trackDelivered": {
+    "description": "trackDelivered"
+  },
+  "trackWaitingRider": "مستنيين طيار",
+  "@trackWaitingRider": {
+    "description": "trackWaitingRider"
+  },
+  "trackOpenInMaps": "افتح الطريق في خرائط جوجل",
+  "@trackOpenInMaps": {
+    "description": "trackOpenInMaps"
+  },
+  "trackRouteSummary": "{km} كم · حوالي {minutes} دقيقة",
+  "@trackRouteSummary": {
+    "description": "trackRouteSummary",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "placeRoute": "الطريق للمكان ده",
+  "@placeRoute": {
+    "description": "placeRoute"
+  },
+  "roleManager": "مدير الشركة",
+  "@roleManager": {
+    "description": "roleManager"
+  },
+  "adminMakeManager": "خليه مدير شركة",
+  "@adminMakeManager": {
+    "description": "adminMakeManager"
+  },
+  "supportOrderProblem": "عندك مشكلة في الطلب؟",
+  "@supportOrderProblem": {
+    "description": "supportOrderProblem"
+  },
+  "supportContactDesk": "كلّم خدمة العملاء",
+  "@supportContactDesk": {
+    "description": "supportContactDesk"
+  },
+  "supportProblemHint": "مشكلتك هتوصل لفريق خدمة العملاء على طول",
+  "@supportProblemHint": {
+    "description": "supportProblemHint"
+  },
+  "notificationsChannel": "تحديثات حتة",
+  "@notificationsChannel": {
+    "description": "notificationsChannel"
+  },
+  "accountSettings": "الإعدادات",
+  "@accountSettings": {
+    "description": "accountSettings"
+  },
+  "rateRiderNow": "قيّم الطيار",
+  "@rateRiderNow": {
+    "description": "rateRiderNow"
+  },
+  "paymentPending": "مستني تأكيد العميل",
+  "@paymentPending": {
+    "description": "paymentPending"
+  },
+  "paymentConfirmed": "متأكد",
+  "@paymentConfirmed": {
+    "description": "paymentConfirmed"
+  },
+  "paymentDisputed": "العميل قال إنه مش هو",
+  "@paymentDisputed": {
+    "description": "paymentDisputed"
+  },
+  "chatPriceTitle": "طلب سعر جديد",
+  "@chatPriceTitle": {
+    "description": "chatPriceTitle"
+  },
+  "chatPriceWaiting": "مستني رد العميل",
+  "@chatPriceWaiting": {
+    "description": "chatPriceWaiting"
+  },
+  "chatPriceAccepted": "العميل وافق",
+  "@chatPriceAccepted": {
+    "description": "chatPriceAccepted"
+  },
+  "chatPriceDeclined": "العميل رفض",
+  "@chatPriceDeclined": {
+    "description": "chatPriceDeclined"
+  },
+  "chatPaymentTitle": "دفع متسجل",
+  "@chatPaymentTitle": {
+    "description": "chatPaymentTitle"
+  },
+  "chatPaymentRef": "رقم العملية: {ref}",
+  "@chatPaymentRef": {
+    "description": "chatPaymentRef",
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPaymentMine": "أيوه ده أنا",
+  "@chatPaymentMine": {
+    "description": "chatPaymentMine"
+  },
+  "chatPaymentNotMe": "مش أنا",
+  "@chatPaymentNotMe": {
+    "description": "chatPaymentNotMe"
+  },
+  "chatPaymentReported": "اتفتح بلاغ، وخدمة العملاء هتتواصل معاك.",
+  "@chatPaymentReported": {
+    "description": "chatPaymentReported"
+  },
+  "chatReadOnly": "إنت بتراجع الشات ده",
+  "@chatReadOnly": {
+    "description": "chatReadOnly"
+  },
+  "trackingPriceTitle": "الطيار طالب {amount}",
+  "@trackingPriceTitle": {
+    "description": "trackingPriceTitle",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingPriceBody": "بدل {old}. طلبك مستني ردك.",
+  "@trackingPriceBody": {
+    "description": "trackingPriceBody",
+    "placeholders": {
+      "old": {
+        "type": "String"
+      }
+    }
+  },
+  "requestTrack": "تتبع الطلب",
+  "@requestTrack": {
+    "description": "requestTrack"
+  },
+  "riderWaitingPrice": "مستني العميل يرد على السعر الجديد",
+  "@riderWaitingPrice": {
+    "description": "riderWaitingPrice"
+  },
+  "riderPaymentAmount": "المبلغ (ج.م)",
+  "@riderPaymentAmount": {
+    "description": "riderPaymentAmount"
+  },
+  "riderPaymentInvalid": "اكتب المبلغ، ورقم العملية لو تحويل",
+  "@riderPaymentInvalid": {
+    "description": "riderPaymentInvalid"
+  },
+  "walletTitle": "محفظتي",
+  "@walletTitle": {
+    "description": "walletTitle"
+  },
+  "walletCollected": "كاش",
+  "@walletCollected": {
+    "description": "walletCollected"
+  },
+  "walletTransfers": "تحويلات",
+  "@walletTransfers": {
+    "description": "walletTransfers"
+  },
+  "walletEarnings": "أرباحي",
+  "@walletEarnings": {
+    "description": "walletEarnings"
+  },
+  "walletOrders": "طلبات",
+  "@walletOrders": {
+    "description": "walletOrders"
+  },
+  "walletSettled": "مفيش حاجة عليك",
+  "@walletSettled": {
+    "description": "walletSettled"
+  },
+  "walletStatement": "كشف الحساب",
+  "@walletStatement": {
+    "description": "walletStatement"
+  },
+  "walletEmpty": "لسه مفيش فلوس متسجلة.",
+  "@walletEmpty": {
+    "description": "walletEmpty"
+  },
+  "ledgerCollected": "استلمت",
+  "@ledgerCollected": {
+    "description": "ledgerCollected"
+  },
+  "ledgerTransfer": "تحويل",
+  "@ledgerTransfer": {
+    "description": "ledgerTransfer"
+  },
+  "ledgerEarning": "ربح",
+  "@ledgerEarning": {
+    "description": "ledgerEarning"
+  },
+  "ledgerSettlement": "ورّدت",
+  "@ledgerSettlement": {
+    "description": "ledgerSettlement"
+  },
+  "ledgerOrder": "الطلب رقم #{order}",
+  "@ledgerOrder": {
+    "description": "ledgerOrder",
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTabFinance": "الفلوس",
+  "@adminTabFinance": {
+    "description": "adminTabFinance"
+  },
+  "adminFinanceFlagged": "اللي محتاج مراجعة بس",
+  "@adminFinanceFlagged": {
+    "description": "adminFinanceFlagged"
+  },
+  "adminFinanceEmpty": "مفيش مدفوعات متسجلة.",
+  "@adminFinanceEmpty": {
+    "description": "adminFinanceEmpty"
+  },
+  "adminFinanceOpenChat": "افتح الشات",
+  "@adminFinanceOpenChat": {
+    "description": "adminFinanceOpenChat"
+  },
+  "adminFinanceSettle": "سجّل توريد",
+  "@adminFinanceSettle": {
+    "description": "adminFinanceSettle"
+  },
+  "adminFinanceSettleTitle": "فلوس ورّدها {rider}",
+  "@adminFinanceSettleTitle": {
+    "description": "adminFinanceSettleTitle",
+    "placeholders": {
+      "rider": {
+        "type": "String"
+      }
+    }
+  },
+  "adminFinanceSettleNote": "ملاحظة (اختياري)",
+  "@adminFinanceSettleNote": {
+    "description": "adminFinanceSettleNote"
+  },
+  "adminFinanceSaved": "اتسجل",
+  "@adminFinanceSaved": {
+    "description": "adminFinanceSaved"
+  },
+  "adminFinanceCheck": "راجع",
+  "@adminFinanceCheck": {
+    "description": "adminFinanceCheck"
+  },
+  "adminFinanceMismatch": "إجمالي الطلب: {total}",
+  "@adminFinanceMismatch": {
+    "description": "adminFinanceMismatch",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "adminFinanceOrderLine": "#{order} · {customer}",
+  "@adminFinanceOrderLine": {
+    "description": "adminFinanceOrderLine",
+    "placeholders": {
+      "order": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "adminKpiToday": "النهاردة",
+  "@adminKpiToday": {
+    "description": "adminKpiToday"
+  },
+  "adminKpiActive": "شغالة",
+  "@adminKpiActive": {
+    "description": "adminKpiActive"
+  },
+  "adminKpiDelivered": "اتسلمت",
+  "@adminKpiDelivered": {
+    "description": "adminKpiDelivered"
+  },
+  "adminKpiSales": "المبيعات",
+  "@adminKpiSales": {
+    "description": "adminKpiSales"
+  },
+  "pickupPhotoTitle": "صورة الطلب",
+  "@pickupPhotoTitle": {
+    "description": "pickupPhotoTitle"
+  },
+  "pickupPhotoHint": "صوّر الطلب وأنت في المطعم. العميل والإدارة هيشوفوها في الشات.",
+  "@pickupPhotoHint": {
+    "description": "pickupPhotoHint"
+  },
+  "pickupPhotoTake": "صوّر",
+  "@pickupPhotoTake": {
+    "description": "pickupPhotoTake"
+  },
+  "pickupPhotoRetake": "صوّر تاني",
+  "@pickupPhotoRetake": {
+    "description": "pickupPhotoRetake"
+  },
+  "pickupPhotoConfirm": "أكد الاستلام",
+  "@pickupPhotoConfirm": {
+    "description": "pickupPhotoConfirm"
+  },
+  "chatPickupPhoto": "الطلب وقت الاستلام",
+  "@chatPickupPhoto": {
+    "description": "chatPickupPhoto"
+  },
+  "priceReasonDistance": "المسافة {km} كم",
+  "@priceReasonDistance": {
+    "description": "priceReasonDistance",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPricingTitle": "تسعير التوصيل",
+  "@adminPricingTitle": {
+    "description": "adminPricingTitle"
+  },
+  "adminPricingHint": "سعر أساسي + سعر الكيلو، بين الحد الأدنى والأقصى.",
+  "@adminPricingHint": {
+    "description": "adminPricingHint"
+  },
+  "adminPricingBase": "السعر الأساسي",
+  "@adminPricingBase": {
+    "description": "adminPricingBase"
+  },
+  "adminPricingPerKm": "سعر الكيلو",
+  "@adminPricingPerKm": {
+    "description": "adminPricingPerKm"
+  },
+  "adminPricingMin": "الحد الأدنى",
+  "@adminPricingMin": {
+    "description": "adminPricingMin"
+  },
+  "adminPricingMax": "الحد الأقصى",
+  "@adminPricingMax": {
+    "description": "adminPricingMax"
+  },
+  "adminPricingSave": "احفظ التسعير",
+  "@adminPricingSave": {
+    "description": "adminPricingSave"
+  },
+  "adminPricingSaved": "التسعير اتحفظ",
+  "@adminPricingSaved": {
+    "description": "adminPricingSaved"
+  },
+  "adminPricingExample": "٥ كم بـ {fee}",
+  "@adminPricingExample": {
+    "description": "adminPricingExample",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSortBest": "الأنسب",
+  "@searchSortBest": {
+    "description": "searchSortBest"
+  },
+  "searchSortPriceLow": "الأرخص",
+  "@searchSortPriceLow": {
+    "description": "searchSortPriceLow"
+  },
+  "searchSortPriceHigh": "الأغلى",
+  "@searchSortPriceHigh": {
+    "description": "searchSortPriceHigh"
+  },
+  "searchResultCount": "{count} نتيجة",
+  "@searchResultCount": {
+    "description": "searchResultCount",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutDistance": "{km} كم بالطريق",
+  "@checkoutDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutDeliveryOffer": "خصم {percent}% على التوصيل",
+  "@checkoutDeliveryOffer": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutDeliveryFree": "توصيل مجاني",
+  "adminPricingNoOffer": "من غير عرض",
+  "adminPricingDistance": "المسافة",
+  "adminPricingCustomerPays": "العميل يدفع",
+  "adminPricingRiderGets": "المندوب ياخد",
+  "adminPricingCompanyKeeps": "الشركة تكسب",
+  "adminPricingRoadFactor": "معامل الطريق (مسافة الخريطة × المعامل، مثلاً 1.3)",
+  "adminPricingOfferTitle": "عرض التوصيل",
+  "adminPricingOfferHint": "السالب خصم على أي توصيل، والموجب زيادة. المندوب بياخد نسبته من السعر الكامل في الحالتين.",
+  "adminPricingSplitTitle": "نسبة المندوب وعمولة التطبيق",
+  "adminPricingRiderShare": "نسبة المندوب من التوصيل (%)",
+  "adminPricingAppFee": "عمولة التطبيق من نسبة المندوب (%)",
+  "adminPricingSplitLine": "المندوب {share}% · عمولة التطبيق {fee}% من نسبته",
+  "@adminPricingSplitLine": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPricingSurcharge": "زيادة {percent}% على التوصيل",
+  "@adminPricingSurcharge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatsTitle": "الأرباح والإحصائيات",
+  "adminStatsToday": "النهارده",
+  "adminStatsWeek": "آخر 7 أيام",
+  "adminStatsMonth": "الشهر ده",
+  "adminStatsYear": "السنة دي",
+  "adminStatsEmpty": "مفيش طلبات اتوصلت في الفترة دي",
+  "adminStatsCompanyMargin": "ربح الشركة من التوصيل",
+  "adminStatsRiderEarnings": "أرباح المندوبين",
+  "adminStatsAppFees": "عمولة التطبيق",
+  "adminStatsDelivery": "التوصيل المدفوع",
+  "adminStatsGoods": "قيمة المنتجات",
+  "adminStatsDiscounts": "الخصومات",
+  "adminStatsOrders": "طلبات اتوصلت",
+  "adminStatsItems": "منتجات",
+  "adminStatsKm": "الكيلومترات",
+  "adminStatsOrdersCount": "{n} طلب",
+  "@adminStatsOrdersCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminStatsKept": "للشركة {amount}",
+  "@adminStatsKept": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "riderPickupHetta": "مطبخ حتة",
+  "riderToCollect": "هتحصّل",
+  "riderYouEarn": "مكسبك",
+  "riderAfterAppFee": "بعد عمولة التطبيق",
+  "requestRaiseLabel": "زيادة على التوصيل (اختياري)",
+  "requestRaiseHint": "الشركة بتحسب التوصيل بالمسافة. ضيف زيادة بس لو المشوار محتاج، والعميل هيشوفها ويوافق عليها مع عرضك.",
+  "requestCompanyDelivery": "التوصيل",
+  "requestRiderRaise": "زيادة المندوب",
+  "requestRaiseNotice": "فيه زيادة {amount} من المندوب. لما توافق على العرض بتوافق عليها.",
+  "@requestRaiseNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAcceptOffer": "وافق على العرض",
+  "profileAppearance": "المظهر",
+  "appearanceSystem": "زي الموبايل",
+  "appearanceLight": "فاتح",
+  "appearanceDark": "داكن",
+  "moneyReportOpen": "مشكلة فلوس مع الطيار؟",
+  "moneyReportOpenHint": "بلّغ عنها، وشات الطلب هو الدليل، والأدمن هو اللي يقرر.",
+  "moneyReportTitle": "بلّغ عن مشكلة فلوس",
+  "moneyReportHint": "قولنا ضاع منك كام وإيه اللي حصل. شات الطلب وتحويلاتك وصورة الاستلام محفوظين كدليل، والأدمن بيقرر إذا كان هيرجعلك فلوسك في رصيدك في حتة.",
+  "moneyReportAmount": "المبلغ اللي ضاع (ج.م)",
+  "moneyReportBodyHint": "إيه اللي حصل؟ (10 حروف على الأقل)",
+  "moneyReportSend": "ابعت البلاغ",
+  "moneyReportSent": "البلاغ اتبعت، والأدمن هيراجعه مع شات الطلب.",
+  "moneyReportInvalid": "اكتب المبلغ واحكي إيه اللي حصل.",
+  "moneyReportAlready": "فيه بلاغ مفتوح على الطلب ده بالفعل.",
+  "moneyReportNoRider": "مفيش طيار استلم الطلب ده.",
+  "moneyReportDecided": "بلاغ فلوس · اتحسم",
+  "moneyReportWaiting": "بلاغ فلوس · مستني قرار الأدمن",
+  "moneyReportRider": "الطيار",
+  "moneyReportClaimed": "المبلغ المطلوب",
+  "moneyReportRefund": "اتضاف لرصيد حتة",
+  "moneyReportOpenChat": "شات الطلب (الدليل)",
+  "moneyReportDecide": "اتخذ القرار",
+  "moneyDecisionTitle": "القرار في البلاغ",
+  "moneyDecisionRefund": "رصيد للعميل (ج.م)",
+  "moneyDecisionCharge": "خصم نفس المبلغ من الطيار",
+  "moneyDecisionChargeHint": "بيتضاف على اللي الطيار عليه للشركة.",
+  "moneyDecisionAction": "حساب الطيار",
+  "moneyDecisionNote": "ملاحظة القرار (العميل هيشوفها)",
+  "moneyDecisionConfirm": "أكّد القرار",
+  "moneyDecisionWarning": "الرصيد وخصم الطيار وإجراء الحساب بيتنفذوا مرة واحدة وبيتسجلوا في سجل المراجعة، ومينفعش ترجع فيهم من التطبيق.",
+  "moneyDecisionDone": "القرار اتحفظ",
+  "riderActionNone": "سيبه",
+  "riderActionSuspend": "إيقاف",
+  "riderActionBan": "حظر",
+  "reportsSearchHint": "دوّر بالاسم أو الإيميل أو التليفون أو الطلب أو الطيار",
+  "reportsMoneyOnly": "بلاغات الفلوس",
+  "reportAgainstRider": "الطيار: {name}",
+  "@reportAgainstRider": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountBlocked": "الحساب ده موقوف. كلّم خدمة عملاء حتة.",
+  "adminTabAccounts": "الحسابات",
+  "roleCustomer": "عميل",
+  "accountActive": "شغّال",
+  "accountSuspended": "موقوف",
+  "accountBanned": "محظور",
+  "accountOrders": "{count} طلب",
+  "@accountOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountCredit": "رصيد {amount}",
+  "@accountCredit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accountReports": "{count} بلاغ فلوس",
+  "@accountReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSearchHint": "دوّر بالإيميل أو الاسم أو التليفون",
+  "accountNoResults": "مفيش حسابات مطابقة.",
+  "accountReasonHint": "السبب (بيتسجل في سجل المراجعة)",
+  "accountRestore": "رجّع الحساب",
+  "accountRestoreMessage": "الحساب هيقدر يدخل ويطلب تاني.",
+  "accountSuspend": "إيقاف الحساب",
+  "accountSuspendMessage": "الحساب هيخرج ومش هيقدر يطلب أو ياخد طلبات أو يبعت عروض لحد ما ترجّعه.",
+  "accountBan": "حظر الحساب",
+  "accountBanMessage": "زي الإيقاف بس نهائي، للسرقة أو النصب. طلباته وشاتاته بتفضل محفوظة كدليل.",
+  "accountDelete": "مسح الحساب",
+  "accountDeleteMessage": "البيانات الشخصية بتتمسح والحساب مش هيقدر يدخل تاني أبدًا. الطلبات والشاتات والمدفوعات بتفضل محفوظة كدليل.",
+  "accountDeleteConfirm": "تمسح {email} نهائي؟",
+  "@accountDeleteConfirm": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountHasOpenOrders": "الحساب عليه طلبات شغّالة. خلّصها أو الغيها الأول.",
+  "accountActionInvalid": "راجع المبلغ والسبب.",
+  "accountActionDone": "تم",
+  "creditGrantTitle": "رصيد حتة",
+  "creditGrantAdd": "إضافة (كاش باك)",
+  "creditGrantTakeBack": "سحب",
+  "creditGrantAmount": "المبلغ (ج.م)",
+  "creditGrantNote": "ليه؟ (العميل هيوصله إشعار)",
+  "creditGrantAfter": "الرصيد بعدها: {amount}",
+  "@creditGrantAfter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditGrantConfirm": "أكّد",
+  "creditTitle": "رصيدك في حتة",
+  "creditHint": "مرتجعات وكاش باك، استخدمه وانت بتدفع.",
+  "creditUseTitle": "ادفع من رصيد حتة",
+  "creditAvailable": "متاح {amount}",
+  "@creditAvailable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "creditUsed": "رصيد حتة",
+  "creditLeftToPay": "الباقي تدفعه",
+  "deleteMyAccountTitle": "امسح حسابي",
+  "deleteMyAccountBody": "اسمك وتليفونك وعناوينك وبيانات الدخول هيتمسحوا نهائي وهتخرج من التطبيق. الطلبات والمدفوعات القديمة بتفضل محفوظة زي ما القانون بيطلب. مينفعش ترجع في الخطوة دي.",
+  "deleteMyAccountConfirm": "امسح نهائي",
+  "deleteMyAccountDone": "حسابك اتمسح.",
+  "ledgerPenalty": "غرامة",
+  "evidenceReportOpen": "ملف البلاغ",
+  "evidenceReportTitle": "ملف البلاغ للقسم",
+  "evidenceReportHint": "الأسماء والتليفونات والمدفوعات بأرقامها والشات كامل بالمواعيد. انسخه وحطه في المحضر.",
+  "evidenceReportCopy": "انسخ",
+  "evidenceReportCopied": "اتنسخ.",
+  "adminFinanceSearchHint": "طيار، عميل، رقم طلب، رقم تحويل أو مبلغ",
+  "emailNotConfirmed": "أكد إيميلك الأول: اكتب الكود اللي بعتناه لك أو دوس إعادة الإرسال.",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "profileLanguage": "اللغة",
+  "languagePhone": "زي الموبايل",
+  "appSlogan": "اطلب أكلك من أي حتة",
+  "homeCategoriesLabel": "الأقسام",
+  "homeVouchersTitle": "كوبونات ليك",
+  "voucherOnOrder": "خصم {percent}% على الطلب",
+  "@voucherOnOrder": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherOnDelivery": "خصم {percent}% على التوصيل",
+  "@voucherOnDelivery": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherUntil": "لحد {date}",
+  "@voucherUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherCopy": "انسخ الكود {code}",
+  "@voucherCopy": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherCopied": "الكود اتنسخ، حطه في السلة.",
+  "homeDiscountsTitle": "منتجات عليها خصم",
+  "homeNearbyTitle": "مطاعم ومحلات قريبة منك",
+  "placePriceForTwo": "{price} لفردين",
+  "@placePriceForTwo": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "placeDistanceKm": "{km} كم",
+  "@placeDistanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "placeRatingLabel": "التقييم {rating} من 5",
+  "@placeRatingLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOfferPriority": "الأولوية (من 0 لـ 100)",
+  "adminOfferPriorityHint": "الرقم الأكبر يظهر الأول. ادّي البانرات المدفوعة رقم أكبر.",
+  "promoShowOnHome": "اعرضه في الصفحة الرئيسية",
+  "productSoldBy": "من",
+  "productNoteTitle": "ملاحظات",
+  "productNoteHint": "مثلًا: من غير بصل، صوص زيادة",
+  "productOpenStore": "افتح {store}",
+  "@productOpenStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "requestKindTitle": "نوع الطلب",
+  "requestKindRestaurant": "مطعم",
+  "requestKindMarket": "ماركت",
+  "requestKindParcel": "طرد",
+  "requestKindOther": "مشوار",
+  "requestWhatTitle": "محتاج إيه؟",
+  "requestHintRestaurant": "مثلاً: 2 ساندوتش شاورما وبيبسي",
+  "requestHintParcel": "مثلاً: شنطة ورق صغيرة، تتسلم لأحمد",
+  "requestFromPlaceholder": "هتشتريه أو تستلمه منين",
+  "requestToPlaceholder": "يتوصل فين",
+  "requestPickOnMap": "حدد مكان على الخريطة",
+  "requestOtherPlace": "اختار مكان تاني على الخريطة",
+  "requestPaymentTitle": "هتدفع إزاي",
+  "requestHowItWorks": "إزاي بيشتغل",
+  "requestIntroTitle": "إزاي «اطلب أي حاجة» بيشتغل",
+  "requestIntroStep1": "اكتب اللي عايزه واختار نوعه: مطعم أو ماركت أو طرد.",
+  "requestIntroStep2": "حدد هتشتريه أو تستلمه منين، ويتوصل فين.",
+  "requestIntroStep3": "التوصيل بيتحسب بالكيلو زي أي طلب، وأقرب طيار بياخده.",
+  "requestIntroStep4": "الطيار بيشتري الطلبات ويبعت صورة الفاتورة، وتدفع تمن الطلبات زي الفاتورة + التوصيل.",
+  "requestIntroOk": "تمام، فهمت",
+  "requestTransferTitle": "حوّل {amount} الأول",
+  "@requestTransferTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "requestTransferBody": "الطلب ده بالتحويل. حوّل الإجمالي واكتب رقم العملية عشان نراجعه.",
+  "requestTransferConfirm": "وافق وابعت",
+  "requestReferenceNeeded": "اكتب رقم العملية الأول.",
+  "requestPaysWith": "الدفع: {method}",
+  "@requestPaysWith": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "storeSeeLocation": "الموقع",
+  "storeCall": "اتصل",
+  "storeShare": "شارك",
+  "storeShareText": "{name} على حتة\n{link}",
+  "@storeShareText": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storeShareFailed": "مش قادرين نفتح المشاركة على الجهاز ده.",
+  "storeLinkFailed": "مش قادرين نفتحه على الجهاز ده.",
+  "storeMenu": "المنيو",
+  "storeGallery": "الصور",
+  "storeAmenities": "المميزات",
+  "storeProducts": "اطلب من التطبيق",
+  "storeOrderByTextTitle": "اكتب طلبك",
+  "storeOrderByTextBody": "أي حاجة من {name} مش في المنيو: اكتبها، والطيار يشتريها ويوصلهالك بسعر الفاتورة.",
+  "@storeOrderByTextBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storePictureOf": "صورة {index} من {total}",
+  "@storePictureOf": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "amenityWifi": "واي فاي",
+  "amenityParking": "ركنة عربيات",
+  "amenityOutdoor": "قعدة برّه",
+  "amenityFamily": "قسم عائلات",
+  "amenityAc": "تكييف",
+  "amenityAccessible": "مناسب للكراسي المتحركة",
+  "amenitySmoking": "مكان للتدخين",
+  "amenityKids": "مكان للأطفال",
+  "placeEditorPage": "تفاصيل الصفحة",
+  "placeEditorPictures": "الصور",
+  "placeRatingField": "التقييم (من 0 لـ 5)",
+  "placePriceForTwoField": "الحساب لفردين (ج.م)",
+  "placeDiscountField": "نسبة الخصم (من 1 لـ 90)",
+  "placeHoursHint": "مثلاً 09:30",
+  "placeLogo": "اللوجو",
+  "placeCover": "صورة الغلاف",
+  "placeMenuImages": "صفحات المنيو",
+  "placeGalleryImages": "صور المكان",
+  "placeAddPicture": "ضيف صورة",
+  "placeRemovePicture": "شيل الصورة دي",
+  "profilePartner": "سجّل كشريك توصيل",
+  "courierTitle": "اشتغل مندوب مع حتة",
+  "courierIntroTitle": "اكسب وإنت بتوصّل مع حتة",
+  "courierIntroBody": "أي حد يقدر ينضم، حتى لو هيوصّل على رجله. قولنا هتتحرك بإيه وابعت صورة بطاقتك.",
+  "courierHintTime": "اشتغل في الوقت اللي يناسبك",
+  "courierHintTimeBody": "افتح لما تكون فاضي وخد الأوردرات اللي تعجبك.",
+  "courierHintWays": "على رجلك، بعجلة، بموتوسيكل أو بعربية",
+  "courierHintWaysBody": "المشاوير القريبة تنفع على الرجل أو بالعجلة، والبعيدة بموتوسيكل أو عربية.",
+  "courierHintEarn": "أرباحك في محفظتك",
+  "courierHintEarnBody": "هتشوف مكسبك من كل أوردر ورصيدك في المحفظة.",
+  "courierHintPapers": "هتحتاج إيه",
+  "courierHintPapersBody": "بطاقتك الشخصية وش وضهر. ولو موتوسيكل أو عربية، رخصة القيادة ورخصة المركبة كمان.",
+  "courierStart": "ابدأ التقديم",
+  "courierApplyAgain": "قدّم تاني",
+  "courierRejectedTitle": "طلبك اللي فات ماتقبلش",
+  "courierRejectedReason": "السبب: {reason}",
+  "@courierRejectedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "courierVehicleTitle": "هتوصّل بإيه؟",
+  "courierWalking": "على رجلي",
+  "courierBicycle": "عجلة",
+  "courierMotorcycle": "موتوسيكل",
+  "courierCar": "عربية",
+  "courierAboutTitle": "بياناتك",
+  "courierNameLabel": "الاسم بالكامل",
+  "courierNameHint": "زي ما هو في البطاقة",
+  "courierPhoneLabel": "رقم الموبايل",
+  "courierAddressLabel": "العنوان",
+  "courierAddressHint": "الشارع والمنطقة",
+  "courierCityLabel": "المدينة",
+  "courierCityHint": "إسكندرية",
+  "courierAgeLabel": "السن",
+  "courierAgeHint": "18 سنة أو أكبر",
+  "courierStudent": "أنا طالب",
+  "courierPapersTitle": "مستنداتك",
+  "courierPapersHint": "صور واضحة والأطراف الأربعة باينة. فريق المراجعة في حتة بس اللي بيشوفها.",
+  "courierIdFront": "البطاقة، الوش",
+  "courierIdBack": "البطاقة، الضهر",
+  "courierDrivingLicense": "رخصة القيادة",
+  "courierVehicleLicense": "رخصة المركبة",
+  "courierAddPhoto": "ضيف صورة",
+  "courierPhotoAdded": "الصورة اتضافت، دوس لو عايز تغيّرها",
+  "courierTakePhoto": "صوّر دلوقتي",
+  "courierFromGallery": "اختار من الصور",
+  "courierSend": "ابعت الطلب",
+  "courierSent": "طلبك اتبعت",
+  "courierProblemVehicle": "اختار هتوصّل بإيه.",
+  "courierProblemName": "اكتب اسمك بالكامل.",
+  "courierProblemPhone": "راجع رقم الموبايل.",
+  "courierProblemAddress": "اكتب عنوانك.",
+  "courierProblemCity": "اكتب مدينتك.",
+  "courierProblemAge": "لازم سنك يكون من 18 لـ 70.",
+  "courierProblemPapers": "ضيف صور المستندات.",
+  "courierPendingTitle": "طلبك تحت المراجعة",
+  "courierPendingBody": "هنبلّغك أول ما يتراجع، ولحد ساعتها تقدر تطلب عادي.",
+  "courierDeliversBy": "هيوصّل بـ: {vehicle}",
+  "@courierDeliversBy": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "courierApprovedTitle": "بقيت مندوب في حتة!",
+  "courierApprovedBody": "طلبك اتقبل. افتح صفحة المندوب وابدأ تاخد أوردرات.",
+  "courierOpenRider": "ابدأ التوصيل",
+  "adminTabCouriers": "طلبات الشركاء",
+  "couriersWaiting": "مستنية",
+  "couriersDecided": "اتحسمت",
+  "couriersEmptyWaiting": "مفيش طلبات مستنياك.",
+  "couriersEmptyDecided": "لسه مفيش طلبات اتحسمت.",
+  "courierStatusPending": "مستني",
+  "courierStatusApproved": "اتقبل",
+  "courierStatusRejected": "اترفض",
+  "courierAgeYears": "{age} سنة",
+  "@courierAgeYears": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "courierStudentTag": "طالب",
+  "courierApprove": "قبول",
+  "courierReject": "رفض",
+  "courierApproveTitle": "تقبل الطلب ده؟",
+  "courierApproveMessage": "حساب {name} هيتحول لمندوب ويقدر ياخد أوردرات.",
+  "@courierApproveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "courierRejectTitle": "سبب الرفض إيه؟",
+  "courierRejectMessage": "صاحب الطلب هيقرا السبب ويقدر يقدّم تاني.",
+  "courierApprovedDone": "اتقبل، والحساب بقى مندوب",
+  "courierRejectedDone": "اترفض، وصاحب الطلب وصله السبب",
+  "courierPaperFailed": "الصورة مافتحتش",
+  "adminWalletTitle": "محفظة المناديب",
+  "adminWalletHint": "إمتى المندوب يقف عن استلام الأوردرات، وكل قد إيه يقدر يسحب.",
+  "adminWalletDebtLabel": "وقّف الأوردرات لما المندوب يبقى عليه (ج.م)",
+  "adminWalletDaysLabel": "عدد الأيام بين كل سحب والتاني",
+  "adminWalletDaysHint": "صفر يعني يقدر يسحب في أي وقت.",
+  "adminWalletSave": "احفظ إعدادات المحفظة",
+  "adminWalletSaved": "إعدادات المحفظة اتحفظت",
+  "adminWalletInvalid": "راجع الأرقام: المبلغ صفر أو أكتر، والأيام من صفر لـ 90.",
+  "adminWalletLimitLine": "الأوردرات بتقف لما المندوب يبقى عليه {amount}",
+  "@adminWalletLimitLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWalletAnyTime": "السحب: في أي وقت",
+  "adminWalletEvery": "السحب: مرة كل {count} يوم",
+  "@adminWalletEvery": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminWalletCommission": "عمولة حتة: {company}% من التوصيل + {fee}% رسوم التطبيق (بتتظبط من تسعير التوصيل)",
+  "@adminWalletCommission": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuperAdmin": "السوبر أدمن",
+  "adminSuperAdminProtected": "صاحب التطبيق: حساب محمي محدش يقدر يغيّره",
+  "adminOrderSummary": "الأوردر",
+  "adminOrderPlacedAt": "اتطلب {time}",
+  "@adminOrderPlacedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOrderDeliveredAt": "اتسلّم {time}",
+  "@adminOrderDeliveredAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOrderDistance": "{km} كم من مكان الاستلام للعميل",
+  "@adminOrderDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOrderPeople": "العميل والمندوب",
+  "adminOrderCustomer": "العميل",
+  "adminOrderRider": "المندوب",
+  "adminOrderStaff": "حتة",
+  "adminOrderNoRider": "لسه محدش من المناديب أخده",
+  "adminOrderRiderRating": "التقييم {stars} من {count} عميل",
+  "@adminOrderRiderRating": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "stars": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOrderNoRatings": "لسه مفيش تقييمات",
+  "adminOrderThisRating": "الأوردر ده: {n} نجوم",
+  "@adminOrderThisRating": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminOrderContents": "المطلوب",
+  "adminOrderNoItems": "مفيش منتجات في الأوردر ده",
+  "adminOrderMoney": "الحساب",
+  "adminOrderSubtotal": "المنتجات",
+  "adminOrderDelivery": "التوصيل",
+  "adminOrderDiscount": "الخصم",
+  "adminOrderCredit": "رصيد حتة",
+  "adminOrderExtraFee": "زيادة المندوب",
+  "adminOrderTotal": "الإجمالي",
+  "adminOrderRiderFee": "المندوب بياخد نصيبه من {amount}",
+  "@adminOrderRiderFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOrderPriceLine": "طلب سعر جديد: {from} ← {to}",
+  "@adminOrderPriceLine": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "adminOrderChat": "الشات ({count})",
+  "@adminOrderChat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminOrderNoChat": "مفيش رسايل",
+  "adminOrderTimeline": "الخطوات بالتوقيت",
+  "adminOrderUpdated": "الأوردر اتحدّث",
+  "adminOrderCancelTitle": "تلغي الأوردر ده؟",
+  "adminOrderCancelMessage": "العميل والمندوب هيوصلهم السبب، ولو العميل دفع من رصيد حتة هيرجعله.",
+  "adminOrderCancel": "إلغاء الأوردر",
+  "activityAdminCancel": "حتة لغته: {reason}",
+  "@activityAdminCancel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "riderOnline": "إنت أونلاين",
+  "riderOffline": "إنت أوفلاين",
+  "riderOnlineHint": "الطلبات الجديدة بتوصلك وتقدر تاخدها.",
+  "riderOfflineHint": "اعمل أونلاين عشان تشوف الطلبات ويوصلك إشعار بيها.",
+  "riderGoOnline": "اعمل أونلاين",
+  "riderGoOffline": "اعمل أوفلاين",
+  "riderToday": "النهارده",
+  "riderTodayEarned": "كسبت",
+  "riderTodayOrders": "طلبات",
+  "riderWallet": "المحفظة",
+  "riderAvailableNow": "طلبات تقدر تاخدها",
+  "riderRequestsNow": "طلبات \"اطلب أي حاجة\"",
+  "riderOfflineNote": "إنت أوفلاين ومفيش طلبات هتوصلك. اعمل أونلاين لما تكون جاهز.",
+  "workCustomerRating": "{stars} ({count})",
+  "@workCustomerRating": {
+    "placeholders": {
+      "stars": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "workNewCustomer": "عميل جديد",
+  "workKindRestaurant": "طلب مطعم",
+  "workKindMarket": "طلب ماركت",
+  "workKindParcel": "توصيل طرد",
+  "workKmToPickup": "{km} كم للاستلام",
+  "@workKmToPickup": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "workKmDelivery": "{km} كم توصيل",
+  "@workKmDelivery": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "workCollect": "حصّل {amount}",
+  "@workCollect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "riderHoldToTake": "دوس مطوّل واستلم · {price}",
+  "@riderHoldToTake": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "riderHoldHint": "خليك دايس على الزرار لحد ما الطلب يبقى بتاعك",
+  "riderOfferWaiting": "طلبت {price}. مستني رد العميل",
+  "@riderOfferWaiting": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "riderWithdraw": "اسحب",
+  "riderPhotoNeeded": "صوّر الطلب الأول",
+  "riderRaiseInvalid": "اختار مبلغ من المبالغ اللي قدامك",
+  "riderOrderGone": "الطلب ده مبقاش متاح. طيار تاني أخده أو اتلغى.",
+  "riderGoOnlineFirst": "اعمل أونلاين الأول عشان تاخد طلبات",
+  "riderOfferClosed": "العميل رد خلاص، أو الوقت خلص",
+  "riderMyOrders": "طلباتي",
+  "riderActiveTab": "شغالة",
+  "riderHistoryTab": "السابقة",
+  "riderNoHistory": "الطلبات اللي هتوصلها هتظهر هنا.",
+  "riderOrderTitle": "طلب #{id}",
+  "@riderOrderTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "riderCustomerWrote": "العميل كتب",
+  "riderItemsTitle": "المنتجات ({count})",
+  "@riderItemsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "riderAskHigher": "اطلب سعر أعلى",
+  "riderNotForMe": "مش مناسب لي",
+  "riderOpenOrder": "افتح الطلب",
+  "riderRaiseTitle": "اطلب سعر أعلى",
+  "riderRaiseHint": "العميل قدامه 10 دقايق يوافق. الطلب محجوز لك لحد ما يرد.",
+  "riderRaiseBy": "+{amount}",
+  "@riderRaiseBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "riderRaiseNewTotal": "العميل هيدفع {total}",
+  "@riderRaiseNewTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "riderRaiseSend": "ابعت للعميل",
+  "deliveryPhotoTitle": "صورة التسليم",
+  "deliveryPhotoHint": "صوّر الطلب عند باب العميل. العميل والإدارة هيشوفوها في الشات.",
+  "riderRateCustomer": "إيه رأيك في العميل؟",
+  "riderRateThanks": "شكراً، تقييمك اتحفظ",
+  "riderRateStars": "{n} من 5 نجوم",
+  "@riderRateStars": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "riderModeShop": "استخدم حتة كعميل",
+  "riderModeShopHint": "هتبقى أوفلاين وتطلب زي أي عميل",
+  "riderModeBack": "ارجع للتوصيل",
+  "riderModeBackHint": "افتح تطبيق المندوب تاني",
+  "riderRatingsTitle": "التقييمات",
+  "riderRatingsHint": "تقييم العملاء ليك، وتقييمك ليهم",
+  "riderRatingsReceived": "اللي وصلك",
+  "riderRatingsGiven": "اللي اديته",
+  "riderRatingsNoneReceived": "لسه مفيش تقييمات من العملاء.",
+  "riderRatingsNoneGiven": "العملاء اللي هتقيّمهم بعد التوصيل هيظهروا هنا.",
+  "riderRatingsCustomer": "عميل",
+  "riderRaiseTooHigh": "ده أعلى من الحد اللي الشركة حاطاه للطلب ده. اختار زيادة أقل",
+  "walletYourBalance": "رصيدك",
+  "walletYouOwe": "عليك للشركة",
+  "walletBlockedNote": "وصلت للحد ({limit}) ومش هتوصلك طلبات. ادفع اللي عليك للشركة وارجع اشتغل.",
+  "@walletBlockedNote": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "walletOwesNote": "لو اللي عليك وصل {limit} الطلبات هتقف لحد ما تدفع.",
+  "@walletOwesNote": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWithdraw": "اطلب سحب",
+  "walletWithdrawWaiting": "طلب سحب {amount} مستني موافقة الإدارة",
+  "@walletWithdrawWaiting": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWithdrawCancel": "إلغاء",
+  "walletWithdrawFrom": "تقدر تطلب السحب الجاي من {date}",
+  "@walletWithdrawFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWithdrawTitle": "اسحب من رصيدك",
+  "walletWithdrawHint": "رصيدك {balance}. الإدارة بتراجع الطلب وبتدفعلك.",
+  "@walletWithdrawHint": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWithdrawAmount": "المبلغ بالجنيه",
+  "walletWithdrawSend": "ابعت الطلب",
+  "walletWithdrawSent": "طلب السحب اتبعت للإدارة",
+  "walletWithdrawInvalid": "اكتب مبلغ من 1 جنيه لحد رصيدك.",
+  "walletWithdrawNotNow": "مينفعش تطلب سحب دلوقتي: فيه طلب مستني، أو لسه بدري على السحب الجاي.",
+  "riderWalletBlocked": "محفظتك وصلت للحد. ادفع اللي عليك للشركة عشان تستلم طلبات تاني.",
+  "ledgerWithdrawal": "سحب",
+  "ledgerCommission": "عمولة الشركة",
+  "ledgerEarned": "ربحك {amount}",
+  "@ledgerEarned": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalsTitle": "طلبات سحب ({count})",
+  "@adminWithdrawalsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminWithdrawalsFailed": "مقدرناش نجيب طلبات السحب. اضغط عشان تحاول تاني.",
+  "adminWithdrawalBalance": "رصيده دلوقتي {amount}",
+  "@adminWithdrawalBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalOverBalance": "رصيده دلوقتي {amount}، أقل من المطلوب",
+  "@adminWithdrawalOverBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalCall": "اتصل بالمندوب",
+  "adminWithdrawalApprove": "موافقة",
+  "adminWithdrawalRefuse": "رفض",
+  "adminWithdrawalApproveTitle": "توافق على سحب {amount}؟",
+  "@adminWithdrawalApproveTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalApproveBody": "ادفع لـ{name} الأول. المبلغ هيتخصم من محفظته وهيوصله إشعار.",
+  "@adminWithdrawalApproveBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalRefuseTitle": "رفض طلب {name}",
+  "@adminWithdrawalRefuseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminWithdrawalNote": "السبب",
+  "adminWithdrawalNoteHint": "اختياري، المندوب هيشوفه",
+  "adminWithdrawalDone": "اتسجل السحب",
+  "adminWithdrawalRefused": "اترفض الطلب",
+  "adminWithdrawalCannot": "الطلب ده مبقاش ينفع يتنفذ: اتلغى أو الرصيد قل.",
+  "requestWhereTitle": "منين ولفين؟",
+  "ordersNow": "شغالة دلوقتي",
+  "ordersEarlier": "طلبات سابقة",
+  "ordersItemCount": "{count, plural, =1{منتج واحد} =2{منتجين} few{{count} منتجات} other{{count} منتج}}",
+  "@ordersItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersFollowLive": "تابع طلبك",
+  "ordersViewDetails": "التفاصيل",
+  "problemTitle": "مشكلة في الطلب",
+  "problemOrderLabel": "رقم الطلب",
+  "problemOrderFixed": "مربوط بطلبك ومش بيتغير",
+  "problemStoryTitle": "احكي لنا عن مشكلتك",
+  "problemStoryHint": "مثلاً: ناقص منتج، الأكل وصل بارد، الطلب اتأخر…",
+  "problemPhotoTitle": "صورة للمشكلة",
+  "problemPhotoHint": "اختياري · صورة أو سكرين شوت",
+  "problemPhotoAdd": "ارفع صورة",
+  "problemPhotoRemove": "شيل الصورة",
+  "problemPrivacy": "هنبعت تفاصيل طلبك واسمك ورقم تليفونك لخدمة العملاء عشان يكلموك ويحلوا المشكلة.",
+  "problemSend": "ابعت لخدمة العملاء",
+  "problemTooShort": "اكتب لنا المشكلة في كلمتين على الأقل",
+  "compensateTitle": "عوّض العميل",
+  "compensateCredit": "رصيد في حتة",
+  "compensateCode": "كود خصم",
+  "compensateCreditHint": "المبلغ بالجنيه (لحد 500)",
+  "compensateGive": "ضيف الرصيد",
+  "compensateSendCode": "ابعت الكود",
+  "compensatePercent": "خصم {percent}%",
+  "@compensatePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "compensateCreditDone": "اتضاف {amount} رصيد",
+  "@compensateCreditDone": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "compensateCodeDone": "اتبعت الكود {code}",
+  "@compensateCodeDone": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "reportCustomer": "العميل",
+  "reportCallCustomer": "اتصل بالعميل",
+  "requestDeliveryFee": "التوصيل ومشوار الشراء {amount}",
+  "@requestDeliveryFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "requestItemsLater": "الطلبات بسعر الفاتورة بعد ما الطيار يشتريها، والدفع كاش عند الاستلام",
+  "orderReceipt": "فاتورة الشراء",
+  "orderItemsAfterPurchase": "بعد الشراء",
+  "riderPurchaseAction": "سجّل الحساب والفاتورة",
+  "riderPurchaseTitle": "حساب المشتريات",
+  "riderPurchaseHint": "اكتب المبلغ اللي دفعته في المحل وصوّر الفاتورة. العميل هيشوف الإجمالي الجديد على طول.",
+  "riderPurchaseAmount": "المبلغ بالجنيه",
+  "riderPurchaseAmountHint": "مثلاً 250",
+  "riderPurchaseGallery": "اختار من المعرض",
+  "riderPurchaseSend": "ابعت للعميل",
+  "riderPurchaseNewTotal": "العميل هيدفع {total} شامل التوصيل",
+  "@riderPurchaseNewTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "riderPurchaseFirst": "سجّل حساب المشتريات والفاتورة الأول",
+  "riderPurchaseInvalid": "اكتب مبلغ صحيح",
+  "riderPurchaseDone": "المشتريات {amount} · العميل هيدفع {total}",
+  "@riderPurchaseDone": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "riderPurchaseReceipt": "الفاتورة",
+  "requestCashOnly": "الطلب الخاص كاش بس، عشان الطيار بيدفع تمن الحاجات من جيبه",
+  "walletDashboardTitle": "تحليل فلوسك",
+  "walletPeriodWeek": "7 أيام",
+  "walletPeriodMonth": "30 يوم",
+  "walletPeriodQuarter": "90 يوم",
+  "walletPeriodEarnings": "أرباحك في الفترة دي",
+  "walletChangeUp": "{percent}% أكتر من الفترة اللي قبلها",
+  "@walletChangeUp": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "walletChangeDown": "{percent}% أقل من الفترة اللي قبلها",
+  "@walletChangeDown": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "walletChangeSame": "زي الفترة اللي قبلها بالظبط",
+  "walletChangeFirst": "أول فترة ليك فيها أرباح",
+  "walletStatAverage": "متوسط الطلب",
+  "walletStatBestDay": "أحسن يوم",
+  "walletChartDaily": "أرباحك يوم بيوم",
+  "walletChartWeekly": "أرباحك أسبوع بأسبوع",
+  "walletChartHint": "دوس على أي عمود تشوف تفاصيله",
+  "walletBarDetail": "{date}: {amount} من {orders} طلب",
+  "@walletBarDetail": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "orders": {
+        "type": "String"
+      }
+    }
+  },
+  "walletBarWeek": "أسبوع {date}",
+  "@walletBarWeek": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletFlowTitle": "حركة الفلوس",
+  "walletFlowEarnings": "أرباح التوصيل",
+  "walletFlowCommission": "نصيب الشركة من الكاش",
+  "walletFlowCollected": "كاش استلمته من العملاء",
+  "walletFlowTransfers": "تحويلات إنستاباي وفودافون كاش",
+  "walletFlowWithdrawn": "سحبته من المحفظة",
+  "walletFlowPenalties": "غرامات",
+  "walletFlowSettled": "سلّمته للشركة",
+  "walletFlowNet": "صافي حركة المحفظة",
+  "walletLifetime": "من أول يوم: {amount} من {orders} طلب",
+  "@walletLifetime": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "orders": {
+        "type": "String"
+      }
+    }
+  },
+  "walletRecentTitle": "آخر المعاملات",
+  "walletSeeAll": "كل المعاملات",
+  "walletQuietTitle": "مفيش حركة في الفترة دي",
+  "walletQuietBody": "افتح أونلاين وخد طلبات، وأرباحك هتظهر هنا يوم بيوم.",
+  "riderRejectPrivate": "ارفض الطلب",
+  "riderRejectPrivateTitle": "ترفض الطلب الخاص ده؟",
+  "riderRejectPrivateBody": "هيختفي من عندك بس، وباقي الطيارين يقدروا ياخدوه.",
+  "riderRejected": "رفضت الطلب",
+  "cartFreeDeliveryLeft": "ضيف {amount} كمان والتوصيل يبقى مجاني",
+  "@cartFreeDeliveryLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cartFreeDeliveryReached": "طلبك وصل للتوصيل المجاني",
+  "homeDiscountsTab": "عليها خصم"
 }

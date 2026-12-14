@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
@@ -7,12 +9,20 @@ import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
 import 'package:hetta/features/admin/domain/repositories/admin_repository.dart';
 import 'package:hetta/features/admin/domain/usecases/admin_catalog_usecases.dart';
 import 'package:hetta/features/admin/domain/usecases/admin_team_usecases.dart';
+import 'package:hetta/features/rider/domain/entities/ledger_entry.dart';
+import 'package:hetta/features/rider/domain/entities/rider_board.dart';
+import 'package:hetta/features/rider/domain/entities/rider_rating.dart';
+import 'package:hetta/features/rider/domain/entities/rider_stats.dart';
+import 'package:hetta/features/rider/domain/entities/rider_wallet.dart';
+import 'package:hetta/features/rider/domain/entities/rider_wallet_stats.dart';
 import 'package:hetta/features/rider/domain/repositories/rider_repository.dart';
 import 'package:hetta/features/rider/domain/usecases/rider_usecases.dart';
 import 'package:hetta/features/rider/presentation/rider_home/cubit/rider_orders_cubit.dart';
 import 'package:hetta/shared/data/models/staff_order_model.dart';
+import 'package:hetta/shared/domain/entities/extra_fee_status.dart';
 import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/shared/domain/entities/order_status.dart';
+import 'package:hetta/shared/domain/entities/rider_step.dart';
 import 'package:hetta/shared/domain/entities/staff_order.dart';
 import 'package:hetta/shared/domain/entities/user_role.dart';
 
@@ -41,20 +51,33 @@ final class _Admin implements AdminRepository {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-StaffOrder _order(String id, OrderStatus status, {bool mine = false}) =>
-    StaffOrder(
-      id: id,
-      status: status,
-      createdAt: DateTime(2026),
-      totalInPiasters: 10000,
-      paymentMethod: 'cash',
-      addressText: 'Street',
-      customerName: 'Mona',
-      customerPhone: '+201000000000',
-      itemCount: 2,
-      hasRider: mine,
-      assignedToMe: mine,
-    );
+StaffOrder _order(
+  String id,
+  OrderStatus status, {
+  bool mine = false,
+  RiderStep step = RiderStep.accepted,
+  ExtraFeeStatus fee = ExtraFeeStatus.none,
+  double? pickupLat,
+  double? pickupLng,
+}) => StaffOrder(
+  id: id,
+  status: status,
+  riderStep: step,
+  createdAt: DateTime(2026),
+  totalInPiasters: 10000,
+  paymentMethod: 'cash',
+  addressText: 'Street',
+  customerName: 'Mona',
+  customerPhone: '+201000000000',
+  itemCount: 2,
+  hasRider: mine,
+  assignedToMe: mine,
+  extraFeeStatus: fee,
+  pickupLatitude: pickupLat,
+  pickupLongitude: pickupLng,
+);
+
+final Uint8List _photo = Uint8List.fromList([1, 2, 3]);
 
 final class _Rider implements RiderRepository {
   final Map<String, StaffOrder> orders = {
@@ -84,33 +107,137 @@ final class _Rider implements RiderRepository {
     return const Right(unit);
   }
 
+  final List<RiderStep> marked = [];
+  final List<Uint8List> photos = [];
+
   @override
-  Future<Either<Failure, Unit>> pickUp(String orderId) async {
-    orders[orderId] = _order(orderId, OrderStatus.onTheWay, mine: true);
+  Future<Either<Failure, Unit>> markStep(
+    String orderId,
+    RiderStep step, {
+    Uint8List? photo,
+  }) async {
+    marked.add(step);
+    if (photo != null) photos.add(photo);
+    final OrderStatus status = switch (step) {
+      RiderStep.pickedUp || RiderStep.arrived => OrderStatus.onTheWay,
+      RiderStep.delivered => OrderStatus.delivered,
+      _ => OrderStatus.preparing,
+    };
+    orders[orderId] = _order(orderId, status, mine: true, step: step);
     return const Right(unit);
   }
+
+  @override
+  Future<Either<Failure, RiderStats>> getStats() async =>
+      const Right(RiderStats(averageRating: 4.5, ratings: 2));
+
+  bool online = true;
+  final List<(String, int)> offered = [];
+  final List<String> withdrawn = [];
+  final List<(String, int)> rated = [];
+
+  @override
+  Future<Either<Failure, bool>> isOnline() async => Right(online);
+
+  @override
+  Future<Either<Failure, bool>> setOnline(bool value) async {
+    online = value;
+    return Right(online);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> offerPrice(
+    String orderId,
+    int extraInPiasters,
+  ) async {
+    offered.add((orderId, extraInPiasters));
+    orders[orderId] = _order(
+      orderId,
+      OrderStatus.pending,
+      mine: true,
+      fee: ExtraFeeStatus.proposed,
+    );
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> withdrawPrice(String orderId) async {
+    withdrawn.add(orderId);
+    orders[orderId] = _order(orderId, OrderStatus.pending);
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> rateCustomer(String orderId, int stars) async {
+    rated.add((orderId, stars));
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> setPurchase(
+    String orderId,
+    int amountInPiasters,
+    Uint8List receipt,
+  ) async => const Right(unit);
+
+  @override
+  Future<Either<Failure, List<RiderRating>>> getRatings() async =>
+      const Right([]);
+
+  RiderWallet wallet = const RiderWallet(
+    todayCollectedInPiasters: 10000,
+    todayEarningsInPiasters: 2000,
+    balanceInPiasters: 5000,
+  );
+  final List<int> withdrawals = [];
+
+  @override
+  Future<Either<Failure, RiderWallet>> getWallet() async => Right(wallet);
+
+  @override
+  Future<Either<Failure, Unit>> requestWithdrawal(int amountInPiasters) async {
+    withdrawals.add(amountInPiasters);
+    wallet = RiderWallet(
+      balanceInPiasters: wallet.balanceInPiasters,
+      pendingWithdrawalInPiasters: amountInPiasters,
+    );
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> cancelWithdrawal() async {
+    wallet = RiderWallet(balanceInPiasters: wallet.balanceInPiasters);
+    return const Right(unit);
+  }
+
+  @override
+  Future<Either<Failure, List<LedgerEntry>>> getLedger() async =>
+      const Right([]);
+
+  @override
+  Future<Either<Failure, RiderWalletStats>> getWalletStats(
+    StatsPeriod period,
+  ) async => Right(RiderWalletStats(period: period));
 
   @override
   Future<Either<Failure, Unit>> shareLocation(GeoPoint point) async =>
       const Right(unit);
-
-  @override
-  Future<Either<Failure, Unit>> deliver(String orderId) async {
-    orders[orderId] = _order(orderId, OrderStatus.delivered, mine: true);
-    return const Right(unit);
-  }
 }
 
 RiderOrdersCubit _riderCubit(_Rider repo) => RiderOrdersCubit(
   GetRiderOrdersUseCase(repo),
   ClaimOrderUseCase(repo),
-  PickUpOrderUseCase(repo),
-  DeliverOrderUseCase(repo),
+  MarkRiderStepUseCase(repo),
   RejectOrderUseCase(repo),
+  null,
+  null,
+  OfferPriceUseCase(repo),
+  WithdrawPriceUseCase(repo),
+  RateCustomerUseCase(repo),
 );
 
 List<StaffOrder> _loaded(RiderOrdersCubit cubit) =>
-    (cubit.state as Loaded<List<StaffOrder>>).data;
+    (cubit.state as Loaded<RiderBoard>).data.orders;
 
 void main() {
   group('admin rules', () {
@@ -180,7 +307,7 @@ void main() {
   );
 
   group('rider flow', () {
-    test('take, pick up and deliver an order', () async {
+    test('take an order and mark every step in order', () async {
       final repo = _Rider();
       final cubit = _riderCubit(repo);
       addTearDown(cubit.close);
@@ -188,10 +315,59 @@ void main() {
 
       expect(await cubit.claim('1'), isNull);
       expect(_loaded(cubit).single.assignedToMe, isTrue);
-      await cubit.pickUp('1');
-      expect(_loaded(cubit).single.status, OrderStatus.onTheWay);
-      await cubit.deliver('1');
+      expect(_loaded(cubit).single.riderStep, RiderStep.accepted);
+
+      for (final RiderStep expected in [
+        RiderStep.atStore,
+        RiderStep.pickedUp,
+        RiderStep.arrived,
+        RiderStep.delivered,
+      ]) {
+        expect(
+          await cubit.advance(_loaded(cubit).single, photo: _photo),
+          isNull,
+        );
+        expect(_loaded(cubit).single.riderStep, expected);
+      }
       expect(_loaded(cubit).single.status, OrderStatus.delivered);
+      expect(repo.photos, isNotEmpty);
+      expect(repo.marked, [
+        RiderStep.atStore,
+        RiderStep.pickedUp,
+        RiderStep.arrived,
+        RiderStep.delivered,
+      ]);
+    });
+
+    test('a delivered order has no next step to mark', () async {
+      final repo = _Rider();
+      repo.orders['1'] = _order(
+        '1',
+        OrderStatus.delivered,
+        mine: true,
+        step: RiderStep.delivered,
+      );
+      final cubit = _riderCubit(repo);
+      addTearDown(cubit.close);
+      await cubit.load();
+
+      expect(
+        await cubit.advance(_loaded(cubit).single),
+        isA<ValidationFailure>(),
+      );
+      expect(repo.marked, isEmpty);
+    });
+
+    test('an order without a stored step takes it from its status', () {
+      expect(RiderStep.resolve(null, OrderStatus.onTheWay), RiderStep.pickedUp);
+      expect(
+        RiderStep.resolve('arrived', OrderStatus.onTheWay),
+        RiderStep.arrived,
+      );
+      expect(
+        RiderStep.resolve(null, OrderStatus.preparing),
+        RiderStep.accepted,
+      );
     });
 
     test('an order another rider took reports a failure', () async {
@@ -201,6 +377,153 @@ void main() {
       addTearDown(cubit.close);
 
       expect(await cubit.claim('1'), isA<ServerFailure>());
+    });
+  });
+
+  group('rider money', () {
+    test('picking up without a photo is refused', () async {
+      final _Rider rider = _Rider();
+      final StaffOrder atStore = _order(
+        '1',
+        OrderStatus.preparing,
+        mine: true,
+        step: RiderStep.atStore,
+      );
+      final MarkRiderStepUseCase mark = MarkRiderStepUseCase(rider);
+
+      expect((await mark(atStore)).isLeft(), isTrue);
+      expect(rider.marked, isEmpty);
+      expect((await mark(atStore, photo: _photo)).isRight(), isTrue);
+      expect(rider.marked, [RiderStep.pickedUp]);
+    });
+
+    test('delivering without a photo of the handover is refused', () async {
+      final _Rider rider = _Rider();
+      final StaffOrder atDoor = _order(
+        '1',
+        OrderStatus.onTheWay,
+        mine: true,
+        step: RiderStep.arrived,
+      );
+      final MarkRiderStepUseCase mark = MarkRiderStepUseCase(rider);
+
+      expect(
+        (await mark(atDoor)).getLeft().toNullable(),
+        const ValidationFailure('photo'),
+      );
+      expect(rider.marked, isEmpty);
+      expect((await mark(atDoor, photo: _photo)).isRight(), isTrue);
+      expect(rider.marked, [RiderStep.delivered]);
+    });
+
+    test(
+      'a higher price is one of the allowed raises on an open order',
+      () async {
+        final _Rider rider = _Rider();
+        final OfferPriceUseCase offer = OfferPriceUseCase(rider);
+        final StaffOrder open = _order('1', OrderStatus.pending);
+        final StaffOrder taken = _order('2', OrderStatus.pending, mine: true);
+
+        expect(
+          (await offer(open, 50)).getLeft().toNullable(),
+          const ValidationFailure('raise'),
+        );
+        expect(
+          (await offer(open, OfferPriceUseCase.maxRaise + 1)).isLeft(),
+          isTrue,
+        );
+        expect((await offer(taken, 500)).isLeft(), isTrue);
+        expect((await offer(open, 500)).isRight(), isTrue);
+        expect(rider.offered, [('1', 500)]);
+      },
+    );
+
+    test('the rider waits on their price, then can take it back', () async {
+      final _Rider rider = _Rider();
+      final cubit = _riderCubit(rider);
+      addTearDown(cubit.close);
+      await cubit.load();
+
+      expect(await cubit.offerPrice(_loaded(cubit).single, 1000), isNull);
+      final StaffOrder waiting = _loaded(cubit).single;
+      expect(waiting.isMyPendingOffer, isTrue);
+      expect(waiting.isMine, isFalse);
+      final RiderBoard board = (cubit.state as Loaded<RiderBoard>).data;
+      expect(board.available, [waiting]);
+      expect(board.active, isEmpty);
+
+      expect(await cubit.withdrawPrice(waiting), isNull);
+      expect(rider.withdrawn, ['1']);
+      expect(_loaded(cubit).single.hasRider, isFalse);
+      expect(
+        await cubit.withdrawPrice(_loaded(cubit).single),
+        isA<ValidationFailure>(),
+      );
+    });
+
+    test('only a delivered order of the rider gets 1 to 5 stars', () async {
+      final _Rider rider = _Rider();
+      final RateCustomerUseCase rate = RateCustomerUseCase(rider);
+      final StaffOrder delivered = _order(
+        '1',
+        OrderStatus.delivered,
+        mine: true,
+        step: RiderStep.delivered,
+      );
+      final StaffOrder onTheWay = _order('2', OrderStatus.onTheWay, mine: true);
+
+      expect((await rate(delivered, 0)).isLeft(), isTrue);
+      expect((await rate(delivered, 6)).isLeft(), isTrue);
+      expect((await rate(onTheWay, 5)).isLeft(), isTrue);
+      expect((await rate(delivered, 4)).isRight(), isTrue);
+      expect(rider.rated, [('1', 4)]);
+    });
+
+    test('the board sorts orders into open, active and history', () {
+      final StaffOrder open = _order(
+        '1',
+        OrderStatus.pending,
+        pickupLat: 31.2,
+        pickupLng: 29.9,
+      );
+      final StaffOrder active = _order('2', OrderStatus.onTheWay, mine: true);
+      final StaffOrder done = _order('3', OrderStatus.delivered, mine: true);
+      final StaffOrder cancelled = _order(
+        '4',
+        OrderStatus.cancelled,
+        mine: true,
+      );
+      final RiderBoard board = RiderBoard(
+        orders: [open, active, done, cancelled],
+      );
+
+      expect(board.available, [open]);
+      expect(board.active, [active]);
+      expect(board.history, [done, cancelled]);
+      expect(board.byId('3'), done);
+      expect(board.byId('9'), isNull);
+      expect(board.kmToPickup(open), isNull);
+
+      final RiderBoard located = RiderBoard(
+        orders: board.orders,
+        here: const GeoPoint(31.21, 29.9),
+      );
+      final double km = located.kmToPickup(open)!;
+      // About 1.1 km in a straight line, a third more by road.
+      expect(km, closeTo(1.11 * RiderBoard.roadFactor, 0.05));
+      expect(located.kmToPickup(active), isNull);
+    });
+
+    test('an order waiting for a price answer is waiting for the customer', () {
+      final StaffOrder order = StaffOrderModel.fromJson({
+        'id': 3,
+        'status': 'preparing',
+        'rider_id': 'me',
+        'rider_step': 'accepted',
+        'price_pending': true,
+      }, myId: 'me');
+      expect(order.pricePending, isTrue);
+      expect(order.awaitingFeeAnswer, isTrue);
     });
   });
 
@@ -219,6 +542,7 @@ void main() {
       'item_count': 3,
       'rider_id': 'me',
       'rider_name': 'Ali',
+      'rider_step': 'at_store',
     }, myId: 'me');
 
     expect(order.id, '12345');
@@ -227,5 +551,6 @@ void main() {
     expect(order.hasLocation, isTrue);
     expect(order.assignedToMe, isTrue);
     expect(order.itemCount, 3);
+    expect(order.riderStep, RiderStep.atStore);
   });
 }

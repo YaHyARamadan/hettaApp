@@ -30,11 +30,12 @@ class PromoCodeTile extends StatelessWidget {
     };
     return AppSurfaceCard(
       onTap: () => PromoCodeSheet.show(context, onApply: onApply),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Row(
         children: [
           Icon(
             status == PromoStatus.applied ? AppIcons.check : AppIcons.promo,
+            size: 20,
             color: status == PromoStatus.invalid
                 ? AppColors.error
                 : AppColors.onSurface,
@@ -56,7 +57,7 @@ class PromoCodeTile extends StatelessWidget {
               child: CircularProgressIndicator(strokeWidth: 2),
             )
           else
-            const Icon(AppIcons.chevronForward, color: AppColors.onSurface),
+            Icon(AppIcons.chevronForward, size: 20, color: AppColors.ink500),
         ],
       ),
     );

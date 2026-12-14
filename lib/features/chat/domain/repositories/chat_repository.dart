@@ -8,4 +8,17 @@ abstract interface class ChatRepository {
   Stream<Either<Failure, List<ChatMessage>>> watch(String orderId);
 
   Future<Either<Failure, Unit>> send(String orderId, String body);
+
+  /// The customer's answer to a new price the rider asked for.
+  Future<Either<Failure, Unit>> answerPrice(
+    String changeId, {
+    required bool accept,
+  });
+
+  /// The customer confirms money the rider recorded, or says it was not
+  /// them (which opens a report).
+  Future<Either<Failure, Unit>> answerPayment(
+    String entryId, {
+    required bool mine,
+  });
 }

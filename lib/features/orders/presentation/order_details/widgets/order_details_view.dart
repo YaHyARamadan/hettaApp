@@ -14,6 +14,9 @@ import 'package:hetta/features/orders/presentation/order_details/cubit/order_det
 import 'package:hetta/features/orders/presentation/order_details/widgets/order_actions_bar.dart';
 import 'package:hetta/features/orders/presentation/order_details/widgets/order_details_content.dart';
 import 'package:hetta/features/orders/presentation/order_details/widgets/order_details_skeleton.dart';
+import 'package:hetta/features/orders/presentation/order_details/widgets/order_status_sync.dart';
+import 'package:hetta/features/orders/presentation/order_tracking/cubit/order_tracking_cubit.dart';
+import 'package:hetta/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OrderDetailsView extends StatelessWidget {
@@ -38,6 +41,16 @@ class OrderDetailsView extends StatelessWidget {
       AppSnackBar.error(context, failureMessage(l10n, failure));
     }
   }
+
+  /// Pull to refresh: the order and its live tracking, without a skeleton.
+  Future<void> _refresh(BuildContext context) => Future.wait([
+    context.read<OrderDetailsCubit>().load(orderId, silent: true),
+    context.read<OrderTrackingCubit>().load(
+      orderId: orderId,
+      languageCode: Localizations.localeOf(context).languageCode,
+      silent: true,
+    ),
+  ]);
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +80,14 @@ class OrderDetailsView extends StatelessWidget {
                     onRetry: () =>
                         context.read<OrderDetailsCubit>().load(orderId),
                   ),
-                  OrderDetailsLoaded() => OrderDetailsContent(
-                    details: state.details,
+                  OrderDetailsLoaded() => OrderStatusSync(
+                    orderId: orderId,
+                    child: RefreshIndicator(
+                      color: AppColors.onSurface,
+                      backgroundColor: AppColors.surfaceCream,
+                      onRefresh: () => _refresh(context),
+                      child: OrderDetailsContent(details: state.details),
+                    ),
                   ),
                 },
               ),

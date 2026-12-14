@@ -24,6 +24,16 @@ final class Report extends Equatable {
     this.orderId,
     this.customerName = '',
     this.customerEmail = '',
+    this.isMoney = false,
+    this.riderName = '',
+    this.riderPhone = '',
+    this.claimedInPiasters,
+    this.refundInPiasters,
+    this.decided = false,
+    this.isOrderProblem = false,
+    this.customerPhone = '',
+    this.creditGivenInPiasters = 0,
+    this.codeGiven = '',
   });
 
   final String id;
@@ -34,6 +44,30 @@ final class Report extends Equatable {
   final String customerName;
   final String customerEmail;
 
+  /// A money report against the order's rider (migration 0026). The order
+  /// chat is its evidence, and only the admin decides it.
+  final bool isMoney;
+  final String riderName;
+
+  /// Shown to customer service and admins only.
+  final String riderPhone;
+  final int? claimedInPiasters;
+  final int? refundInPiasters;
+
+  /// The admin's decision is made: refund, penalty and the rider's account.
+  final bool decided;
+
+  /// A problem the customer reported from one of their orders (0036).
+  final bool isOrderProblem;
+
+  /// Shown to customer service and admins only.
+  final String customerPhone;
+
+  /// What customer service gave to make it right: Hetta credit, and a
+  /// discount code; 0 and empty for none yet.
+  final int creditGivenInPiasters;
+  final String codeGiven;
+
   @override
   List<Object?> get props => [
     id,
@@ -43,6 +77,16 @@ final class Report extends Equatable {
     orderId,
     customerName,
     customerEmail,
+    isMoney,
+    riderName,
+    riderPhone,
+    claimedInPiasters,
+    refundInPiasters,
+    decided,
+    isOrderProblem,
+    customerPhone,
+    creditGivenInPiasters,
+    codeGiven,
   ];
 }
 
@@ -53,6 +97,7 @@ final class ReportMessage extends Equatable {
     required this.fromStaff,
     required this.isMine,
     required this.sentAt,
+    this.photoUrl,
   });
 
   final String id;
@@ -61,6 +106,9 @@ final class ReportMessage extends Equatable {
   final bool isMine;
   final DateTime sentAt;
 
+  /// A short-lived link to the screenshot sent with it, if any.
+  final String? photoUrl;
+
   @override
-  List<Object?> get props => [id, body, fromStaff, isMine, sentAt];
+  List<Object?> get props => [id, body, fromStaff, isMine, sentAt, photoUrl];
 }

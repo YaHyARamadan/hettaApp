@@ -67,6 +67,28 @@ final class NotificationsMockDataSource
             : "We'll be offline for maintenance tomorrow 2 AM – 4 AM.",
         createdAt: now.subtract(const Duration(days: 4)),
       ),
+      AppNotification(
+        id: '7',
+        type: NotificationType.wallet,
+        title: ar ? 'السحب اتصرف' : 'Withdrawal paid',
+        body: ar
+            ? 'اتصرفلك 50 ج.م من محفظتك.'
+            : 'EGP 50 was paid from your wallet.',
+        createdAt: now.subtract(const Duration(days: 5)),
+      ),
     ];
   }
+
+  @override
+  Stream<AppNotification> watchNew({required String languageCode}) =>
+      const Stream.empty();
+
+  @override
+  Future<void> registerDevice(
+    String token, {
+    required String languageCode,
+  }) async {}
+
+  @override
+  Future<void> unregisterDevice(String token) async {}
 }

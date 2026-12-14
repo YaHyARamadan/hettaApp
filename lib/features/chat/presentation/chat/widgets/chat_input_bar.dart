@@ -50,7 +50,7 @@ class _ChatInputBarState extends State<ChatInputBar> {
                   filled: true,
                   fillColor: AppColors.surfaceCream,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none,
                   ),
                 ),
@@ -62,8 +62,9 @@ class _ChatInputBarState extends State<ChatInputBar> {
               builder: (context, sending) => IconButton.filled(
                 tooltip: l10n.chatSend,
                 style: IconButton.styleFrom(
-                  backgroundColor: AppColors.onSurface,
-                  foregroundColor: AppColors.primary,
+                  // Yellow on black, or black on yellow in the dark look.
+                  backgroundColor: AppColors.action,
+                  foregroundColor: AppColors.actionIcon,
                 ),
                 onPressed: sending ? null : _send,
                 icon: const Icon(Icons.send_rounded),

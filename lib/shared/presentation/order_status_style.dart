@@ -17,7 +17,7 @@ extension OrderStatusStyle on OrderStatus {
   Color get color => switch (this) {
     OrderStatus.delivered => AppColors.success,
     OrderStatus.onTheWay || OrderStatus.preparing => AppColors.primaryDeep,
-    OrderStatus.pending => AppColors.onSurface.withValues(alpha: 0.6),
+    OrderStatus.pending => AppColors.ink500,
     OrderStatus.cancelled => AppColors.error,
   };
 

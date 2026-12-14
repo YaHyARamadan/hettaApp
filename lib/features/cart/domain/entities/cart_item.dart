@@ -9,6 +9,7 @@ final class CartItem extends Equatable {
     required this.quantity,
     this.size,
     this.addOns = const [],
+    this.note = '',
   });
 
   final Product product;
@@ -16,12 +17,20 @@ final class CartItem extends Equatable {
   final List<ProductOption> addOns;
   final int quantity;
 
-  /// Identifies the configuration, so the same product with another size or
-  /// other add-ons is a separate line.
+  /// What the customer asked for this product ("no onions"); empty for none.
+  final String note;
+
+  /// Identifies the configuration, so the same product with another size,
+  /// other add-ons or another note is a separate line.
   String get key {
     final List<String> addOnIds = [for (final addOn in addOns) addOn.id]
       ..sort();
-    return [product.id, size?.id ?? '', ...addOnIds].join('|');
+    return [
+      product.id,
+      size?.id ?? '',
+      ...addOnIds,
+      if (note.isNotEmpty) 'note:${note.hashCode}',
+    ].join('|');
   }
 
   int get unitPriceInPiasters =>
@@ -36,8 +45,9 @@ final class CartItem extends Equatable {
     size: size,
     addOns: addOns,
     quantity: quantity,
+    note: note,
   );
 
   @override
-  List<Object?> get props => [product, size, addOns, quantity];
+  List<Object?> get props => [product, size, addOns, quantity, note];
 }

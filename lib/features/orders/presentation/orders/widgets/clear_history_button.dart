@@ -38,6 +38,6 @@ class ClearHistoryButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: AppLocalizations.of(context).ordersClear,
     onPressed: () => _confirm(context),
-    icon: const Icon(AppIcons.delete, color: AppColors.onSurface),
+    icon: Icon(AppIcons.delete, color: AppColors.onSurface),
   );
 }

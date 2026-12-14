@@ -12,3 +12,13 @@ class GetNotificationsUseCase {
     required String languageCode,
   }) => _repository.getNotifications(languageCode: languageCode);
 }
+
+/// New notifications as they arrive, for live alerts.
+class WatchNotificationsUseCase {
+  const WatchNotificationsUseCase(this._repository);
+
+  final NotificationsRepository _repository;
+
+  Stream<AppNotification> call({required String languageCode}) =>
+      _repository.watchNew(languageCode: languageCode);
+}

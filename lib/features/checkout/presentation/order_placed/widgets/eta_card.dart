@@ -25,7 +25,7 @@ class EtaCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(AppIcons.timer, size: 28, color: AppColors.onSurface),
+              Icon(AppIcons.timer, size: 28, color: AppColors.onSurface),
               const SizedBox(width: 8),
               Text(
                 l10n.trackingEtaMinutes(minutes),

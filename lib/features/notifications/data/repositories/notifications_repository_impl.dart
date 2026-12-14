@@ -16,4 +16,24 @@ final class NotificationsRepositoryImpl implements NotificationsRepository {
   }) => guardRequest(
     () => _dataSource.getNotifications(languageCode: languageCode),
   );
+
+  @override
+  Stream<AppNotification> watchNew({required String languageCode}) =>
+      _dataSource.watchNew(languageCode: languageCode);
+
+  @override
+  Future<Either<Failure, Unit>> registerDevice(
+    String token, {
+    required String languageCode,
+  }) => guardRequest(() async {
+    await _dataSource.registerDevice(token, languageCode: languageCode);
+    return unit;
+  });
+
+  @override
+  Future<Either<Failure, Unit>> unregisterDevice(String token) =>
+      guardRequest(() async {
+        await _dataSource.unregisterDevice(token);
+        return unit;
+      });
 }

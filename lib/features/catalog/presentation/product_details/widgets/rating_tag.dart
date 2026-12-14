@@ -24,7 +24,7 @@ class RatingTag extends StatelessWidget {
           style: AppTextStyles.caption.copyWith(color: AppColors.onSurface),
         ),
         const SizedBox(width: 4),
-        const Icon(AppIcons.star, size: 16, color: AppColors.primary),
+        Icon(AppIcons.star, size: 16, color: AppColors.star),
         Text(
           rating.toStringAsFixed(1),
           style: AppTextStyles.caption.copyWith(

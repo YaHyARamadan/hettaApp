@@ -29,6 +29,14 @@ final class CartState extends Equatable {
   CartSummary get summary =>
       CartSummary.of(items, pricing: pricing, promo: promo);
 
+  /// The summary with the server's delivery price for the chosen address.
+  CartSummary summaryWith(int? quotedDeliveryFee) => CartSummary.of(
+    items,
+    pricing: pricing,
+    promo: promo,
+    quotedDeliveryFee: quotedDeliveryFee,
+  );
+
   CartState copyWith({
     List<CartItem>? items,
     String? promoCode,

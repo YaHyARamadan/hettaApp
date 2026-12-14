@@ -28,7 +28,7 @@ class DeliveryAddressCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(AppIcons.location, color: AppColors.onSurface),
+          Icon(AppIcons.location, size: 22, color: AppColors.onSurface),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -54,24 +54,20 @@ class DeliveryAddressCard extends StatelessWidget {
                   current == null
                       ? l10n.checkoutNoAddress
                       : '${current.street}, ${current.city}',
-                  style: AppTextStyles.body.copyWith(
-                    color: current == null
-                        ? AppColors.error
-                        : AppColors.onSurface.withValues(alpha: 0.8),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.checkoutChangeAddress,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.caption.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primaryDeep,
+                    color: current == null ? AppColors.error : AppColors.ink500,
                   ),
                 ),
               ],
             ),
           ),
-          const Icon(AppIcons.chevronForward, color: AppColors.onSurface),
+          Icon(
+            AppIcons.chevronForward,
+            color: AppColors.ink500,
+            semanticLabel: l10n.checkoutChangeAddress,
+          ),
         ],
       ),
     );

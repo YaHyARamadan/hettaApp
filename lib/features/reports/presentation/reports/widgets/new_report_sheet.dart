@@ -9,19 +9,24 @@ import 'package:hetta/core/widgets/app_text_field.dart';
 import 'package:hetta/features/reports/presentation/reports/cubit/reports_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A subject, an optional order number and what happened.
+/// A subject, an optional order number and what happened. It reaches every
+/// customer service account at once.
 class NewReportSheet extends StatefulWidget {
-  const NewReportSheet({super.key});
+  const NewReportSheet({super.key, this.orderId});
 
-  static Future<void> show(BuildContext context) => showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (_) => BlocProvider.value(
-      value: context.read<ReportsCubit>(),
-      child: const NewReportSheet(),
-    ),
-  );
+  /// Filled in when the customer came from an order or the checkout.
+  final String? orderId;
+
+  static Future<void> show(BuildContext context, {String? orderId}) =>
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (_) => BlocProvider.value(
+          value: context.read<ReportsCubit>(),
+          child: NewReportSheet(orderId: orderId),
+        ),
+      );
 
   @override
   State<NewReportSheet> createState() => _NewReportSheetState();
@@ -29,7 +34,9 @@ class NewReportSheet extends StatefulWidget {
 
 class _NewReportSheetState extends State<NewReportSheet> {
   final TextEditingController _subject = TextEditingController();
-  final TextEditingController _order = TextEditingController();
+  late final TextEditingController _order = TextEditingController(
+    text: widget.orderId ?? '',
+  );
   final TextEditingController _body = TextEditingController();
   bool _sending = false;
 
@@ -81,6 +88,7 @@ class _NewReportSheetState extends State<NewReportSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l10n.reportNew, style: AppTextStyles.title),
+            Text(l10n.supportProblemHint, style: AppTextStyles.caption),
             const SizedBox(height: 8),
             AppTextField(
               label: l10n.reportSubject,
