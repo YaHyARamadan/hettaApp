@@ -4,7 +4,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_product_card.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
-import 'package:hetta/features/cart/cart.dart';
+import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/catalog/domain/entities/category_shelf.dart';
 import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:material_ui/material_ui.dart';

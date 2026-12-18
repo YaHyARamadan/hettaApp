@@ -1,15 +1,13 @@
-import 'package:fpdart/fpdart.dart';
-import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
+import 'package:hetta/features/support/data/support_service.dart';
 import 'package:hetta/features/support/domain/entities/support_contacts.dart';
-import 'package:hetta/features/support/domain/usecases/get_support_contacts_usecase.dart';
 
 /// ViewModel for the help sheet: the shop's contact channels.
 final class SupportCubit extends LoadCubit<SupportContacts> {
-  SupportCubit(this._getContacts);
+  SupportCubit();
 
-  final GetSupportContactsUseCase _getContacts;
+  final SupportService _service = SupportService();
 
   @override
-  Future<Either<Failure, SupportContacts>> request() => _getContacts();
+  Future<SupportContacts> request() => _service.getContacts();
 }

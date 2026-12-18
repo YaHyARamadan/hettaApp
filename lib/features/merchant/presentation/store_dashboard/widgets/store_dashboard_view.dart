@@ -1,11 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
-import 'package:hetta/features/admin/admin.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_offers_cubit.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_products_cubit.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/promos_cubit.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_offers_tab.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_products_tab.dart';
+import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/promos_tab.dart';
 import 'package:hetta/features/merchant/domain/entities/merchant_entities.dart';
 import 'package:hetta/features/merchant/presentation/store_dashboard/cubit/store_orders_cubit.dart';
 import 'package:hetta/features/merchant/presentation/store_dashboard/cubit/store_team_cubit.dart';
@@ -36,19 +40,19 @@ class StoreDashboardView extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) => getIt<StoreOrdersCubit>(param1: store.id)..load(),
+          create: (_) => StoreOrdersCubit(store.id)..load(),
         ),
         BlocProvider(
-          create: (_) => getIt<AdminProductsCubit>(param1: store.id)..load(),
+          create: (_) => AdminProductsCubit(storeId: store.id)..load(),
         ),
         BlocProvider(
-          create: (_) => getIt<AdminOffersCubit>(param1: store.id)..load(),
+          create: (_) => AdminOffersCubit(storeId: store.id)..load(),
         ),
         BlocProvider(
-          create: (_) => getIt<PromosCubit>(param1: store.id)..load(),
+          create: (_) => PromosCubit(storeId: store.id)..load(),
         ),
         BlocProvider(
-          create: (_) => getIt<StoreTeamCubit>(param1: store.id)..load(),
+          create: (_) => StoreTeamCubit(store.id)..load(),
         ),
       ],
       child: DefaultTabController(

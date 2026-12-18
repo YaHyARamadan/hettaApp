@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/features/rider/presentation/rider_ratings/cubit/rider_ratings_cubit.dart';
@@ -15,7 +14,7 @@ class RiderRatingsSheet extends StatelessWidget {
     context: context,
     isScrollControlled: true,
     builder: (_) => BlocProvider(
-      create: (_) => getIt<RiderRatingsCubit>()..load(),
+      create: (_) => RiderRatingsCubit()..load(),
       child: const RiderRatingsSheet(),
     ),
   );

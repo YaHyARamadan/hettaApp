@@ -12,7 +12,7 @@ import 'package:hetta/features/home/presentation/home/widgets/home_skeleton.dart
 import 'package:hetta/features/home/presentation/home/widgets/home_vouchers_strip.dart';
 import 'package:hetta/features/home/presentation/home/widgets/offers_carousel.dart';
 import 'package:hetta/features/home/presentation/home/widgets/order_anything_card.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/presentation/widgets/nearby_places_section.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The home page, top to bottom: search, categories, banners, "order

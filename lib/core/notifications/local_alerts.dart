@@ -1,26 +1,8 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 /// Shows a system notification while the app runs, and reports taps on one.
-abstract interface class LocalAlerts {
-  /// Sets up the channel. [onTap] gets the payload of a tapped alert.
-  Future<void> init({required void Function(String payload) onTap});
-
-  /// Asks for permission (Android 13+). Asking again does nothing.
-  Future<void> requestPermission();
-
-  Future<void> show({
-    required int id,
-    required String title,
-    required String body,
-    required String payload,
-    required String channelName,
-  });
-}
-
-/// [LocalAlerts] on flutter_local_notifications. Every call swallows plugin
-/// errors: a missing alert must never break the screen behind it.
-final class PluginLocalAlerts implements LocalAlerts {
-  PluginLocalAlerts([FlutterLocalNotificationsPlugin? plugin])
+final class LocalAlerts {
+  LocalAlerts([FlutterLocalNotificationsPlugin? plugin])
     : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   final FlutterLocalNotificationsPlugin _plugin;
@@ -28,7 +10,7 @@ final class PluginLocalAlerts implements LocalAlerts {
 
   static const String _channelId = 'hetta_updates';
 
-  @override
+  /// Sets up the channel. [onTap] gets the payload of a tapped alert.
   Future<void> init({required void Function(String payload) onTap}) async {
     if (_ready) return;
     try {
@@ -60,7 +42,6 @@ final class PluginLocalAlerts implements LocalAlerts {
     }
   }
 
-  @override
   Future<void> requestPermission() async {
     try {
       await _plugin
@@ -78,7 +59,6 @@ final class PluginLocalAlerts implements LocalAlerts {
     }
   }
 
-  @override
   Future<void> show({
     required int id,
     required String title,

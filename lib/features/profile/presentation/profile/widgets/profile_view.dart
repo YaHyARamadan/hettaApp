@@ -1,10 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/auth/auth_session.dart';
-import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
-import 'package:hetta/features/accounts/accounts.dart';
-import 'package:hetta/features/rider/rider.dart';
+import 'package:hetta/features/accounts/presentation/credit/widgets/credit_balance_card.dart';
+import 'package:hetta/features/rider/presentation/rider_mode/widgets/rider_mode_card.dart';
+import 'package:hetta/features/rider/presentation/rider_ratings/widgets/rider_ratings_card.dart';
+import 'package:hetta/features/rider/presentation/rider_stats/widgets/rider_stats_card.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
@@ -88,7 +89,7 @@ class ProfileView extends StatelessWidget {
                 builder: (context, state) => ProfileMenu(
                   role: switch (state) {
                     Loaded<UserProfile>(:final data) => data.role,
-                    _ => UserRole.parse(getIt<AuthSession>().role),
+                    _ => UserRole.parse(AppServices.session.role),
                   },
                   onLogOut: cubit.logOut,
                 ),

@@ -1,33 +1,34 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/utils/validators.dart';
-import 'package:hetta/features/profile/domain/usecases/profile_usecases.dart';
+import 'package:hetta/features/profile/data/profile_service.dart';
+import 'package:hetta/features/profile/domain/entities/user_profile.dart';
 import 'package:hetta/features/profile/presentation/edit_profile/cubit/edit_profile_state.dart';
 
 /// ViewModel for the edit profile form: validation and saving.
 final class EditProfileCubit extends Cubit<EditProfileState> {
-  EditProfileCubit(this._getProfile, this._updateProfile, this._changeAvatar)
-    : super(const EditProfileLoading());
+  EditProfileCubit() : super(const EditProfileLoading());
 
-  final GetProfileUseCase _getProfile;
-  final UpdateProfileUseCase _updateProfile;
-  final ChangeAvatarUseCase _changeAvatar;
+  final ProfileService _service = ProfileService();
 
   Future<void> load() async {
     emit(const EditProfileLoading());
-    final result = await _getProfile();
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(EditProfileError(failure)),
-      (profile) => emit(
+    try {
+      final UserProfile profile = await _service.getProfile();
+      if (isClosed) return;
+      emit(
         EditProfileReady(
           profile: profile,
           fullName: profile.fullName,
           phone: profile.phone,
         ),
-      ),
-    );
+      );
+    } catch (error) {
+      if (isClosed) return;
+      emit(EditProfileError(toFailure(error)));
+    }
   }
 
   /// Uploads a new profile photo. The photo is saved at once; the other
@@ -36,18 +37,27 @@ final class EditProfileCubit extends Cubit<EditProfileState> {
     final EditProfileState current = state;
     if (current is! EditProfileReady || current.isUploadingPhoto) return;
     emit(current.copyWith(isUploadingPhoto: true));
-    final result = await _changeAvatar(bytes, extension: extension);
-    if (isClosed) return;
-    result.fold(
-      (failure) =>
-          emit(current.copyWith(isUploadingPhoto: false, saveFailure: failure)),
-      (url) => emit(
+    try {
+      final String url = await _service.changeAvatar(
+        bytes,
+        extension: extension,
+      );
+      if (isClosed) return;
+      emit(
         current.copyWith(
           isUploadingPhoto: false,
           profile: current.profile.copyWith(avatarUrl: url),
         ),
-      ),
-    );
+      );
+    } catch (error) {
+      if (isClosed) return;
+      emit(
+        current.copyWith(
+          isUploadingPhoto: false,
+          saveFailure: toFailure(error),
+        ),
+      );
+    }
   }
 
   void changeName(String value) =>
@@ -63,7 +73,6 @@ final class EditProfileCubit extends Cubit<EditProfileState> {
     final String name = current.fullName.trim();
     final String phone = current.phone.trim();
     final ValidationError? nameError = Validators.validateRequired(name);
-    // The phone is optional, but when given it must be a valid number.
     final ValidationError? phoneError = phone.isEmpty
         ? null
         : Validators.validateEgyptPhone(phone);
@@ -73,15 +82,17 @@ final class EditProfileCubit extends Cubit<EditProfileState> {
     }
 
     emit(current.copyWith(isSaving: true));
-    final result = await _updateProfile(
-      fullName: name,
-      phone: phone.isEmpty ? '' : Validators.normalizeEgyptPhone(phone)!,
-    );
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(current.copyWith(saveFailure: failure)),
-      (profile) => emit(current.copyWith(saved: true)),
-    );
+    try {
+      await _service.updateProfile(
+        fullName: name,
+        phone: phone.isEmpty ? '' : Validators.normalizeEgyptPhone(phone)!,
+      );
+      if (isClosed) return;
+      emit(current.copyWith(saved: true));
+    } catch (error) {
+      if (isClosed) return;
+      emit(current.copyWith(saveFailure: toFailure(error)));
+    }
   }
 
   void _update(EditProfileReady Function(EditProfileReady state) change) {

@@ -1,7 +1,8 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/domain/entities/partner_place.dart';
+import 'package:hetta/features/places/presentation/place_amenity_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The amenities a place's page shows, picked as chips. Keys saved before

@@ -3,7 +3,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_price_summary.dart';
 import 'package:hetta/core/widgets/app_section_header.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
-import 'package:hetta/features/cart/cart.dart';
+import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/cart/domain/entities/cart_summary.dart';
 import 'package:hetta/features/checkout/domain/entities/delivery_quote.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_cubit.dart';

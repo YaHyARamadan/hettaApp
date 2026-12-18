@@ -3,7 +3,7 @@ import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
-import 'package:hetta/features/cart/cart.dart';
+import 'package:hetta/features/cart/presentation/widgets/view_cart_bar.dart';
 import 'package:hetta/features/catalog/domain/entities/store_page.dart';
 import 'package:hetta/features/catalog/presentation/category_products/widgets/category_products_skeleton.dart';
 import 'package:hetta/features/catalog/presentation/store/cubit/store_cubit.dart';

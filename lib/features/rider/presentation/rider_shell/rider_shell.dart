@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
@@ -29,8 +28,8 @@ class RiderShell extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => getIt<RiderOrdersCubit>()..load()),
-        BlocProvider(create: (_) => getIt<RiderOnlineCubit>()..load()),
+        BlocProvider(create: (_) => RiderOrdersCubit()..load()),
+        BlocProvider(create: (_) => RiderOnlineCubit()..load()),
       ],
       child: AppRoleScope(
         look: AppRoleLook.rider,

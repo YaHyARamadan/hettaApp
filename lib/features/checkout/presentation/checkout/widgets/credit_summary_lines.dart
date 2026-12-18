@@ -3,7 +3,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_summary_row.dart';
-import 'package:hetta/features/accounts/accounts.dart';
+import 'package:hetta/features/accounts/presentation/credit/cubit/credit_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Under the totals when credit is used: what it covers and what is left

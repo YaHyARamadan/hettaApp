@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/widgets/app_role_background.dart';
@@ -18,10 +17,10 @@ class RiderWalletScreen extends StatelessWidget {
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
       BlocProvider<RiderWalletCubit>(
-        create: (_) => getIt<RiderWalletCubit>()..load(),
+        create: (_) => RiderWalletCubit()..load(),
       ),
       BlocProvider<RiderWalletStatsCubit>(
-        create: (_) => getIt<RiderWalletStatsCubit>()..load(),
+        create: (_) => RiderWalletStatsCubit()..load(),
       ),
     ],
     child: Scaffold(

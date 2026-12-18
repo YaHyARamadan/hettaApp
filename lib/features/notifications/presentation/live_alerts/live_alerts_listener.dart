@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 
-import 'package:go_router/go_router.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/core/auth/auth_session.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/notifications/local_alerts.dart';
-import 'package:hetta/core/storage/local_storage.dart';
+import 'package:hetta/features/notifications/data/notifications_service.dart';
 import 'package:hetta/features/notifications/domain/entities/app_notification.dart';
-import 'package:hetta/features/notifications/domain/usecases/get_notifications_usecase.dart';
 import 'package:hetta/features/notifications/presentation/live_alerts/notification_location.dart';
 import 'package:hetta/features/notifications/presentation/live_alerts/push_device.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,9 +30,10 @@ class LiveAlertsListener extends StatefulWidget {
 }
 
 class _LiveAlertsListenerState extends State<LiveAlertsListener> {
-  late final AuthSession _session = getIt<AuthSession>();
-  late final LocalAlerts _alerts = getIt<LocalAlerts>();
-  late final PushDevice _push = getIt<PushDevice>();
+  late final AuthSession _session = AppServices.session;
+  late final LocalAlerts _alerts = LocalAlerts();
+  late final PushDevice _push = PushDevice();
+  final NotificationsService _notifications = NotificationsService();
   StreamSubscription<AppNotification>? _subscription;
 
   @override
@@ -43,14 +42,14 @@ class _LiveAlertsListenerState extends State<LiveAlertsListener> {
     if (!LiveAlertsListener.enabled) return;
     _session.addListener(_sync);
     unawaited(
-      _alerts.init(onTap: (location) => getIt<GoRouter>().go(location)),
+      _alerts.init(onTap: (location) => AppServices.router.go(location)),
     );
     unawaited(_startPush());
   }
 
   Future<void> _startPush() async {
     await _push.start(
-      open: (location) => getIt<GoRouter>().go(location),
+      open: (location) => AppServices.router.go(location),
       role: () => _session.role,
     );
     if (!mounted) return;
@@ -58,15 +57,15 @@ class _LiveAlertsListenerState extends State<LiveAlertsListener> {
   }
 
   String get _languageCode =>
-      getIt<LocalStorage>().getLocale() ??
+      AppServices.storage.getLocale() ??
       PlatformDispatcher.instance.locale.languageCode;
 
   void _sync() {
     if (_session.isSignedIn && _subscription == null) {
       unawaited(_alerts.requestPermission());
-      _subscription = getIt<WatchNotificationsUseCase>()(
-        languageCode: _languageCode,
-      ).listen(_show, onError: (Object _) {});
+      _subscription = _notifications
+          .watchNew(languageCode: _languageCode)
+          .listen(_show, onError: (Object _) {});
       unawaited(_push.signedIn(_languageCode));
     } else if (!_session.isSignedIn && _subscription != null) {
       unawaited(_subscription?.cancel());

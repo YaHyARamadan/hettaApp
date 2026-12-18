@@ -7,7 +7,7 @@ import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_text_field.dart';
-import 'package:hetta/features/rider/domain/usecases/rider_usecases.dart';
+import 'package:hetta/features/rider/data/rider_service.dart';
 import 'package:hetta/features/rider/presentation/shared/widgets/pickup_photo_preview.dart';
 import 'package:hetta/shared/domain/entities/staff_order.dart';
 import 'package:image_picker/image_picker.dart';
@@ -41,8 +41,8 @@ class _RiderPurchaseSheetState extends State<RiderPurchaseSheet> {
   int? get _piasters {
     final int? value = Formatters.parseEgp(_amount.text);
     if (value == null ||
-        value < SetPurchaseUseCase.minAmount ||
-        value > SetPurchaseUseCase.maxAmount) {
+        value < RiderService.minPurchaseAmount ||
+        value > RiderService.maxPurchaseAmount) {
       return null;
     }
     return value;

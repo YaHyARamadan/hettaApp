@@ -12,7 +12,7 @@ import 'package:hetta/core/widgets/app_error_view.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/features/couriers/domain/entities/courier_application.dart';
-import 'package:hetta/features/couriers/domain/usecases/couriers_usecases.dart';
+import 'package:hetta/features/couriers/data/couriers_service.dart';
 import 'package:hetta/features/couriers/presentation/courier_apply/cubit/courier_apply_cubit.dart';
 import 'package:hetta/features/couriers/presentation/courier_apply/cubit/courier_apply_state.dart';
 import 'package:hetta/features/couriers/presentation/courier_apply/widgets/courier_apply_form.dart';

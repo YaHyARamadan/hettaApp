@@ -1,24 +1,24 @@
-import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
+import 'package:hetta/features/admin/data/admin_finance_service.dart';
 import 'package:hetta/features/admin/domain/entities/delivery_pricing.dart';
-import 'package:hetta/features/admin/domain/usecases/admin_finance_usecases.dart';
 
-/// ViewModel for the delivery pricing the admin sets.
 final class DeliveryPricingCubit extends LoadCubit<DeliveryPricing> {
-  DeliveryPricingCubit(this._get, this._save);
+  DeliveryPricingCubit();
 
-  final GetDeliveryPricingUseCase _get;
-  final SaveDeliveryPricingUseCase _save;
+  final AdminFinanceService _service = AdminFinanceService();
 
   @override
-  Future<Either<Failure, DeliveryPricing>> request() => _get();
+  Future<DeliveryPricing> request() => _service.getPricing();
 
-  /// Saves [pricing], then reloads. Returns the failure, if any.
   Future<Failure?> save(DeliveryPricing pricing) async {
-    final result = await _save(pricing);
-    if (isClosed) return null;
-    await load(silent: true);
-    return result.getLeft().toNullable();
+    try {
+      await _service.savePricing(pricing);
+      if (!isClosed) await load(silent: true);
+      return null;
+    } catch (error) {
+      if (!isClosed) await load(silent: true);
+      return toFailure(error);
+    }
   }
 }

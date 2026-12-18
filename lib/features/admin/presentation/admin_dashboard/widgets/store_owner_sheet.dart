@@ -1,4 +1,3 @@
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -6,8 +5,8 @@ import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/core/widgets/app_text_field.dart';
+import 'package:hetta/features/admin/data/admin_service.dart';
 import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
-import 'package:hetta/features/admin/domain/usecases/admin_team_usecases.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Opens the owner account of a partner store. The owner then manages the
@@ -47,31 +46,33 @@ class _StoreOwnerSheetState extends State<StoreOwnerSheet> {
   Future<void> _create() async {
     final AppLocalizations l10n = AppLocalizations.of(context);
     setState(() => _saving = true);
-    final result = await getIt<CreateStoreOwnerUseCase>()(
-      widget.storeId,
-      NewStaffAccount(
-        name: _name.text,
-        email: _email.text,
-        phone: _phone.text,
-        password: _password.text,
-      ),
-    );
-    if (!mounted) return;
-    setState(() => _saving = false);
-    result.fold(
-      (failure) => AppSnackBar.error(
+    try {
+      await AdminService().createStoreOwner(
+        widget.storeId,
+        NewStaffAccount(
+          name: _name.text,
+          email: _email.text,
+          phone: _phone.text,
+          password: _password.text,
+        ),
+      );
+      if (!mounted) return;
+      setState(() => _saving = false);
+      Navigator.of(context).pop();
+      AppSnackBar.success(context, l10n.adminAccountCreated);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      final Failure failure = toFailure(error);
+      AppSnackBar.error(
         context,
         failure is ValidationFailure
             ? l10n.adminCreateInvalid
             : failure.message.contains('already')
             ? l10n.adminEmailTaken
             : failureMessage(l10n, failure),
-      ),
-      (_) {
-        Navigator.of(context).pop();
-        AppSnackBar.success(context, l10n.adminAccountCreated);
-      },
-    );
+      );
+    }
   }
 
   @override

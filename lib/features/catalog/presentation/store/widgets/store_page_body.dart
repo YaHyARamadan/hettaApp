@@ -4,7 +4,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/utils/external_links.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
-import 'package:hetta/features/cart/cart.dart';
+import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/catalog/domain/entities/store_page.dart';
 import 'package:hetta/features/catalog/presentation/category_products/widgets/product_list.dart';
 import 'package:hetta/features/catalog/presentation/store/widgets/store_actions_row.dart';
@@ -15,7 +15,7 @@ import 'package:hetta/features/catalog/presentation/store/widgets/store_pictures
 import 'package:hetta/features/catalog/presentation/store/widgets/store_section_tabs.dart';
 import 'package:hetta/features/catalog/presentation/store/widgets/store_summary.dart';
 import 'package:hetta/features/catalog/presentation/store/widgets/store_top_buttons.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/domain/entities/partner_place.dart';
 import 'package:hetta/shared/domain/entities/product.dart';
 import 'package:material_ui/material_ui.dart';
 

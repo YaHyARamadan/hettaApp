@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/features/cart/cart.dart';
+import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:hetta/features/cart/presentation/cubit/cart_state.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 

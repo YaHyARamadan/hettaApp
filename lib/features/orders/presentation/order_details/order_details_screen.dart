@@ -1,6 +1,5 @@
 import 'package:hetta/features/orders/presentation/order_details/widgets/order_details_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/orders/presentation/order_details/cubit/order_details_cubit.dart';
 import 'package:hetta/features/orders/presentation/order_tracking/cubit/order_tracking_cubit.dart';
 import 'package:hetta/features/orders/presentation/order_details/widgets/rate_prompt_listener.dart';
@@ -24,13 +23,13 @@ class OrderDetailsScreen extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<OrderDetailsCubit>(
-          create: (_) => getIt<OrderDetailsCubit>()..load(orderId),
+          create: (_) => OrderDetailsCubit()..load(orderId),
         ),
         // Not lazy: the live tracking loads alongside the order.
         BlocProvider<OrderTrackingCubit>(
           lazy: false,
           create: (_) =>
-              getIt<OrderTrackingCubit>()
+              OrderTrackingCubit()
                 ..load(orderId: orderId, languageCode: languageCode),
         ),
       ],

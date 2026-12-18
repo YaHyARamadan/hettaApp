@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/utils/external_links.dart';
@@ -26,7 +25,7 @@ class TrackingMapSection extends StatefulWidget {
 }
 
 class _TrackingMapSectionState extends State<TrackingMapSection> {
-  late final TrackingRouteCubit _route = getIt<TrackingRouteCubit>();
+  late final TrackingRouteCubit _route = TrackingRouteCubit();
 
   List<GeoPoint> get _stops {
     final TrackingMap map = widget.map;

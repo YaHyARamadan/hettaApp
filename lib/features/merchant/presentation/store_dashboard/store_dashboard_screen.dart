@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/widgets/app_gradient_background.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
@@ -15,7 +14,7 @@ class StoreDashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<MyStoresCubit>()..load(),
+    create: (_) => MyStoresCubit()..load(),
     child: BlocBuilder<MyStoresCubit, LoadState<List<MyStore>>>(
       builder: (context, state) => AppLoadStateView<List<MyStore>>(
         state: state,

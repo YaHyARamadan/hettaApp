@@ -1,16 +1,16 @@
 import 'dart:async';
 
 import 'package:hetta/core/notifications/push_messages.dart';
+import 'package:hetta/features/notifications/data/notifications_service.dart';
 import 'package:hetta/features/notifications/domain/entities/app_notification.dart';
-import 'package:hetta/features/notifications/domain/usecases/device_usecases.dart';
 import 'package:hetta/features/notifications/presentation/live_alerts/notification_location.dart';
 
 /// Ties this device's push token to whoever is signed in.
 final class PushDevice {
-  PushDevice(this._push, this._register);
+  PushDevice();
 
-  final PushMessages _push;
-  final RegisterDeviceUseCase _register;
+  final PushMessages _push = PushMessages();
+  final NotificationsService _service = NotificationsService();
   StreamSubscription<String>? _refresh;
   bool _active = false;
 
@@ -32,10 +32,16 @@ final class PushDevice {
     if (!_active) return;
     await _push.followEveryone(languageCode);
     final String? token = await _push.token();
-    if (token != null) await _register(token, languageCode: languageCode);
+    if (token != null) {
+      try {
+        await _service.registerDevice(token, languageCode: languageCode);
+      } catch (_) {}
+    }
     await _refresh?.cancel();
     _refresh = _push.tokenChanges.listen(
-      (fresh) => unawaited(_register(fresh, languageCode: languageCode)),
+      (fresh) => unawaited(
+        _service.registerDevice(fresh, languageCode: languageCode).catchError((_) {}),
+      ),
     );
   }
 

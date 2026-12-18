@@ -20,6 +20,23 @@ final class TrackingMap extends Equatable {
 
   List<GeoPoint> get points => [?destination, ?pickup, ?rider];
 
+  factory TrackingMap.fromJson(Map<String, dynamic>? row) {
+    GeoPoint? point(String lat, String lng) {
+      final num? a = row?[lat] as num?;
+      final num? b = row?[lng] as num?;
+      return a == null || b == null
+          ? null
+          : GeoPoint(a.toDouble(), b.toDouble());
+    }
+
+    return TrackingMap(
+      destination: point('dest_lat', 'dest_lng'),
+      pickup: point('pickup_lat', 'pickup_lng'),
+      pickupLabel: '${row?['pickup_label'] ?? ''}',
+      rider: point('rider_lat', 'rider_lng'),
+    );
+  }
+
   @override
   List<Object?> get props => [destination, pickup, pickupLabel, rider];
 }

@@ -4,7 +4,7 @@ import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_filter_pill.dart';
-import 'package:hetta/features/rider/domain/usecases/rider_usecases.dart';
+import 'package:hetta/features/rider/data/rider_service.dart';
 import 'package:hetta/shared/domain/entities/staff_order.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,7 +28,7 @@ class RiderRaiseSheet extends StatefulWidget {
 }
 
 class _RiderRaiseSheetState extends State<RiderRaiseSheet> {
-  int _raise = OfferPriceUseCase.choices.first;
+  int _raise = RiderService.raiseChoices.first;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +56,7 @@ class _RiderRaiseSheetState extends State<RiderRaiseSheet> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final int raise in OfferPriceUseCase.choices)
+                for (final int raise in RiderService.raiseChoices)
                   AppFilterPill(
                     label: l10n.riderRaiseBy(money(raise)),
                     selected: raise == _raise,

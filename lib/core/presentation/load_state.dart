@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 
 /// The state of a screen that loads one piece of data: loading, loaded or
@@ -43,13 +42,13 @@ abstract class LoadCubit<T> extends Cubit<LoadState<T>> {
   /// while it reloads, for pull to refresh.
   Future<void> load({bool silent = false}) async {
     if (!silent || state is! Loaded<T>) emit(Loading<T>());
-    final Either<Failure, T> result = await request();
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(LoadFailed<T>(failure)),
-      (data) => emit(Loaded<T>(data)),
-    );
+    try {
+      final T data = await request();
+      if (!isClosed) emit(Loaded<T>(data));
+    } catch (error) {
+      if (!isClosed) emit(LoadFailed<T>(toFailure(error)));
+    }
   }
 
-  Future<Either<Failure, T>> request();
+  Future<T> request();
 }

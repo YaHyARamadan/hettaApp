@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/catalog/presentation/categories/cubit/categories_cubit.dart';
 import 'package:hetta/features/catalog/presentation/categories/widgets/categories_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +12,7 @@ class CategoriesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final String lang = Localizations.localeOf(context).languageCode;
     return BlocProvider<CategoriesCubit>(
-      create: (_) => getIt<CategoriesCubit>(param1: lang)..load(),
+      create: (_) => CategoriesCubit(languageCode: lang)..load(),
       child: const CategoriesView(),
     );
   }

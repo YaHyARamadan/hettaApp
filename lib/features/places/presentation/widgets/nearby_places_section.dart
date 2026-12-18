@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/routing/route_names.dart';
@@ -27,7 +26,7 @@ class NearbyPlacesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     key: ValueKey(from),
-    create: (_) => getIt<NearbyPlacesCubit>(param1: from)..load(),
+    create: (_) => NearbyPlacesCubit(from)..load(),
     child: BlocBuilder<NearbyPlacesCubit, LoadState<List<NearbyPlace>>>(
       builder: (context, state) => switch (state) {
         Loading() => _frame(

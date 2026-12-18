@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/auth/auth_session.dart';
-import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/core/theme/staff_look.dart';
 import 'package:hetta/core/widgets/app_role_scope.dart';
 import 'package:hetta/features/reports/presentation/reports/cubit/reports_cubit.dart';
@@ -18,9 +17,9 @@ class ReportsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<ReportsCubit>()..load(),
+    create: (_) => ReportsCubit()..load(),
     child: AppRoleScope(
-      look: StaffLook.of(getIt<AuthSession>().role),
+      look: StaffLook.of(AppServices.session.role),
       child: Stack(
         children: [
           const ReportsView(),

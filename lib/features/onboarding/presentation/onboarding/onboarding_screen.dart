@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/onboarding/presentation/onboarding/cubit/onboarding_cubit.dart';
 import 'package:hetta/features/onboarding/presentation/onboarding/widgets/onboarding_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +9,7 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider<OnboardingCubit>(
-    create: (BuildContext context) => getIt<OnboardingCubit>(),
+    create: (BuildContext context) => OnboardingCubit(),
     child: const OnboardingView(),
   );
 }

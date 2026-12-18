@@ -1,6 +1,5 @@
 import 'package:hetta/features/offers/presentation/offers/widgets/offers_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/offers/presentation/offers/cubit/offers_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,7 +11,7 @@ class OffersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final String lang = Localizations.localeOf(context).languageCode;
     return BlocProvider<OffersCubit>(
-      create: (_) => getIt<OffersCubit>(param1: lang)..load(),
+      create: (_) => OffersCubit(languageCode: lang)..load(),
       child: const OffersView(),
     );
   }

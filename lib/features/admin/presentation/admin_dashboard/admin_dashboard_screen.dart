@@ -3,7 +3,6 @@ import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/delivery
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/wallet_settings_cubit.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/withdrawals_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/theme/app_role_style.dart';
 import 'package:hetta/core/widgets/app_role_scope.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/cubit/admin_finance_cubit.dart';
@@ -22,17 +21,17 @@ class AdminDashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
-      BlocProvider(create: (_) => getIt<AdminOrdersCubit>()..load()),
-      BlocProvider(create: (_) => getIt<AdminProductsCubit>()..load()),
-      BlocProvider(create: (_) => getIt<AdminOffersCubit>()..load()),
-      BlocProvider(create: (_) => getIt<PromosCubit>()..load()),
-      BlocProvider(create: (_) => getIt<AdminTeamCubit>()..load()),
-      BlocProvider(create: (_) => getIt<AdminActivityCubit>()..load()),
-      BlocProvider(create: (_) => getIt<AdminFinanceCubit>()..load()),
-      BlocProvider(create: (_) => getIt<DeliveryPricingCubit>()..load()),
-      BlocProvider(create: (_) => getIt<DeliveryStatsCubit>()..load()),
-      BlocProvider(create: (_) => getIt<WalletSettingsCubit>()..load()),
-      BlocProvider(create: (_) => getIt<WithdrawalsCubit>()..load()),
+      BlocProvider(create: (_) => AdminOrdersCubit()..load()),
+      BlocProvider(create: (_) => AdminProductsCubit()..load()),
+      BlocProvider(create: (_) => AdminOffersCubit()..load()),
+      BlocProvider(create: (_) => PromosCubit()..load()),
+      BlocProvider(create: (_) => AdminTeamCubit()..load()),
+      BlocProvider(create: (_) => AdminActivityCubit()..load()),
+      BlocProvider(create: (_) => AdminFinanceCubit()..load()),
+      BlocProvider(create: (_) => DeliveryPricingCubit()..load()),
+      BlocProvider(create: (_) => DeliveryStatsCubit()..load()),
+      BlocProvider(create: (_) => WalletSettingsCubit()..load()),
+      BlocProvider(create: (_) => WithdrawalsCubit()..load()),
     ],
     child: const AppRoleScope(
       look: AppRoleLook.admin,

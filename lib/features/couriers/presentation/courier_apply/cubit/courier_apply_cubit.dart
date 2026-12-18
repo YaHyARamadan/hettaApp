@@ -1,52 +1,46 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/app_services.dart';
+import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/utils/formatters.dart';
-import 'package:hetta/features/auth/auth.dart';
+import 'package:hetta/features/couriers/data/couriers_service.dart';
 import 'package:hetta/features/couriers/domain/entities/courier_application.dart';
-import 'package:hetta/features/couriers/domain/usecases/couriers_usecases.dart';
 import 'package:hetta/features/couriers/presentation/courier_apply/cubit/courier_apply_state.dart';
-import 'package:hetta/features/profile/domain/usecases/profile_usecases.dart';
+import 'package:hetta/features/profile/data/profile_service.dart';
+import 'package:hetta/features/profile/domain/entities/user_profile.dart';
 
-/// "Register as a partner": explains the work, takes the form and the
-/// papers, then follows the answer. Once approved, [becomeRider] reads the
-/// account again, which moves the app to the rider's pages.
 class CourierApplyCubit extends Cubit<CourierApplyState> {
-  CourierApplyCubit(
-    this._mine,
-    this._upload,
-    this._submit,
-    this._profile,
-    this._refreshAccount,
-  ) : super(const CourierApplyState());
+  CourierApplyCubit() : super(const CourierApplyState());
 
-  final GetMyCourierApplicationUseCase _mine;
-  final UploadCourierPaperUseCase _upload;
-  final SubmitCourierApplicationUseCase _submit;
-  final GetProfileUseCase _profile;
-  final RefreshAccountUseCase _refreshAccount;
+  final CouriersService _service = CouriersService();
+  final ProfileService _profile = ProfileService();
 
   Future<void> start() async {
     emit(state.copyWith(isLoading: true, loadFailure: () => null));
-    final (mine, profile) = await (_mine(), _profile()).wait;
-    if (isClosed) return;
-    profile.fold((_) {}, (p) {
-      emit(state.copyWith(knownName: p.fullName, knownPhone: p.phone));
-    });
-    mine.fold(
-      (failure) =>
-          emit(state.copyWith(isLoading: false, loadFailure: () => failure)),
-      (application) => emit(
+    try {
+      final UserProfile profile = await _profile.getProfile();
+      if (!isClosed) {
+        emit(
+          state.copyWith(knownName: profile.fullName, knownPhone: profile.phone),
+        );
+      }
+    } catch (_) {}
+
+    try {
+      final CourierApplication? application = await _service.mine();
+      if (isClosed) return;
+      emit(
         state.copyWith(isLoading: false, application: () => application),
-      ),
-    );
+      );
+    } catch (error) {
+      if (isClosed) return;
+      emit(state.copyWith(isLoading: false, loadFailure: () => toFailure(error)));
+    }
   }
 
-  /// Reads the account again after the approval: it is a rider now, and
-  /// the router takes it to the rider's pages.
-  Future<void> becomeRider() => _refreshAccount();
+  Future<void> becomeRider() => AppServices.auth.refreshAccount();
 
-  /// Opens the form; after a rejection it starts from the last answers.
   void startForm() => emit(
     state.copyWith(
       filling: true,
@@ -66,21 +60,24 @@ class CourierApplyCubit extends Cubit<CourierApplyState> {
   }) async {
     if (state.uploading != null || state.isSending) return;
     emit(state.copyWith(uploading: () => paper, failure: () => null));
-    final result = await _upload(bytes, extension: extension);
-    if (isClosed) return;
-    result.fold(
-      (failure) =>
-          emit(state.copyWith(uploading: () => null, failure: () => failure)),
-      (path) => emit(
+    try {
+      final String path = await _service.uploadPaper(
+        bytes,
+        extension: extension,
+      );
+      if (isClosed) return;
+      emit(
         state.copyWith(
           uploading: () => null,
           papers: {...state.papers, paper: path},
         ),
-      ),
-    );
+      );
+    } catch (error) {
+      if (isClosed) return;
+      emit(state.copyWith(uploading: () => null, failure: () => toFailure(error)));
+    }
   }
 
-  /// Sends the form. True when it went; the page then shows "under review".
   Future<bool> send({
     required String fullName,
     required String phone,
@@ -91,34 +88,34 @@ class CourierApplyCubit extends Cubit<CourierApplyState> {
     if (state.isSending || state.uploading != null) return false;
     emit(state.copyWith(isSending: true, failure: () => null));
     final double? years = Formatters.parseNumber(age);
-    final result = await _submit(
-      vehicle: state.vehicle,
-      fullName: fullName,
-      phone: Formatters.latinDigits(phone),
-      address: address,
-      city: city,
-      age: years == null || years != years.roundToDouble()
-          ? null
-          : years.toInt(),
-      isStudent: state.isStudent,
-      papers: state.papers,
-    );
-    if (isClosed) return false;
-    final failure = result.getLeft().toNullable();
-    if (failure != null) {
-      emit(state.copyWith(isSending: false, failure: () => failure));
+    try {
+      await _service.submit(
+        vehicle: state.vehicle,
+        fullName: fullName,
+        phone: Formatters.latinDigits(phone),
+        address: address,
+        city: city,
+        age: years == null || years != years.roundToDouble()
+            ? null
+            : years.toInt(),
+        isStudent: state.isStudent,
+        papers: state.papers,
+      );
+      if (isClosed) return false;
+      emit(
+        state.copyWith(
+          isLoading: true,
+          isSending: false,
+          filling: false,
+          papers: const {},
+        ),
+      );
+      await start();
+      return true;
+    } catch (error) {
+      if (isClosed) return false;
+      emit(state.copyWith(isSending: false, failure: () => toFailure(error)));
       return false;
     }
-    // Read it back: the page now follows the answer.
-    emit(
-      state.copyWith(
-        isLoading: true,
-        isSending: false,
-        filling: false,
-        papers: const {},
-      ),
-    );
-    await start();
-    return true;
   }
 }

@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/theme/app_role_style.dart';
 import 'package:hetta/core/widgets/app_role_scope.dart';
 import 'package:hetta/features/admin/presentation/admin_order/cubit/admin_order_cubit.dart';
@@ -15,7 +14,7 @@ class AdminOrderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<AdminOrderCubit>(param1: orderId)..load(),
+    create: (_) => AdminOrderCubit(orderId)..load(),
     child: const AppRoleScope(look: AppRoleLook.admin, child: AdminOrderView()),
   );
 }

@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/routing/route_names.dart';
@@ -22,7 +21,7 @@ class PartnerPlacesStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return BlocProvider(
-      create: (_) => getIt<PlacesCubit>(param1: categoryId)..load(),
+      create: (_) => PlacesCubit(categoryId: categoryId)..load(),
       child: BlocBuilder<PlacesCubit, LoadState<List<PartnerPlace>>>(
         builder: (context, state) {
           // Admins also get hidden places; customers see the open ones.

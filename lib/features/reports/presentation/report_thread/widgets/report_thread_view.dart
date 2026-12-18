@@ -8,8 +8,7 @@ import 'package:hetta/features/reports/presentation/report_thread/cubit/report_t
 import 'package:hetta/features/reports/presentation/report_thread/widgets/money_report_summary.dart';
 import 'package:hetta/features/reports/presentation/report_thread/widgets/report_customer_card.dart';
 import 'package:hetta/features/reports/presentation/report_thread/widgets/report_message_bubble.dart';
-import 'package:hetta/core/auth/auth_session.dart';
-import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/features/reports/presentation/report_thread/widgets/report_reply_bar.dart';
 import 'package:hetta/features/reports/presentation/reports/widgets/report_status_label.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,7 +23,7 @@ class ReportThreadView extends StatelessWidget {
   /// and customer service sees who reported it and can make it right.
   final Report? report;
 
-  static bool get _isStaff => switch (getIt<AuthSession>().role) {
+  static bool get _isStaff => switch (AppServices.session.role) {
     'admin' || 'support' => true,
     _ => false,
   };

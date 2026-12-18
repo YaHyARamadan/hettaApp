@@ -1,11 +1,10 @@
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_confirm_dialog.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
-import 'package:hetta/features/accounts/accounts.dart';
+import 'package:hetta/features/accounts/presentation/delete_account/delete_account_cubit.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/profile_menu_row.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,7 +26,7 @@ class DeleteAccountRow extends StatelessWidget {
       destructive: true,
     );
     if (!sure || !context.mounted) return;
-    final DeleteAccountCubit cubit = getIt<DeleteAccountCubit>();
+    final DeleteAccountCubit cubit = DeleteAccountCubit();
     final Failure? failure = await cubit.delete();
     await cubit.close();
     if (!context.mounted) return;
@@ -46,9 +45,6 @@ class DeleteAccountRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!getIt.isRegistered<DeleteAccountCubit>()) {
-      return const SizedBox.shrink();
-    }
     return ProfileMenuRow(
       icon: AppIcons.delete,
       label: AppLocalizations.of(context).deleteMyAccountTitle,

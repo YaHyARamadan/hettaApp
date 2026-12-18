@@ -38,6 +38,19 @@ final class PaymentMethod extends Equatable {
       type == PaymentMethodType.instapay ||
       type == PaymentMethodType.vodafoneCash;
 
+  static PaymentMethod? fromJsonOrNull(Map<String, dynamic> json) {
+    final PaymentMethodType? methodType = PaymentMethodType.parse(
+      '${json['type'] ?? ''}',
+    );
+    return methodType == null
+        ? null
+        : PaymentMethod(
+            id: '${json['id'] ?? ''}',
+            type: methodType,
+            account: '${json['account'] ?? ''}'.trim(),
+          );
+  }
+
   @override
   List<Object?> get props => [id, type, account];
 }

@@ -5,7 +5,7 @@ import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/core/widgets/app_text_field.dart';
-import 'package:hetta/features/admin/admin.dart';
+import 'package:hetta/features/admin/domain/entities/new_staff_account.dart';
 import 'package:hetta/features/merchant/presentation/store_dashboard/cubit/store_team_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 

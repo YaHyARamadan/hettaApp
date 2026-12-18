@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/reports/presentation/order_problem/cubit/order_problem_cubit.dart';
 import 'package:hetta/features/reports/presentation/order_problem/widgets/order_problem_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +12,7 @@ class OrderProblemScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider<OrderProblemCubit>(
-    create: (_) => getIt<OrderProblemCubit>(),
+    create: (_) => OrderProblemCubit(),
     child: OrderProblemView(orderId: orderId),
   );
 }

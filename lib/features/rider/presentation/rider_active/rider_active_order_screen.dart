@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
-import 'package:hetta/features/chat/chat.dart';
+import 'package:hetta/features/chat/presentation/chat/chat_screen.dart';
 import 'package:hetta/features/rider/presentation/rider_active/widgets/rider_active_header.dart';
 import 'package:hetta/features/rider/presentation/rider_active/widgets/rider_quick_actions.dart';
 import 'package:hetta/features/rider/presentation/rider_home/cubit/rider_orders_cubit.dart';
@@ -18,7 +17,7 @@ class RiderActiveOrderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<RiderOrdersCubit>()..load(),
+    create: (_) => RiderOrdersCubit()..load(),
     child: ChatScreen(
       orderId: orderId,
       title: AppLocalizations.of(context).riderOrderTitle(orderId),

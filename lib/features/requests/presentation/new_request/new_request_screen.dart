@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/domain/entities/partner_place.dart';
 import 'package:hetta/features/requests/domain/entities/custom_request.dart';
 import 'package:hetta/features/requests/presentation/new_request/cubit/new_request_cubit.dart';
 import 'package:hetta/features/requests/presentation/new_request/widgets/new_request_view.dart';
@@ -19,7 +18,7 @@ class NewRequestScreen extends StatelessWidget {
     final String lang = Localizations.localeOf(context).languageCode;
     final PartnerPlace? from = place;
     return BlocProvider(
-      create: (_) => getIt<NewRequestCubit>()
+      create: (_) => NewRequestCubit()
         ..start(
           lang,
           placeId: from?.id,

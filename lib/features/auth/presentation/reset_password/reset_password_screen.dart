@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/auth/auth_session.dart';
-import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/features/auth/presentation/change_password/cubit/change_password_cubit.dart';
 import 'package:hetta/features/auth/presentation/change_password/widgets/change_password_form.dart';
@@ -17,7 +16,7 @@ class ResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return BlocProvider<ChangePasswordCubit>(
-      create: (_) => getIt<ChangePasswordCubit>(),
+      create: (_) => ChangePasswordCubit(),
       child: AuthScaffold(
         child: Column(
           children: [
@@ -27,7 +26,7 @@ class ResetPasswordScreen extends StatelessWidget {
               subtitle: l10n.resetNewSubtitle,
             ),
             const SizedBox(height: 24),
-            ChangePasswordForm(onDone: getIt<AuthSession>().finishRecovery),
+            ChangePasswordForm(onDone: AppServices.session.finishRecovery),
           ],
         ),
       ),

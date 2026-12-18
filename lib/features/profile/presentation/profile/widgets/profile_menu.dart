@@ -6,7 +6,7 @@ import 'package:hetta/core/widgets/app_surface_card.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/about_hetta_dialog.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/appearance_sheet.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/delete_account_row.dart';
-import 'package:hetta/features/support/support.dart';
+import 'package:hetta/features/support/presentation/support/support_sheet.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/language_sheet.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/log_out_dialog.dart';
 import 'package:hetta/features/profile/presentation/profile/widgets/profile_menu_row.dart';

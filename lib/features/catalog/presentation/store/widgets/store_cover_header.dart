@@ -1,6 +1,6 @@
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/widgets/app_network_image.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/domain/entities/partner_place.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The place's cover picture (else its logo), with the logo overlapping

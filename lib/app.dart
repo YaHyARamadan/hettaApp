@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/presentation/locale_cubit.dart';
 import 'package:hetta/core/theme/app_colors.dart';
@@ -8,7 +7,7 @@ import 'package:hetta/core/theme/app_theme.dart';
 import 'package:hetta/core/theme/theme_mode_cubit.dart';
 import 'package:hetta/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:hetta/features/favorites/presentation/cubit/favorites_cubit.dart';
-import 'package:hetta/features/notifications/notifications.dart';
+import 'package:hetta/features/notifications/presentation/live_alerts/live_alerts_listener.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
@@ -21,10 +20,10 @@ class HettaApp extends StatelessWidget {
     // provided above the router.
     return MultiBlocProvider(
       providers: [
-        BlocProvider<CartCubit>.value(value: getIt<CartCubit>()),
-        BlocProvider<FavoritesCubit>.value(value: getIt<FavoritesCubit>()),
-        BlocProvider<ThemeModeCubit>.value(value: getIt<ThemeModeCubit>()),
-        BlocProvider<LocaleCubit>.value(value: getIt<LocaleCubit>()),
+        BlocProvider<CartCubit>.value(value: AppServices.cartCubit),
+        BlocProvider<FavoritesCubit>.value(value: AppServices.favoritesCubit),
+        BlocProvider<ThemeModeCubit>.value(value: AppServices.themeModeCubit),
+        BlocProvider<LocaleCubit>.value(value: AppServices.localeCubit),
       ],
       child: BlocBuilder<ThemeModeCubit, ThemeMode>(
         builder: (context, mode) {
@@ -51,7 +50,7 @@ class HettaApp extends StatelessWidget {
     onGenerateTitle: (context) => AppLocalizations.of(context).appName,
     theme: AppTheme.current,
 
-    routerConfig: getIt<GoRouter>(),
+    routerConfig: AppServices.router,
     // Phones fill the screen; tablets and desktop get a centered column
     // the width of a phone instead of a stretched layout.
     builder: (context, child) => ResponsiveBreakpoints.builder(

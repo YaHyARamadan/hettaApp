@@ -1,18 +1,16 @@
-import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
+import 'package:hetta/features/requests/data/requests_service.dart';
 import 'package:hetta/features/requests/domain/entities/custom_request.dart';
-import 'package:hetta/features/requests/domain/usecases/requests_usecases.dart';
 
 /// ViewModel for riders: open "order anything" requests and their offers.
 final class OpenRequestsCubit extends LoadCubit<List<CustomRequest>> {
-  OpenRequestsCubit(this._open, this._offer);
+  OpenRequestsCubit();
 
-  final GetOpenRequestsUseCase _open;
-  final MakeOfferUseCase _offer;
+  final RequestsService _service = RequestsService();
 
   @override
-  Future<Either<Failure, List<CustomRequest>>> request() => _open();
+  Future<List<CustomRequest>> request() => _service.open();
 
   Future<Failure?> offer({
     required String requestId,
@@ -20,14 +18,17 @@ final class OpenRequestsCubit extends LoadCubit<List<CustomRequest>> {
     required int extraInPiasters,
     String note = '',
   }) async {
-    final result = await _offer(
-      requestId: requestId,
-      itemsInPiasters: itemsInPiasters,
-      extraInPiasters: extraInPiasters,
-      note: note,
-    );
-    if (isClosed) return null;
-    if (result.isRight()) await load(silent: true);
-    return result.getLeft().toNullable();
+    try {
+      await _service.offer(
+        requestId: requestId,
+        itemsInPiasters: itemsInPiasters,
+        extraInPiasters: extraInPiasters,
+        note: note,
+      );
+      if (!isClosed) await load(silent: true);
+      return null;
+    } catch (error) {
+      return toFailure(error);
+    }
   }
 }

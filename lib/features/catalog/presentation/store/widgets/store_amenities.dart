@@ -1,7 +1,8 @@
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/widgets/app_section_header.dart';
 import 'package:hetta/features/catalog/presentation/store/widgets/store_amenity_chip.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/domain/entities/partner_place.dart';
+import 'package:hetta/features/places/presentation/place_amenity_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the place offers (Wi-Fi, parking…), as chips. Keys the app does not

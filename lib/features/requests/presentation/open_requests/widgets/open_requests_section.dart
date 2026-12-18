@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/requests/presentation/open_requests/cubit/open_requests_cubit.dart';
 import 'package:hetta/features/requests/presentation/open_requests/widgets/open_requests_scope_body.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +19,7 @@ class OpenRequestsScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<OpenRequestsCubit>()..load(),
+    create: (_) => OpenRequestsCubit()..load(),
     child: OpenRequestsScopeBody(refreshSignal: refreshSignal, child: child),
   );
 }

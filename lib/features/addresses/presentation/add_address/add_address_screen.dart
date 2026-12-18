@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/addresses/presentation/add_address/cubit/add_address_cubit.dart';
 import 'package:hetta/features/addresses/presentation/add_address/widgets/add_address_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,7 +10,7 @@ class AddAddressScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider<AddAddressCubit>(
-    create: (context) => getIt<AddAddressCubit>(),
+    create: (context) => AddAddressCubit(),
     child: const AddAddressView(),
   );
 }

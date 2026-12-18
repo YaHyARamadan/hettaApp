@@ -4,7 +4,9 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_discount_badge.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/domain/entities/partner_place.dart';
+import 'package:hetta/features/places/presentation/widgets/nearby_place_card.dart';
+import 'package:hetta/features/places/presentation/widgets/place_rating_tag.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The place's name and description, then rating, the bill for two and how

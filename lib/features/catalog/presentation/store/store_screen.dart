@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/catalog/presentation/store/cubit/store_cubit.dart';
 import 'package:hetta/features/catalog/presentation/store/widgets/store_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,8 +15,7 @@ class StoreScreen extends StatelessWidget {
     // inherited widgets.
     final String languageCode = Localizations.localeOf(context).languageCode;
     return BlocProvider(
-      create: (_) =>
-          getIt<StoreCubit>(param1: storeId, param2: languageCode)..load(),
+      create: (_) => StoreCubit(storeId, languageCode)..load(),
       child: const StoreView(),
     );
   }

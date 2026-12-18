@@ -13,6 +13,13 @@ final class Rider extends Equatable {
   final String phone;
   final String imageUrl;
 
+  factory Rider.fromJson(Map<String, dynamic> json) => Rider(
+    name: '${json['name'] ?? ''}',
+    rating: double.tryParse('${json['rating'] ?? 0}') ?? 0,
+    phone: '${json['phone'] ?? ''}',
+    imageUrl: '${json['imageUrl'] ?? json['image_url'] ?? ''}',
+  );
+
   @override
   List<Object?> get props => [name, rating, phone, imageUrl];
 }

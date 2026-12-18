@@ -1,4 +1,5 @@
-import 'package:hetta/features/payment/payment.dart';
+import 'package:hetta/features/payment/presentation/payment/widgets/payment_method_list.dart';
+import 'package:hetta/features/payment/presentation/payment/widgets/payment_transfer_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
@@ -6,7 +7,7 @@ import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/widgets/app_section_header.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_cubit.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_state.dart';
-import 'package:hetta/features/addresses/addresses.dart';
+import 'package:hetta/features/addresses/presentation/addresses/widgets/address_picker_sheet.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/credit_toggle_card.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/delivery_address_card.dart';
 import 'package:hetta/features/checkout/presentation/checkout/widgets/delivery_time_card.dart';

@@ -1,6 +1,5 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/theme/app_icons.dart';
@@ -22,7 +21,7 @@ class EvidenceReportSheet extends StatelessWidget {
         isScrollControlled: true,
         showDragHandle: true,
         builder: (_) => BlocProvider(
-          create: (_) => getIt<EvidenceReportCubit>(param1: reportId)..load(),
+          create: (_) => EvidenceReportCubit(reportId)..load(),
           child: const EvidenceReportSheet(),
         ),
       );

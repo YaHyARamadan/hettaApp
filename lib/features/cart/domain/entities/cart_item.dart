@@ -48,6 +48,60 @@ final class CartItem extends Equatable {
     note: note,
   );
 
+  Map<String, dynamic> toJson() => {
+    'product': {
+      'id': product.id,
+      'name': product.name,
+      'priceInPiasters': product.priceInPiasters,
+      'imageUrl': product.imageUrl,
+      'categoryId': product.categoryId,
+      'storeId': product.storeId,
+    },
+    'size': size == null ? null : _optionToJson(size!),
+    'addOns': [for (final addOn in addOns) _optionToJson(addOn)],
+    'quantity': quantity,
+    if (note.isNotEmpty) 'note': note,
+  };
+
+  factory CartItem.fromJson(Map<String, dynamic> json) {
+    final Map<String, dynamic> product = Map<String, dynamic>.from(
+      json['product'] as Map,
+    );
+    final Object? size = json['size'];
+    return CartItem(
+      product: Product(
+        id: '${product['id']}',
+        name: '${product['name']}',
+        priceInPiasters: product['priceInPiasters'] as int? ?? 0,
+        imageUrl: '${product['imageUrl'] ?? ''}',
+        categoryId: '${product['categoryId'] ?? ''}',
+        storeId: product['storeId'] as String?,
+      ),
+      size: size is Map
+          ? _optionFromJson(Map<String, dynamic>.from(size))
+          : null,
+      addOns: [
+        for (final Object? addOn in json['addOns'] as List? ?? [])
+          if (addOn is Map) _optionFromJson(Map<String, dynamic>.from(addOn)),
+      ],
+      quantity: json['quantity'] as int? ?? 1,
+      note: '${json['note'] ?? ''}',
+    );
+  }
+
+  static Map<String, dynamic> _optionToJson(ProductOption option) => {
+    'id': option.id,
+    'name': option.name,
+    'priceDeltaInPiasters': option.priceDeltaInPiasters,
+  };
+
+  static ProductOption _optionFromJson(Map<String, dynamic> json) =>
+      ProductOption(
+        id: '${json['id']}',
+        name: '${json['name']}',
+        priceDeltaInPiasters: json['priceDeltaInPiasters'] as int? ?? 0,
+      );
+
   @override
   List<Object?> get props => [product, size, addOns, quantity, note];
 }

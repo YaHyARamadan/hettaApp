@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
-import 'package:hetta/features/cart/cart.dart';
+import 'package:hetta/features/cart/presentation/widgets/view_cart_bar.dart';
 import 'package:hetta/features/catalog/presentation/categories/cubit/categories_cubit.dart';
 import 'package:hetta/features/catalog/presentation/categories/widgets/category_browser_view.dart';
 import 'package:hetta/features/catalog/presentation/category_products/widgets/category_header.dart';
@@ -26,7 +25,7 @@ class CategoryProductsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final String lang = Localizations.localeOf(context).languageCode;
     return BlocProvider<CategoriesCubit>(
-      create: (_) => getIt<CategoriesCubit>(param1: lang)..load(),
+      create: (_) => CategoriesCubit(languageCode: lang)..load(),
       child: CategoryBrowserView(
         header: CategoryHeader(
           title: AppLocalizations.of(context).categoriesTitle,

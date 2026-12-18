@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
 import 'package:hetta/features/admin/presentation/product_editor/cubit/product_editor_cubit.dart';
 import 'package:hetta/features/admin/presentation/product_editor/widgets/product_editor_view.dart';
@@ -18,7 +17,7 @@ class ProductEditorScreen extends StatelessWidget {
     final String languageCode = Localizations.localeOf(context).languageCode;
     return BlocProvider(
       create: (_) =>
-          getIt<ProductEditorCubit>()
+          ProductEditorCubit()
             ..start(languageCode, imageUrl: product?.imageUrl ?? ''),
       child: ProductEditorView(product: product ?? const ManagedProduct()),
     );

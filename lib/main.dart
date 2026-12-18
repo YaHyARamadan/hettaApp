@@ -2,8 +2,8 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:hetta/app.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/core/config/app_config.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/widgets/startup_error_app.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide LocalStorage;
@@ -38,8 +38,7 @@ Future<void> _start() async {
       );
       _supabaseReady = true;
     }
-    await getIt.reset();
-    await configureDependencies(supabase: Supabase.instance.client);
+    await AppServices.init(supabase: Supabase.instance.client);
     runApp(const HettaApp());
   } on Object catch (error, stack) {
     debugPrint('Start-up failed: $error\n$stack');

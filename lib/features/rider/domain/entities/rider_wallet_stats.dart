@@ -145,6 +145,39 @@ final class RiderWalletStats extends Equatable {
     return best;
   }
 
+  factory RiderWalletStats.fromJson(Object? json, StatsPeriod period) {
+    int parseInt(Object? value) => int.tryParse('${value ?? 0}') ?? 0;
+    if (json is! Map) return RiderWalletStats(period: period);
+    final Object? series = json['series'];
+    return RiderWalletStats(
+      period: period,
+      earningsInPiasters: parseInt(json['earnings']),
+      orders: parseInt(json['orders']),
+      commissionInPiasters: parseInt(json['commission']),
+      collectedInPiasters: parseInt(json['collected']),
+      transfersInPiasters: parseInt(json['transfers']),
+      withdrawnInPiasters: parseInt(json['withdrawn']),
+      penaltiesInPiasters: parseInt(json['penalties']),
+      settledInPiasters: parseInt(json['settled']),
+      walletInInPiasters: parseInt(json['wallet_in']),
+      walletOutInPiasters: parseInt(json['wallet_out']),
+      previousEarningsInPiasters: parseInt(json['previous_earnings']),
+      previousOrders: parseInt(json['previous_orders']),
+      lifetimeEarningsInPiasters: parseInt(json['lifetime_earnings']),
+      lifetimeOrders: parseInt(json['lifetime_orders']),
+      days: [
+        if (series is List)
+          for (final Object? day in series)
+            if (day is Map && DateTime.tryParse('${day['day']}') != null)
+              EarningsBar(
+                start: DateTime.parse('${day['day']}'),
+                earningsInPiasters: parseInt(day['earnings']),
+                orders: parseInt(day['orders']),
+              ),
+      ],
+    );
+  }
+
   @override
   List<Object?> get props => [
     period,

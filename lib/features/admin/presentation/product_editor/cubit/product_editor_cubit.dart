@@ -1,28 +1,29 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/errors/failures.dart';
+import 'package:hetta/features/admin/data/admin_service.dart';
 import 'package:hetta/features/admin/domain/entities/managed_product.dart';
-import 'package:hetta/features/admin/domain/usecases/admin_catalog_usecases.dart';
 import 'package:hetta/features/admin/presentation/product_editor/cubit/product_editor_state.dart';
+import 'package:hetta/shared/domain/entities/category.dart';
 
-/// ViewModel for adding or editing a product: the category list, the
-/// picture upload and the save.
 final class ProductEditorCubit extends Cubit<ProductEditorState> {
-  ProductEditorCubit(this._categories, this._upload, this._save)
-    : super(const ProductEditorState());
+  ProductEditorCubit() : super(const ProductEditorState());
 
-  final GetAdminCategoriesUseCase _categories;
-  final UploadCatalogPictureUseCase _upload;
-  final SaveProductUseCase _save;
+  final AdminService _service = AdminService();
 
   Future<void> start(String languageCode, {String imageUrl = ''}) async {
     emit(state.copyWith(imageUrl: imageUrl));
-    final result = await _categories(languageCode);
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(state.copyWith(failure: failure)),
-      (categories) => emit(state.copyWith(categories: categories)),
-    );
+    try {
+      final List<Category> categories = await _service.getCategories(
+        languageCode,
+      );
+      if (isClosed) return;
+      emit(state.copyWith(categories: categories));
+    } catch (error) {
+      if (isClosed) return;
+      emit(state.copyWith(failure: toFailure(error)));
+    }
   }
 
   Future<void> uploadPicture(
@@ -30,22 +31,29 @@ final class ProductEditorCubit extends Cubit<ProductEditorState> {
     required String extension,
   }) async {
     emit(state.copyWith(isUploading: true));
-    final result = await _upload(bytes, extension: extension);
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(state.copyWith(isUploading: false, failure: failure)),
-      (url) => emit(state.copyWith(isUploading: false, imageUrl: url)),
-    );
+    try {
+      final String url = await _service.uploadPicture(
+        bytes,
+        extension: extension,
+      );
+      if (isClosed) return;
+      emit(state.copyWith(isUploading: false, imageUrl: url));
+    } catch (error) {
+      if (isClosed) return;
+      emit(state.copyWith(isUploading: false, failure: toFailure(error)));
+    }
   }
 
   Future<void> save(ManagedProduct product) async {
     if (state.isSaving || state.isUploading) return;
     emit(state.copyWith(isSaving: true));
-    final result = await _save(product.copyWith(imageUrl: state.imageUrl));
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(state.copyWith(isSaving: false, failure: failure)),
-      (_) => emit(state.copyWith(isSaving: false, saved: true)),
-    );
+    try {
+      await _service.saveProduct(product.copyWith(imageUrl: state.imageUrl));
+      if (isClosed) return;
+      emit(state.copyWith(isSaving: false, saved: true));
+    } catch (error) {
+      if (isClosed) return;
+      emit(state.copyWith(isSaving: false, failure: toFailure(error)));
+    }
   }
 }

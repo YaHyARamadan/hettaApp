@@ -4,8 +4,8 @@ import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/features/payment/domain/entities/payment_method.dart';
-import 'package:hetta/features/payment/payment.dart';
-import 'package:hetta/features/requests/domain/usecases/requests_usecases.dart';
+import 'package:hetta/features/payment/presentation/payment/widgets/payment_transfer_card.dart';
+import 'package:hetta/features/requests/data/requests_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Before accepting a price on a request paid by InstaPay or Vodafone Cash:
@@ -44,7 +44,7 @@ class _TransferReferenceSheetState extends State<TransferReferenceSheet> {
   String _reference = '';
 
   bool get _ready =>
-      _reference.trim().length >= AcceptOfferUseCase.minReference;
+      _reference.trim().length >= RequestsService.minReference;
 
   @override
   Widget build(BuildContext context) {

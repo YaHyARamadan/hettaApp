@@ -1,13 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/features/auth/domain/usecases/change_password_usecase.dart';
+import 'package:hetta/core/app_services.dart';
+import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/auth/presentation/change_password/cubit/change_password_state.dart';
 
 /// ViewModel for the change password sheet.
 final class ChangePasswordCubit extends Cubit<ChangePasswordState> {
-  ChangePasswordCubit(this._changePassword)
-    : super(const ChangePasswordState());
-
-  final ChangePasswordUseCase _changePassword;
+  ChangePasswordCubit() : super(const ChangePasswordState());
 
   /// Supabase's own default minimum is six characters.
   static const int minLength = 6;
@@ -23,11 +21,13 @@ final class ChangePasswordCubit extends Cubit<ChangePasswordState> {
       return;
     }
     emit(const ChangePasswordState(isSaving: true));
-    final result = await _changePassword(password);
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(ChangePasswordState(failure: failure)),
-      (_) => emit(const ChangePasswordState(done: true)),
-    );
+    try {
+      await AppServices.auth.changePassword(password);
+      if (isClosed) return;
+      emit(const ChangePasswordState(done: true));
+    } catch (error) {
+      if (isClosed) return;
+      emit(ChangePasswordState(failure: toFailure(error)));
+    }
   }
 }

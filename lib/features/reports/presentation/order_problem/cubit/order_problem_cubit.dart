@@ -1,14 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hetta/core/errors/failures.dart';
+import 'package:hetta/features/reports/data/reports_service.dart';
 import 'package:hetta/features/reports/domain/entities/report_photo.dart';
-import 'package:hetta/features/reports/domain/usecases/reports_usecases.dart';
 import 'package:hetta/features/reports/presentation/order_problem/cubit/order_problem_state.dart';
 
-/// ViewModel for reporting a problem with an order: the screenshot, and
-/// sending it all to customer service.
+/// ViewModel for reporting a problem with an order.
 final class OrderProblemCubit extends Cubit<OrderProblemState> {
-  OrderProblemCubit(this._open) : super(const OrderProblemState());
+  OrderProblemCubit() : super(const OrderProblemState());
 
-  final OpenOrderProblemUseCase _open;
+  final ReportsService _service = ReportsService();
 
   void attach(ReportPhoto photo) {
     if (state.isSending) return;
@@ -24,11 +24,17 @@ final class OrderProblemCubit extends Cubit<OrderProblemState> {
     if (state.isSending || state.reportId != null) return;
     final ReportPhoto? photo = state.photo;
     emit(OrderProblemState(photo: photo, isSending: true));
-    final result = await _open(orderId: orderId, body: body, photo: photo);
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(OrderProblemState(photo: photo, failure: failure)),
-      (id) => emit(OrderProblemState(photo: photo, reportId: id)),
-    );
+    try {
+      final String id = await _service.openOrderProblem(
+        orderId: orderId,
+        body: body,
+        photo: photo,
+      );
+      if (isClosed) return;
+      emit(OrderProblemState(photo: photo, reportId: id));
+    } catch (error) {
+      if (isClosed) return;
+      emit(OrderProblemState(photo: photo, failure: toFailure(error)));
+    }
   }
 }

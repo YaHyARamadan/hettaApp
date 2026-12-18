@@ -8,7 +8,7 @@ import 'package:hetta/core/widgets/app_button.dart';
 import 'package:hetta/core/widgets/app_snack_bar.dart';
 import 'package:hetta/core/widgets/app_text_field.dart';
 import 'package:hetta/features/merchant/presentation/store_dashboard/cubit/store_profile_cubit.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/domain/entities/partner_place.dart';
 import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/shared/domain/entities/pickup_point.dart';
 import 'package:hetta/core/widgets/app_field_group.dart';

@@ -1,17 +1,13 @@
-import 'package:fpdart/fpdart.dart';
-import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
+import 'package:hetta/features/admin/data/admin_finance_service.dart';
 import 'package:hetta/features/admin/domain/entities/delivery_stats.dart';
-import 'package:hetta/features/admin/domain/usecases/admin_finance_usecases.dart';
 
-/// ViewModel for the admin's profit statistics; the period is chosen with
-/// [setPeriod].
 final class DeliveryStatsCubit extends LoadCubit<DeliveryStats> {
-  DeliveryStatsCubit(this._get);
+  DeliveryStatsCubit();
 
-  final GetDeliveryStatsUseCase _get;
-
+  final AdminFinanceService _service = AdminFinanceService();
   StatsPeriod _period = StatsPeriod.month;
+
   StatsPeriod get period => _period;
 
   Future<void> setPeriod(StatsPeriod period) async {
@@ -21,5 +17,5 @@ final class DeliveryStatsCubit extends LoadCubit<DeliveryStats> {
   }
 
   @override
-  Future<Either<Failure, DeliveryStats>> request() => _get(_period);
+  Future<DeliveryStats> request() => _service.getStats(_period);
 }

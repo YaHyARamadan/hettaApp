@@ -1,6 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:hetta/core/auth/auth_session.dart';
-import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
@@ -8,8 +7,8 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
 import 'package:hetta/core/widgets/app_role_background.dart';
-import 'package:hetta/features/accounts/accounts.dart';
-import 'package:hetta/features/couriers/couriers.dart';
+import 'package:hetta/features/accounts/presentation/admin_accounts/widgets/admin_accounts_tab.dart';
+import 'package:hetta/features/couriers/presentation/admin_couriers/widgets/admin_couriers_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_activity_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_finance_tab.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/admin_kpi_strip.dart';
@@ -33,7 +32,7 @@ class AdminDashboardView extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     // The team and the activity log are the main admin's (the database
     // refuses them to managers as well).
-    final bool owner = getIt<AuthSession>().role != 'manager';
+    final bool owner = AppServices.session.role != 'manager';
     final List<(IconData, String, Widget)> sections = [
       (AppIcons.receipt, l10n.adminTabOrders, const AdminOrdersTab()),
       (AppIcons.wallet, l10n.adminTabFinance, const AdminFinanceTab()),

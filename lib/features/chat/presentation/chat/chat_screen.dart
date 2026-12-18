@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/chat/presentation/chat/cubit/chat_cubit.dart';
 import 'package:hetta/features/chat/presentation/chat/widgets/chat_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +24,7 @@ class ChatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<ChatCubit>()..open(orderId),
+    create: (_) => ChatCubit()..open(orderId),
     child: ChatView(
       orderId: orderId,
       readOnly: readOnly,

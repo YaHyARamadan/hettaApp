@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/features/auth/presentation/change_password/cubit/change_password_cubit.dart';
 import 'package:hetta/features/auth/presentation/change_password/widgets/change_password_form.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +12,7 @@ abstract final class ChangePasswordSheet {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (BuildContext context) => BlocProvider<ChangePasswordCubit>(
-        create: (_) => getIt<ChangePasswordCubit>(),
+        create: (_) => ChangePasswordCubit(),
         child: const ChangePasswordForm(),
       ),
     );

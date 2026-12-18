@@ -18,6 +18,15 @@ final class NewAddress extends Equatable {
   final String city;
   final GeoPoint point;
 
+  Map<String, dynamic> toJson() => {
+    'type': type.name,
+    'label': label,
+    'street': street,
+    'city': city,
+    'lat': point.latitude,
+    'lng': point.longitude,
+  };
+
   @override
   List<Object?> get props => [type, label, street, city, point];
 }

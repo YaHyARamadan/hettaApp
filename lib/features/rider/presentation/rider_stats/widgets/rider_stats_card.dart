@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/core/widgets/app_load_state_view.dart';
 import 'package:hetta/core/widgets/skeleton_box.dart';
@@ -15,7 +14,7 @@ class RiderStatsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider<RiderStatsCubit>(
-    create: (_) => getIt<RiderStatsCubit>()..load(),
+    create: (_) => RiderStatsCubit()..load(),
     child: BlocBuilder<RiderStatsCubit, LoadState<RiderStats>>(
       builder: (context, state) => AppLoadStateView<RiderStats>(
         state: state,

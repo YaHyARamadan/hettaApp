@@ -1,23 +1,22 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/features/payment/domain/usecases/payment_usecases.dart';
+import 'package:hetta/core/errors/failures.dart';
+import 'package:hetta/features/payment/data/payment_service.dart';
+import 'package:hetta/features/payment/domain/entities/payment_method.dart';
 import 'package:hetta/features/payment/presentation/payment/cubit/payment_state.dart';
 
 /// ViewModel for the payment methods screen: shows the methods and saves the
 /// chosen one as the default that checkout preselects.
 final class PaymentCubit extends Cubit<PaymentState> {
-  PaymentCubit(this._getMethods, this._getPreferred, this._setPreferred)
-    : super(const PaymentLoading());
+  PaymentCubit() : super(const PaymentLoading());
 
-  final GetPaymentMethodsUseCase _getMethods;
-  final GetPreferredPaymentMethodUseCase _getPreferred;
-  final SetPreferredPaymentMethodUseCase _setPreferred;
+  final PaymentService _service = PaymentService();
 
   Future<void> load() async {
     emit(const PaymentLoading());
-    final result = await _getMethods();
-    if (isClosed) return;
-    result.fold((failure) => emit(PaymentLoadError(failure)), (methods) {
-      final String? preferred = _getPreferred();
+    try {
+      final List<PaymentMethod> methods = await _service.getPaymentMethods();
+      if (isClosed) return;
+      final String? preferred = _service.preferredMethodId();
       final bool preferredExists = methods.any((m) => m.id == preferred);
       emit(
         PaymentReady(
@@ -27,7 +26,10 @@ final class PaymentCubit extends Cubit<PaymentState> {
               : methods.firstOrNull?.id,
         ),
       );
-    });
+    } catch (error) {
+      if (isClosed) return;
+      emit(PaymentLoadError(toFailure(error)));
+    }
   }
 
   void select(String methodId) {
@@ -41,7 +43,7 @@ final class PaymentCubit extends Cubit<PaymentState> {
     if (current is! PaymentReady) return;
     final String? methodId = current.selectedMethodId;
     if (methodId == null) return;
-    await _setPreferred(methodId);
+    await _service.setPreferredMethod(methodId);
     if (isClosed) return;
     emit(current.copyWith(saved: true));
   }

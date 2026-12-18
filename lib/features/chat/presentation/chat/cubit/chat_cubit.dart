@@ -2,60 +2,61 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hetta/core/errors/failures.dart';
-import 'package:hetta/features/chat/domain/usecases/chat_usecases.dart';
+import 'package:hetta/features/chat/data/chat_service.dart';
+import 'package:hetta/features/chat/domain/entities/chat_message.dart';
 import 'package:hetta/features/chat/presentation/chat/cubit/chat_state.dart';
 
 /// ViewModel for one order's chat: listens to the live message stream and
 /// sends new messages.
 final class ChatCubit extends Cubit<ChatState> {
-  ChatCubit(this._watch, this._send, [this._answer]) : super(const ChatState());
+  ChatCubit() : super(const ChatState());
 
-  final WatchChatUseCase _watch;
-  final SendChatMessageUseCase _send;
-  final AnswerChatCardUseCase? _answer;
-  StreamSubscription<dynamic>? _subscription;
+  final ChatService _service = ChatService();
+  StreamSubscription<List<ChatMessage>>? _subscription;
   String _orderId = '';
 
   void open(String orderId) {
     _orderId = orderId;
     _subscription?.cancel();
-    _subscription = _watch(orderId).listen(
-      (result) => result.fold(
-        (failure) => emit(state.copyWith(isLoading: false, failure: failure)),
-        (messages) =>
-            emit(state.copyWith(isLoading: false, messages: messages)),
-      ),
+    _subscription = _service.watch(orderId).listen(
+      (messages) => emit(state.copyWith(isLoading: false, messages: messages)),
+      onError: (Object error) =>
+          emit(state.copyWith(isLoading: false, failure: toFailure(error))),
     );
   }
 
-  /// Returns true when the message was sent, so the field can be cleared.
   Future<bool> send(String body) async {
-    if (state.isSending) return false;
+    final String text = body.trim();
+    if (text.isEmpty || state.isSending) return false;
     emit(state.copyWith(isSending: true));
-    final result = await _send(_orderId, body);
-    if (isClosed) return false;
-    emit(
-      state.copyWith(isSending: false, failure: result.getLeft().toNullable()),
-    );
-    return result.isRight();
+    try {
+      await _service.send(_orderId, text);
+      if (isClosed) return false;
+      emit(state.copyWith(isSending: false));
+      return true;
+    } catch (error) {
+      if (isClosed) return false;
+      emit(state.copyWith(isSending: false, failure: toFailure(error)));
+      return false;
+    }
   }
 
-  /// The customer's answer to a price card. The card updates itself from
-  /// the live stream.
   Future<Failure?> answerPrice(String changeId, {required bool accept}) async {
-    final AnswerChatCardUseCase? answer = _answer;
-    if (answer == null) return null;
-    return (await answer.price(
-      changeId,
-      accept: accept,
-    )).getLeft().toNullable();
+    try {
+      await _service.answerPrice(changeId, accept: accept);
+      return null;
+    } catch (error) {
+      return toFailure(error);
+    }
   }
 
-  /// The customer confirms a payment, or says it was not them.
   Future<Failure?> answerPayment(String entryId, {required bool mine}) async {
-    final AnswerChatCardUseCase? answer = _answer;
-    if (answer == null) return null;
-    return (await answer.payment(entryId, mine: mine)).getLeft().toNullable();
+    try {
+      await _service.answerPayment(entryId, mine: mine);
+      return null;
+    } catch (error) {
+      return toFailure(error);
+    }
   }
 
   @override

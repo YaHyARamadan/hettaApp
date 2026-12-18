@@ -1,17 +1,15 @@
-import 'package:fpdart/fpdart.dart';
-import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
+import 'package:hetta/features/offers/data/offers_service.dart';
 import 'package:hetta/shared/domain/entities/offer.dart';
-import 'package:hetta/features/offers/domain/usecases/get_offers_usecase.dart';
 
 /// ViewModel for the offers page.
 final class OffersCubit extends LoadCubit<List<Offer>> {
-  OffersCubit(this._getOffers, {required this.languageCode});
+  OffersCubit({required this.languageCode});
 
-  final GetOffersUseCase _getOffers;
+  final OffersService _service = OffersService();
   final String languageCode;
 
   @override
-  Future<Either<Failure, List<Offer>>> request() =>
-      _getOffers(languageCode: languageCode);
+  Future<List<Offer>> request() =>
+      _service.getOffers(languageCode: languageCode);
 }

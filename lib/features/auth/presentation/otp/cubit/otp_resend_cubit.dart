@@ -1,21 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/features/auth/domain/usecases/resend_otp_usecase.dart';
+import 'package:hetta/core/app_services.dart';
+import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/features/auth/presentation/otp/cubit/otp_resend_state.dart';
 
 /// ViewModel for the OTP screen's "resend code" button, with a cooldown so
 /// codes can't be requested back to back.
 final class OtpResendCubit extends Cubit<OtpResendState> {
-  OtpResendCubit(this._resendOtp) : super(const OtpResendState());
+  OtpResendCubit() : super(const OtpResendState());
 
   static const int cooldownSeconds = 60;
 
-  final ResendOtpUseCase _resendOtp;
   Timer? _timer;
 
-  /// Starts the cooldown. Called when the screen opens, since a code was
-  /// just sent.
   void startCooldown() {
     _timer?.cancel();
     emit(const OtpResendState(secondsLeft: cooldownSeconds));
@@ -29,12 +27,15 @@ final class OtpResendCubit extends Cubit<OtpResendState> {
   Future<void> resend(String email) async {
     if (!state.canResend) return;
     emit(const OtpResendState(isSending: true));
-    final result = await _resendOtp(email: email);
-    if (isClosed) return;
-    result.fold((failure) => emit(OtpResendState(failure: failure)), (_) {
+    try {
+      await AppServices.auth.resendOtp(email: email);
+      if (isClosed) return;
       startCooldown();
       emit(OtpResendState(secondsLeft: state.secondsLeft, resent: true));
-    });
+    } catch (error) {
+      if (isClosed) return;
+      emit(OtpResendState(failure: toFailure(error)));
+    }
   }
 
   @override

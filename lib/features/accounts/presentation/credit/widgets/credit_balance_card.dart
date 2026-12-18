@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/presentation/load_state.dart';
 import 'package:hetta/features/accounts/presentation/credit/cubit/credit_cubit.dart';
 import 'package:hetta/features/accounts/presentation/credit/widgets/credit_balance_content.dart';
@@ -12,9 +11,8 @@ class CreditBalanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!getIt.isRegistered<CreditCubit>()) return const SizedBox.shrink();
     return BlocProvider(
-      create: (_) => getIt<CreditCubit>()..load(),
+      create: (_) => CreditCubit()..load(),
       child: BlocBuilder<CreditCubit, LoadState<int>>(
         builder: (context, state) => switch (state) {
           Loaded<int>(:final data) when data > 0 => Padding(

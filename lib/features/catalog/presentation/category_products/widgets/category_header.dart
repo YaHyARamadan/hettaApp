@@ -4,7 +4,7 @@ import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
 import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/widgets/app_back_header.dart';
-import 'package:hetta/features/cart/cart.dart';
+import 'package:hetta/features/cart/presentation/widgets/cart_icon_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A category opened from home: back, the title, search and the cart.

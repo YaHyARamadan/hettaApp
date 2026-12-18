@@ -112,16 +112,17 @@ class _OfferEditorSheetState extends State<OfferEditorSheet> {
     final String extension = picked.name.toLowerCase().endsWith('.png')
         ? 'png'
         : 'jpg';
-    final result = await cubit.uploadPicture(
+    final ({String? url, Failure? failure}) result = await cubit.uploadPicture(
       await picked.readAsBytes(),
       extension: extension,
     );
     if (!mounted) return;
     setState(() => _uploading = false);
-    result.fold(
-      (failure) => AppSnackBar.error(context, failureMessage(l10n, failure)),
-      (url) => setState(() => _imageUrl = url),
-    );
+    if (result.failure case final Failure failure) {
+      AppSnackBar.error(context, failureMessage(l10n, failure));
+    } else if (result.url case final String url) {
+      setState(() => _imageUrl = url);
+    }
   }
 
   @override

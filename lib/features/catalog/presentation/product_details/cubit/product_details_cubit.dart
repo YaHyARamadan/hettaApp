@@ -1,33 +1,37 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hetta/features/catalog/domain/usecases/catalog_usecases.dart';
+import 'package:hetta/core/errors/failures.dart';
+import 'package:hetta/features/catalog/data/catalog_service.dart';
+import 'package:hetta/features/catalog/domain/entities/product_details.dart';
 import 'package:hetta/features/catalog/presentation/product_details/cubit/product_details_state.dart';
 
 /// ViewModel for a product page: the chosen size, add-ons and quantity, and
 /// the price they add up to.
 final class ProductDetailsCubit extends Cubit<ProductDetailsState> {
-  ProductDetailsCubit(this._getDetails) : super(const ProductDetailsLoading());
+  ProductDetailsCubit() : super(const ProductDetailsLoading());
 
-  final GetProductDetailsUseCase _getDetails;
+  final CatalogService _service = CatalogService();
 
   Future<void> load({
     required String productId,
     required String languageCode,
   }) async {
     emit(const ProductDetailsLoading());
-    final result = await _getDetails(
-      productId: productId,
-      languageCode: languageCode,
-    );
-    if (isClosed) return;
-    result.fold(
-      (failure) => emit(ProductDetailsError(failure)),
-      (details) => emit(
+    try {
+      final ProductDetails details = await _service.getProductDetails(
+        productId: productId,
+        languageCode: languageCode,
+      );
+      if (isClosed) return;
+      emit(
         ProductDetailsLoaded(
           details: details,
           selectedSizeId: details.sizes.firstOrNull?.id,
         ),
-      ),
-    );
+      );
+    } catch (error) {
+      if (isClosed) return;
+      emit(ProductDetailsError(toFailure(error)));
+    }
   }
 
   void selectSize(String sizeId) =>

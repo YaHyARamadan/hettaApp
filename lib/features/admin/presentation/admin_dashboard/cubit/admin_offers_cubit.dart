@@ -1,50 +1,53 @@
 import 'dart:typed_data';
 
-import 'package:fpdart/fpdart.dart';
 import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
+import 'package:hetta/features/admin/data/admin_service.dart';
 import 'package:hetta/features/admin/domain/entities/managed_offer.dart';
-import 'package:hetta/features/admin/domain/usecases/admin_catalog_usecases.dart';
 
-/// ViewModel for the admin's offers tab.
 final class AdminOffersCubit extends LoadCubit<List<ManagedOffer>> {
-  AdminOffersCubit(
-    this._getOffers,
-    this._save,
-    this._delete,
-    this._upload, {
-    this.storeId,
-  });
+  AdminOffersCubit({this.storeId});
 
+  final AdminService _service = AdminService();
   final String? storeId;
 
-  final GetManagedOffersUseCase _getOffers;
-  final SaveOfferUseCase _save;
-  final DeleteOfferUseCase _delete;
-  final UploadCatalogPictureUseCase _upload;
-
   @override
-  Future<Either<Failure, List<ManagedOffer>>> request() =>
-      _getOffers(storeId: storeId);
+  Future<List<ManagedOffer>> request() => _service.getOffers(storeId: storeId);
 
   Future<Failure?> save(ManagedOffer offer) async {
-    final result = await _save(offer);
-    if (isClosed) return null;
-    if (result.isRight()) await load(silent: true);
-    return result.getLeft().toNullable();
+    try {
+      await _service.saveOffer(offer);
+      if (!isClosed) await load(silent: true);
+      return null;
+    } catch (error) {
+      return toFailure(error);
+    }
   }
 
-  /// Uploads an offer picture (into the restaurant's folder for a store) and
-  /// returns its URL.
-  Future<Either<Failure, String>> uploadPicture(
+  Future<({String? url, Failure? failure})> uploadPicture(
     Uint8List bytes, {
     required String extension,
-  }) => _upload(bytes, extension: extension, storeId: storeId);
+  }) async {
+    try {
+      final String url = await _service.uploadPicture(
+        bytes,
+        extension: extension,
+        storeId: storeId,
+      );
+      return (url: url, failure: null);
+    } catch (error) {
+      return (url: null, failure: toFailure(error));
+    }
+  }
 
   Future<Failure?> delete(String offerId) async {
-    final result = await _delete(offerId);
-    if (isClosed) return null;
-    await load(silent: true);
-    return result.getLeft().toNullable();
+    try {
+      await _service.deleteOffer(offerId);
+      if (!isClosed) await load(silent: true);
+      return null;
+    } catch (error) {
+      if (!isClosed) await load(silent: true);
+      return toFailure(error);
+    }
   }
 }

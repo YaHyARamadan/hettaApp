@@ -1,6 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:hetta/core/auth/auth_session.dart';
-import 'package:hetta/core/di/injection_container.dart';
+import 'package:hetta/core/app_services.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
@@ -42,7 +41,7 @@ class NotificationTile extends StatelessWidget {
       case NotificationType.review:
         context.pushNamed(RouteNames.admin);
       case NotificationType.wallet:
-        final String role = getIt<AuthSession>().role;
+        final String role = AppServices.session.role;
         if (role == 'admin' || role == 'manager') {
           context.pushNamed(RouteNames.admin);
         } else if (role == 'rider') {

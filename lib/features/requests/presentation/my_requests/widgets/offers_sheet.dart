@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fpdart/fpdart.dart' show Either;
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/errors/failures.dart';
@@ -37,7 +36,7 @@ class OffersSheet extends StatefulWidget {
 
 class _OffersSheetState extends State<OffersSheet> {
   /// Loaded once: rebuilding the sheet must not ask the server again.
-  late final Future<Either<Failure, List<RequestOffer>>> _offers = context
+  late final Future<List<RequestOffer>> _offers = context
       .read<MyRequestsCubit>()
       .offers(widget.request.id);
 
@@ -72,37 +71,35 @@ class _OffersSheetState extends State<OffersSheet> {
       reference = await _transferReference(context, offer);
       if (reference == null || !context.mounted) return;
     }
-    final result = await cubit.accept(
+    final ({String? orderId, Failure? failure}) result = await cubit.accept(
       widget.request,
       offer.id,
       paymentReference: reference,
     );
     if (!context.mounted) return;
-    result.fold(
-      (failure) => AppSnackBar.error(
+    if (result.failure case final Failure failure) {
+      AppSnackBar.error(
         context,
         failure is ValidationFailure
             ? l10n.requestReferenceNeeded
             : failureMessage(l10n, failure),
-      ),
-      (orderId) {
-        Navigator.of(context).pop();
-        router.pushNamed(
-          RouteNames.orderDetails,
-          pathParameters: {'orderId': orderId},
-        );
-      },
-    );
+      );
+    } else if (result.orderId case final String orderId) {
+      Navigator.of(context).pop();
+      router.pushNamed(
+        RouteNames.orderDetails,
+        pathParameters: {'orderId': orderId},
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    return FutureBuilder<Either<Failure, List<RequestOffer>>>(
+    return FutureBuilder<List<RequestOffer>>(
       future: _offers,
       builder: (context, snapshot) {
-        final List<RequestOffer> offers =
-            snapshot.data?.getOrElse((_) => const []) ?? const [];
+        final List<RequestOffer> offers = snapshot.data ?? const [];
         return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           child: Column(

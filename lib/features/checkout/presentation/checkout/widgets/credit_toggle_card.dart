@@ -6,7 +6,7 @@ import 'package:hetta/core/theme/app_icons.dart';
 import 'package:hetta/core/theme/app_text_styles.dart';
 import 'package:hetta/core/utils/formatters.dart';
 import 'package:hetta/core/widgets/app_surface_card.dart';
-import 'package:hetta/features/accounts/accounts.dart';
+import 'package:hetta/features/accounts/presentation/credit/cubit/credit_cubit.dart';
 import 'package:hetta/features/checkout/presentation/checkout/cubit/checkout_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 

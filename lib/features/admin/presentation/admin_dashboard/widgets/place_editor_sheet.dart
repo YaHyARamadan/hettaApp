@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fpdart/fpdart.dart' show Either;
 import 'package:go_router/go_router.dart';
 import 'package:hetta/core/errors/failure_message.dart';
 import 'package:hetta/core/errors/failures.dart';
@@ -18,14 +17,16 @@ import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/offer_
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/place_amenities_field.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/place_page_fields.dart';
 import 'package:hetta/features/admin/presentation/admin_dashboard/widgets/place_picture_list_field.dart';
-import 'package:hetta/features/places/places.dart';
+import 'package:hetta/features/places/data/places_service.dart';
+import 'package:hetta/features/places/domain/entities/partner_place.dart';
+import 'package:hetta/features/places/presentation/cubit/places_cubit.dart';
 import 'package:hetta/shared/domain/entities/geo_point.dart';
 import 'package:hetta/shared/domain/entities/pickup_point.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Uploads a picture's bytes and gives back its URL.
-typedef PlacePictureUpload = Future<Either<Failure, String>> Function(
+typedef PlacePictureUpload = Future<String> Function(
   Uint8List bytes,
   String extension,
 );
@@ -132,13 +133,21 @@ class _PlaceEditorSheetState extends State<PlaceEditorSheet> {
     final String extension = picked.name.toLowerCase().endsWith('.png')
         ? 'png'
         : 'jpg';
-    final result = await widget.upload(await picked.readAsBytes(), extension);
-    if (!mounted) return;
-    setState(() => _uploading = null);
-    result.fold(
-      (failure) => AppSnackBar.error(context, failureMessage(l10n, failure)),
-      (url) => setState(() => done(url)),
-    );
+    try {
+      final String url = await widget.upload(
+        await picked.readAsBytes(),
+        extension,
+      );
+      if (!mounted) return;
+      setState(() {
+        _uploading = null;
+        done(url);
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _uploading = null);
+      AppSnackBar.error(context, failureMessage(l10n, toFailure(error)));
+    }
   }
 
   /// "9:30" becomes "09:30"; anything else is kept for the check to refuse.
@@ -214,7 +223,7 @@ class _PlaceEditorSheetState extends State<PlaceEditorSheet> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool free = _uploading == null;
-    const int most = SavePlaceUseCase.maxPictures;
+    const int most = PlacesService.maxPictures;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         20,

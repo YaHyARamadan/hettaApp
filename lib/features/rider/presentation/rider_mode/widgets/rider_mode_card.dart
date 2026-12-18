@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hetta/core/di/injection_container.dart';
 import 'package:hetta/core/l10n/app_localizations.dart';
 import 'package:hetta/core/routing/route_names.dart';
 import 'package:hetta/core/theme/app_colors.dart';
@@ -18,7 +17,7 @@ class RiderModeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<RiderModeCubit>(),
+    create: (_) => RiderModeCubit(),
     child: BlocBuilder<RiderModeCubit, bool>(
       builder: (context, busy) {
         final AppLocalizations l10n = AppLocalizations.of(context);

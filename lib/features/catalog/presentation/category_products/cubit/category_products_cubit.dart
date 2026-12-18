@@ -1,22 +1,21 @@
-import 'package:fpdart/fpdart.dart';
-import 'package:hetta/core/errors/failures.dart';
 import 'package:hetta/core/presentation/load_state.dart';
+import 'package:hetta/features/catalog/data/catalog_service.dart';
 import 'package:hetta/shared/domain/entities/product.dart';
-import 'package:hetta/features/catalog/domain/usecases/catalog_usecases.dart';
 
 /// ViewModel for a category's product list.
 final class CategoryProductsCubit extends LoadCubit<List<Product>> {
-  CategoryProductsCubit(
-    this._getProducts, {
+  CategoryProductsCubit({
     required this.categoryId,
     required this.languageCode,
   });
 
-  final GetCategoryProductsUseCase _getProducts;
+  final CatalogService _service = CatalogService();
   final String categoryId;
   final String languageCode;
 
   @override
-  Future<Either<Failure, List<Product>>> request() =>
-      _getProducts(categoryId: categoryId, languageCode: languageCode);
+  Future<List<Product>> request() => _service.getProducts(
+    categoryId: categoryId,
+    languageCode: languageCode,
+  );
 }
